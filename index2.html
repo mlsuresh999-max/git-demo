@@ -1,0 +1,1624 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress Tracker — projectG</title>
+  <style>
+    :root {
+      --bg-main: #fff0f5;
+      --bg-gradient: linear-gradient(135deg, #fff0f6 0%, #ffe4ef 50%, #fdf2f8 100%);
+      --card-bg: #ffffff;
+      --card-soft: #fff7fa;
+      --border: #f9cfe0;
+      --border-strong: #f472b6;
+      --text-main: #3b0726;
+      --text-muted: #834768;
+      --accent: #db2777;
+      --accent-hover: #be185d;
+      --accent-soft: #fce7f3;
+
+      /* Blue Streak Palette */
+      --cal-0: #f3edf1;
+      --cal-1: #bae6fd; /* 1 video: Light Blue */
+      --cal-2: #60a5fa; /* 2 videos: Medium Blue */
+      --cal-3: #2563eb; /* 3-4 videos: Deep Blue */
+      --cal-4: #1e3a8a; /* >4 videos: Full Dark Blue */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    /* Access Gate */
+    .auth-screen {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(219, 39, 119, 0.14);
+    }
+
+    .auth-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .auth-card h1 {
+      font-size: 1.7rem;
+      color: #9d174d;
+      margin-bottom: 6px;
+    }
+
+    .auth-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .auth-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
+    }
+
+    .auth-error {
+      color: #be123c;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: none;
+      gap: 20px;
+    }
+
+    .container.unlocked {
+      display: grid;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.07);
+    }
+
+    /* Header & Quote */
+    .top-header {
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe8f2 100%);
+      position: relative;
+    }
+
+    .header-actions {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .header-actions {
+        position: static;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+    }
+
+    .top-header h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #9d174d;
+    }
+
+    .quote-box {
+      margin: 10px auto 0;
+      max-width: 720px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quote-text {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .quote-btn {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quote-btn:hover { background: #fbcfe8; }
+
+    /* Persons Bar */
+    .people-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #831843;
+    }
+
+    .people-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .person-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .person-tab:hover {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+    }
+
+    .person-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28);
+    }
+
+    .person-tab.pending-remove {
+      border-color: #e11d48;
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+    }
+
+    .tab-pct {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(219, 39, 119, 0.12);
+      color: var(--accent-hover);
+    }
+
+    .person-tab.active .tab-pct {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .remove-person-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(190, 18, 60, 0.12);
+      color: #be123c;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .remove-person-x:hover {
+      background: #be123c;
+      color: #fff;
+    }
+    .person-tab.active .remove-person-x {
+      background: rgba(255, 255, 255, 0.26);
+      color: #fff;
+    }
+    .person-tab.active .remove-person-x:hover {
+      background: #ffffff;
+      color: #be123c;
+    }
+
+    /* Two-Step Inline Confirmation Bar */
+    .confirm-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fff1f2;
+      border: 1.5px solid #fb7185;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: #881337;
+    }
+
+    .confirm-strip-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .confirm-yes-btn {
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .confirm-yes-btn:hover { background: #be123c; }
+
+    .confirm-no-btn {
+      background: #fff;
+      color: #881337;
+      border: 1px solid #fda4af;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .confirm-no-btn:hover { background: #ffe4e6; }
+
+    .plus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .plus-btn:hover { background: var(--accent-hover); }
+    .plus-btn:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--accent-hover);
+      border: 1px solid var(--border-strong);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    /* Compare Strip */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .compare-mini {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .compare-mini.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Main Row: Calendar + Total Completion Circle */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* projectG Study Streak Calendar */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .streak-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .stat-pill {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .stat-pill strong { color: #1d4ed8; }
+
+    .cal-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .cal-wrapper {
+      display: inline-block;
+      min-width: 680px;
+    }
+
+    .cal-months {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 13px;
+      gap: 2px;
+      margin-left: 30px;
+      margin-bottom: 5px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      height: 15px;
+    }
+
+    .cal-body {
+      display: flex;
+      gap: 6px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-rows: repeat(7, 11px);
+      gap: 2px;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      width: 24px;
+      line-height: 11px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 11px);
+      grid-auto-columns: 11px;
+      gap: 2px;
+    }
+
+    .cal-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      background: var(--cal-0);
+      cursor: pointer;
+      transition: transform 0.1s ease, outline 0.1s ease;
+    }
+
+    .cal-cell.empty-pad {
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell:hover:not(.empty-pad) {
+      transform: scale(1.25);
+      outline: 1.5px solid #1e3a8a;
+      z-index: 2;
+    }
+
+    .cal-cell.today-cell {
+      outline: 1.5px solid var(--accent);
+    }
+
+    .lvl-0 { background: var(--cal-0); border: 1px solid #eadce3; }
+    .lvl-1 { background: var(--cal-1); }
+    .lvl-2 { background: var(--cal-2); }
+    .lvl-3 { background: var(--cal-3); }
+    .lvl-4 { background: var(--cal-4); }
+
+    .cal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Circular Percentage Card */
+    .circle-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 12px 0;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 176px;
+      height: 176px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #fce7f3;
+      stroke-width: 14;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#pinkBlueGrad);
+      stroke-width: 14;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #9d174d;
+      line-height: 1.1;
+    }
+
+    .ring-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .circle-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .circle-meta strong {
+      color: var(--text-main);
+    }
+
+    /* Subjects Section */
+    .subjects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .subject-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-card.pending-remove {
+      border-color: #fb7185;
+      background: #fff5f6;
+    }
+
+    .subject-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .subject-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #831843;
+    }
+
+    .subject-stats {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #fce7f3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ec4899, #2563eb);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .subject-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--accent-hover);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--accent-soft); }
+    .mini-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .mini-btn.primary:hover { background: var(--accent-hover); }
+
+    .mini-btn.danger {
+      border-color: #fda4af;
+      color: #be123c;
+      margin-left: auto;
+    }
+
+    .custom-add-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .custom-num {
+      width: 54px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    /* Inline Form Panel */
+    .inline-panel {
+      background: #fff5f9;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: none;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .inline-panel.open { display: flex; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 160px;
+    }
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .field input {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #1e293b;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 18px;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Access Code Login Screen (Shown only once until code changes) -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-icon">🔑</div>
+      <h1>Progress Tracker</h1>
+      <p>Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
+      <input
+        type="password"
+        id="authCodeInput"
+        class="auth-input"
+        placeholder="Enter access code..."
+        onkeydown="if(event.key === 'Enter') verifyAccessCode()"
+      />
+      <div id="authError" class="auth-error"></div>
+      <button class="plus-btn" style="width: 100%; padding: 12px;" onclick="verifyAccessCode()">
+        Unlock Progress Tracker
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Protected Website -->
+  <div id="appContainer" class="container">
+    <!-- Top Header + Consistency Quote -->
+    <header class="card top-header">
+      <div class="header-actions">
+        <button class="btn-outline" onclick="changeAccessCode()">🔑 Change Code</button>
+        <button class="btn-outline" onclick="lockWebsite()">🔒 Lock</button>
+      </div>
+      <h1>Progress Tracker</h1>
+      <div class="quote-box">
+        <span class="quote-text" id="quoteText"></span>
+        <button class="quote-btn" onclick="nextQuote()">New Quote</button>
+      </div>
+    </header>
+
+    <!-- Students Switcher, Add (+) & Two-Step Remove (✕ -> Confirm) -->
+    <section class="card">
+      <div class="people-header">
+        <div>
+          <span class="section-title">Students Preparing Together</span>
+          <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;">
+            (Click a student to view/update, or click ✕ to remove)
+          </span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="plus-btn" onclick="togglePanel('addPersonPanel')">+ Add Person</button>
+          <button class="btn-outline" onclick="resetDemo()">Reset Demo</button>
+        </div>
+      </div>
+
+      <!-- Add Person Form -->
+      <div id="addPersonPanel" class="inline-panel">
+        <div class="field">
+          <label>Student Name</label>
+          <input type="text" id="newPersonName" placeholder="e.g., Person 3 (Rahul)" />
+        </div>
+        <div class="field">
+          <label>Target Exam (Optional)</label>
+          <input type="text" id="newPersonExam" placeholder="e.g., UPSC / GATE / SSC / JEE" />
+        </div>
+        <button class="plus-btn" onclick="addPerson()">Save Student</button>
+        <button class="btn-outline" onclick="togglePanel('addPersonPanel')">Cancel</button>
+      </div>
+
+      <div id="peopleTabs" class="people-tabs"></div>
+
+      <!-- Step 2 Confirmation Strip for Removing a Person -->
+      <div id="personConfirmSlot"></div>
+
+      <!-- Quick Comparison Strip -->
+      <div id="compareGrid" class="compare-grid"></div>
+    </section>
+
+    <!-- Calendar (Left) + Total Percentage Circle (Right) -->
+    <section class="dashboard-grid">
+      <!-- projectG Study Streak Calendar -->
+      <div class="card">
+        <div class="cal-header">
+          <div>
+            <h2 class="section-title" id="calOwnerTitle">projectG Study Streak</h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Hover any square to view videos completed; click any square to edit that day's count.
+            </p>
+          </div>
+          <div class="streak-stats" id="streakStats"></div>
+        </div>
+
+        <div class="cal-scroll">
+          <div class="cal-wrapper">
+            <div id="calMonths" class="cal-months"></div>
+            <div class="cal-body">
+              <div class="cal-weekdays">
+                <span></span>
+                <span>Mon</span>
+                <span></span>
+                <span>Wed</span>
+                <span></span>
+                <span>Fri</span>
+                <span></span>
+              </div>
+              <div id="calGrid" class="cal-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-footer">
+          <span id="todaySummary"></span>
+          <div class="legend">
+            <span>0</span>
+            <span class="legend-box lvl-0" title="0 videos"></span>
+            <span class="legend-box lvl-1" title="1 video (Light Blue)"></span>
+            <span class="legend-box lvl-2" title="2 videos (Medium Blue)"></span>
+            <span class="legend-box lvl-3" title="3-4 videos (Deep Blue)"></span>
+            <span class="legend-box lvl-4" title="More than 4 videos (Full Dark Blue)"></span>
+            <span>5+ videos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Percentage Circle -->
+      <div class="card circle-card">
+        <h2 class="section-title">Total Completion</h2>
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 176 176">
+            <defs>
+              <linearGradient id="pinkBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="88" cy="88" r="74"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="88" cy="88" r="74"
+              stroke-dasharray="464.96" stroke-dashoffset="464.96"></circle>
+          </svg>
+          <div class="ring-center">
+            <span id="totalPctText" class="ring-pct">0%</span>
+            <span class="ring-sub">Overall</span>
+          </div>
+        </div>
+        <div id="circleMeta" class="circle-meta"></div>
+      </div>
+    </section>
+
+    <!-- Subjects of Completion -->
+    <section class="card">
+      <div class="subjects-header">
+        <div>
+          <h2 class="section-title" id="subjectsTitle">Subjects & Video Completion</h2>
+          <p style="font-size: 0.84rem; color: var(--text-muted);">
+            Update your daily completed videos below — it automatically updates your percentage circle & today's blue streak!
+          </p>
+        </div>
+        <button class="plus-btn" onclick="togglePanel('addSubjectPanel')">+ Add Subject</button>
+      </div>
+
+      <!-- Add Subject Form -->
+      <div id="addSubjectPanel" class="inline-panel">
+        <div class="field">
+          <label>Subject Name</label>
+          <input type="text" id="newSubName" placeholder="e.g., Quantitative Aptitude" />
+        </div>
+        <div class="field" style="max-width: 170px;">
+          <label>Total Videos</label>
+          <input type="number" id="newSubTotal" min="1" placeholder="e.g., 50" />
+        </div>
+        <div class="field" style="max-width: 170px;">
+          <label>Already Completed (Optional)</label>
+          <input type="number" id="newSubDone" min="0" value="0" />
+        </div>
+        <button class="plus-btn" onclick="addSubject()">+ Add</button>
+        <button class="btn-outline" onclick="togglePanel('addSubjectPanel')">Cancel</button>
+      </div>
+
+      <div id="subjectsGrid" class="subjects-grid"></div>
+    </section>
+  </div>
+
+  <div id="tooltip" class="tooltip"></div>
+
+  <script>
+    // =========================================================
+    // ADMIN ACCESS CODE CONFIGURATION
+    // Change this value and re-upload/save to require everyone
+    // to log in once with the new code.
+    // =========================================================
+    const DEFAULT_ACCESS_CODE = "projectG123";
+
+    const STORAGE_KEY = "exam_progress_tracker_pink_v2";
+    const AUTH_KEY = "projectg_verified_code_v1";
+    const CUSTOM_CODE_KEY = "projectg_custom_code_v1";
+
+    const QUOTES = [
+      '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
+      '"Small daily progress over months creates results no last-minute cramming can ever match."',
+      '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
+      '"One more video, one more concept, one more day of discipline — keep your streak alive!"'
+    ];
+
+    // Two-step removal state
+    let pendingRemovePersonId = null;
+    let pendingRemoveSubjectId = null;
+
+    /* Access Control Functions */
+    function getRequiredAccessCode() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CUSTOM_CODE_KEY));
+        if (saved && saved.baseDefault === DEFAULT_ACCESS_CODE && saved.customCode) {
+          return saved.customCode;
+        }
+      } catch {}
+      return DEFAULT_ACCESS_CODE;
+    }
+
+    function isAuthorized() {
+      const savedAuth = localStorage.getItem(AUTH_KEY);
+      return savedAuth !== null && savedAuth === getRequiredAccessCode();
+    }
+
+    function checkAccessOnLoad() {
+      const authScreen = document.getElementById("authScreen");
+      const app = document.getElementById("appContainer");
+
+      if (isAuthorized()) {
+        authScreen.style.display = "none";
+        app.classList.add("unlocked");
+        render();
+      } else {
+        authScreen.style.display = "flex";
+        app.classList.remove("unlocked");
+      }
+    }
+
+    function verifyAccessCode() {
+      const input = document.getElementById("authCodeInput");
+      const err = document.getElementById("authError");
+      const entered = input.value.trim();
+
+      if (!entered) {
+        err.textContent = "Please enter the access code.";
+        return;
+      }
+
+      if (entered === getRequiredAccessCode()) {
+        localStorage.setItem(AUTH_KEY, entered);
+        input.value = "";
+        err.textContent = "";
+        checkAccessOnLoad();
+      } else {
+        err.textContent = "Incorrect access code. Please try again.";
+      }
+    }
+
+    function changeAccessCode() {
+      const current = getRequiredAccessCode();
+      const verify = prompt("Enter current access code to confirm you are the admin:");
+      if (verify === null) return;
+      if (verify.trim() !== current) {
+        alert("Incorrect current access code.");
+        return;
+      }
+
+      const nextCode = prompt("Enter the NEW access code (existing logins will expire until they enter this new code):");
+      if (nextCode === null) return;
+      const trimmed = nextCode.trim();
+      if (trimmed.length < 3) {
+        alert("Access code must be at least 3 characters.");
+        return;
+      }
+
+      localStorage.setItem(CUSTOM_CODE_KEY, JSON.stringify({
+        baseDefault: DEFAULT_ACCESS_CODE,
+        customCode: trimmed
+      }));
+
+      localStorage.removeItem(AUTH_KEY);
+      alert("Access code updated! You will now be asked to sign in once with the new code.");
+      checkAccessOnLoad();
+    }
+
+    function lockWebsite() {
+      localStorage.removeItem(AUTH_KEY);
+      checkAccessOnLoad();
+    }
+
+    /* Date & Sample Data Helpers */
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function daysAgoKey(n) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - n);
+      return toDateKey(d);
+    }
+
+    function buildSampleDailyLogs(seedOffset = 0) {
+      const pattern = [5, 2, 1, 3, 6, 0, 4, 2, 1, 5, 3, 2, 0, 1, 4, 6, 2, 3, 1, 0, 2, 5];
+      const logs = {};
+      for (let i = 0; i < 65; i++) {
+        const val = pattern[(i + seedOffset) % pattern.length];
+        if (val > 0) logs[daysAgoKey(i)] = val;
+      }
+      return logs;
+    }
+
+    function getDefaultState() {
+      return {
+        quoteIndex: 0,
+        activePersonId: "p1",
+        people: [
+          {
+            id: "p1",
+            name: "Person 1 (Alex)",
+            exam: "GATE / Aptitude",
+            subjects: [
+              { id: "s1", name: "Quantitative Aptitude", total: 40, completed: 24 },
+              { id: "s2", name: "Logical Reasoning", total: 30, completed: 18 },
+              { id: "s3", name: "General Awareness", total: 25, completed: 10 }
+            ],
+            dailyLogs: buildSampleDailyLogs(0)
+          },
+          {
+            id: "p2",
+            name: "Person 2 (Priya)",
+            exam: "SSC / Banking",
+            subjects: [
+              { id: "s4", name: "Mathematics", total: 50, completed: 20 },
+              { id: "s5", name: "English Comprehension", total: 30, completed: 21 },
+              { id: "s6", name: "Current Affairs", total: 20, completed: 8 }
+            ],
+            dailyLogs: buildSampleDailyLogs(3)
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : getDefaultState();
+      } catch {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function getActivePerson() {
+      if (!state.people.length) return null;
+      return state.people.find(p => p.id === state.activePersonId) || state.people[0];
+    }
+
+    function calcPersonCompletion(person) {
+      const total = person.subjects.reduce((sum, s) => sum + Number(s.total || 0), 0);
+      const done = person.subjects.reduce((sum, s) => sum + Number(s.completed || 0), 0);
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { total, done, pct };
+    }
+
+    function calcStreaks(dailyLogs) {
+      let currentStreak = 0;
+      const todayKey = toDateKey(new Date());
+      let checkOffset = (dailyLogs[todayKey] || 0) > 0 ? 0 : 1;
+
+      while (true) {
+        const key = daysAgoKey(checkOffset);
+        if ((dailyLogs[key] || 0) > 0) {
+          currentStreak++;
+          checkOffset++;
+        } else {
+          break;
+        }
+      }
+
+      let activeDays = 0;
+      let totalLoggedVideos = 0;
+      Object.values(dailyLogs).forEach(v => {
+        if (v > 0) {
+          activeDays++;
+          totalLoggedVideos += v;
+        }
+      });
+
+      return { currentStreak, activeDays, totalLoggedVideos };
+    }
+
+    function getBlueLevel(count) {
+      if (!count || count <= 0) return "lvl-0";
+      if (count === 1) return "lvl-1";
+      if (count === 2) return "lvl-2";
+      if (count <= 4) return "lvl-3";
+      return "lvl-4";
+    }
+
+    /* Actions */
+    function nextQuote() {
+      state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
+      saveState();
+      renderQuote();
+    }
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+
+    function selectPerson(id) {
+      state.activePersonId = id;
+      pendingRemovePersonId = null;
+      pendingRemoveSubjectId = null;
+      saveState();
+      render();
+    }
+
+    function addPerson() {
+      const nameEl = document.getElementById("newPersonName");
+      const examEl = document.getElementById("newPersonExam");
+      const name = nameEl.value.trim();
+      if (!name) return alert("Please enter the student's name.");
+
+      const newPerson = {
+        id: "p" + Date.now(),
+        name,
+        exam: examEl.value.trim() || "Competitive Exam",
+        subjects: [],
+        dailyLogs: {}
+      };
+      state.people.push(newPerson);
+      state.activePersonId = newPerson.id;
+      pendingRemovePersonId = null;
+      pendingRemoveSubjectId = null;
+      nameEl.value = "";
+      examEl.value = "";
+      document.getElementById("addPersonPanel").classList.remove("open");
+      saveState();
+      render();
+    }
+
+    /* Two-Step Person Removal */
+    function requestRemovePerson(personId, event) {
+      if (event) event.stopPropagation();
+      pendingRemovePersonId = (pendingRemovePersonId === personId) ? null : personId;
+      pendingRemoveSubjectId = null;
+      renderPeople();
+    }
+
+    function cancelRemovePerson() {
+      pendingRemovePersonId = null;
+      renderPeople();
+    }
+
+    function confirmRemovePerson(personId) {
+      state.people = state.people.filter(p => p.id !== personId);
+      if (state.activePersonId === personId) {
+        state.activePersonId = state.people[0] ? state.people[0].id : null;
+      }
+      pendingRemovePersonId = null;
+      pendingRemoveSubjectId = null;
+      saveState();
+      render();
+    }
+
+    function addSubject() {
+      const person = getActivePerson();
+      if (!person) return alert("Please add a student first.");
+
+      const nameEl = document.getElementById("newSubName");
+      const totalEl = document.getElementById("newSubTotal");
+      const doneEl = document.getElementById("newSubDone");
+
+      const name = nameEl.value.trim();
+      const total = parseInt(totalEl.value, 10);
+      let done = parseInt(doneEl.value, 10) || 0;
+
+      if (!name) return alert("Please enter a subject name.");
+      if (!total || total < 1) return alert("Please enter total number of videos (at least 1).");
+      done = Math.max(0, Math.min(total, done));
+
+      person.subjects.push({
+        id: "s" + Date.now(),
+        name,
+        total,
+        completed: done
+      });
+
+      nameEl.value = "";
+      totalEl.value = "";
+      doneEl.value = "0";
+      document.getElementById("addSubjectPanel").classList.remove("open");
+      saveState();
+      render();
+    }
+
+    function updateSubjectProgress(subjectId, delta) {
+      const person = getActivePerson();
+      if (!person) return;
+      const sub = person.subjects.find(s => s.id === subjectId);
+      if (!sub || delta === 0) return;
+
+      const prev = sub.completed;
+      const next = Math.max(0, Math.min(sub.total, prev + delta));
+      const actualDelta = next - prev;
+      if (actualDelta === 0) return;
+
+      sub.completed = next;
+      const todayKey = toDateKey(new Date());
+      person.dailyLogs[todayKey] = Math.max(0, (person.dailyLogs[todayKey] || 0) + actualDelta);
+
+      saveState();
+      render();
+    }
+
+    function applyCustomAdd(subjectId) {
+      const input = document.getElementById("custom-" + subjectId);
+      const val = parseInt(input.value, 10);
+      if (!val) return;
+      updateSubjectProgress(subjectId, val);
+    }
+
+    /* Two-Step Subject Removal */
+    function requestRemoveSubject(subjectId) {
+      pendingRemoveSubjectId = (pendingRemoveSubjectId === subjectId) ? null : subjectId;
+      pendingRemovePersonId = null;
+      renderSubjects();
+    }
+
+    function cancelRemoveSubject() {
+      pendingRemoveSubjectId = null;
+      renderSubjects();
+    }
+
+    function confirmRemoveSubject(subjectId) {
+      const person = getActivePerson();
+      if (!person) return;
+      person.subjects = person.subjects.filter(s => s.id !== subjectId);
+      pendingRemoveSubjectId = null;
+      saveState();
+      render();
+    }
+
+    function editDayLog(dateKey) {
+      const person = getActivePerson();
+      if (!person) return;
+      const current = person.dailyLogs[dateKey] || 0;
+      const answer = prompt(`Videos completed by ${person.name} on ${dateKey}:`, current);
+      if (answer === null) return;
+      const num = Math.max(0, parseInt(answer, 10) || 0);
+      if (num === 0) {
+        delete person.dailyLogs[dateKey];
+      } else {
+        person.dailyLogs[dateKey] = num;
+      }
+      saveState();
+      render();
+    }
+
+    function resetDemo() {
+      if (!confirm("Reset all students and progress back to sample demo data?")) return;
+      state = getDefaultState();
+      pendingRemovePersonId = null;
+      pendingRemoveSubjectId = null;
+      saveState();
+      render();
+    }
+
+    /* Render Functions */
+    function renderQuote() {
+      document.getElementById("quoteText").textContent = QUOTES[state.quoteIndex % QUOTES.length];
+    }
+
+    function renderPeople() {
+      const tabsEl = document.getElementById("peopleTabs");
+      const confirmSlot = document.getElementById("personConfirmSlot");
+      const compareEl = document.getElementById("compareGrid");
+
+      if (!state.people.length) {
+        tabsEl.innerHTML = `<div class="empty-msg" style="width:100%;">No students added yet. Click <strong>+ Add Person</strong> to add one.</div>`;
+        confirmSlot.innerHTML = "";
+        compareEl.innerHTML = "";
+        return;
+      }
+
+      tabsEl.innerHTML = state.people.map(p => {
+        const { pct } = calcPersonCompletion(p);
+        const isActive = p.id === state.activePersonId;
+        const isPending = p.id === pendingRemovePersonId;
+        return `
+          <div class="person-tab ${isActive ? "active" : ""} ${isPending ? "pending-remove" : ""}" onclick="selectPerson('${p.id}')">
+            <span>${escapeHTML(p.name)}</span>
+            <span class="tab-pct">${pct}%</span>
+            <button class="remove-person-x" title="Remove ${escapeHTML(p.name)}" onclick="requestRemovePerson('${p.id}', event)">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      const pendingPerson = state.people.find(p => p.id === pendingRemovePersonId);
+      if (pendingPerson) {
+        confirmSlot.innerHTML = `
+          <div class="confirm-strip">
+            <span>Confirm if you want to remove <strong>${escapeHTML(pendingPerson.name)}</strong> and all their tracked progress?</span>
+            <div class="confirm-strip-actions">
+              <button class="confirm-yes-btn" onclick="confirmRemovePerson('${pendingPerson.id}')">Confirm Remove</button>
+              <button class="confirm-no-btn" onclick="cancelRemovePerson()">Cancel</button>
+            </div>
+          </div>
+        `;
+      } else {
+        confirmSlot.innerHTML = "";
+      }
+
+      const todayKey = toDateKey(new Date());
+      compareEl.innerHTML = state.people.map(p => {
+        const { done, total, pct } = calcPersonCompletion(p);
+        const { currentStreak } = calcStreaks(p.dailyLogs);
+        const todayCount = p.dailyLogs[todayKey] || 0;
+        const isActive = p.id === state.activePersonId;
+        return `
+          <div class="compare-mini ${isActive ? "active" : ""}" onclick="selectPerson('${p.id}')">
+            <div>
+              <strong>${escapeHTML(p.name)}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">
+                ${escapeHTML(p.exam)} • Today: <strong>${todayCount}</strong> vid
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <strong style="color:var(--accent-hover);">${pct}%</strong>
+              <div style="font-size:0.74rem; color:#1d4ed8;">🔥 ${currentStreak}d streak (${done}/${total})</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCalendar() {
+      const person = getActivePerson();
+      const titleEl = document.getElementById("calOwnerTitle");
+      const statsEl = document.getElementById("streakStats");
+      const gridEl = document.getElementById("calGrid");
+      const monthsEl = document.getElementById("calMonths");
+      const todayEl = document.getElementById("todaySummary");
+
+      if (!person) {
+        titleEl.textContent = "projectG Study Streak";
+        statsEl.innerHTML = "";
+        monthsEl.innerHTML = "";
+        gridEl.innerHTML = "";
+        todayEl.textContent = "Add a student to view their study streak.";
+        return;
+      }
+
+      titleEl.textContent = `${person.name} — projectG Study Streak`;
+
+      const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(person.dailyLogs);
+      statsEl.innerHTML = `
+        <span class="stat-pill">Streak: <strong>${currentStreak} days</strong></span>
+        <span class="stat-pill">Active Days: <strong>${activeDays}</strong></span>
+        <span class="stat-pill">Videos Watched: <strong>${totalLoggedVideos}</strong></span>
+      `;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayKey = toDateKey(today);
+
+      const endOfWeek = new Date(today);
+      endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
+
+      const totalDays = 52 * 7;
+      const startDate = new Date(endOfWeek);
+      startDate.setDate(endOfWeek.getDate() - totalDays + 1);
+
+      let gridHTML = "";
+      let monthsHTML = "";
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      let lastMonthShown = -1;
+
+      for (let w = 0; w < 52; w++) {
+        let weekMonthLabel = "";
+        for (let d = 0; d < 7; d++) {
+          const cellDate = new Date(startDate);
+          cellDate.setDate(startDate.getDate() + w * 7 + d);
+
+          if (cellDate > today) {
+            gridHTML += `<div class="cal-cell empty-pad"></div>`;
+            continue;
+          }
+
+          if (d === 0 || cellDate.getDate() === 1) {
+            const m = cellDate.getMonth();
+            if (m !== lastMonthShown && (d === 0 || cellDate.getDate() <= 7)) {
+              weekMonthLabel = monthNames[m];
+              lastMonthShown = m;
+            }
+          }
+
+          const key = toDateKey(cellDate);
+          const count = person.dailyLogs[key] || 0;
+          const lvl = getBlueLevel(count);
+          const isToday = key === todayKey ? "today-cell" : "";
+          const niceDate = cellDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+          gridHTML += `<div class="cal-cell ${lvl} ${isToday}"
+            data-date="${key}"
+            data-tip="${count} video${count === 1 ? "" : "s"} on ${niceDate}"
+            onclick="editDayLog('${key}')"></div>`;
+        }
+        monthsHTML += `<span>${weekMonthLabel}</span>`;
+      }
+
+      monthsEl.innerHTML = monthsHTML;
+      gridEl.innerHTML = gridHTML;
+
+      const todayCount = person.dailyLogs[todayKey] || 0;
+      todayEl.innerHTML =
+        `Today (${todayKey}): <strong>${todayCount} video${todayCount === 1 ? "" : "s"}</strong> completed`;
+
+      attachTooltips();
+    }
+
+    function attachTooltips() {
+      const tooltip = document.getElementById("tooltip");
+      document.querySelectorAll(".cal-cell[data-tip]").forEach(cell => {
+        cell.addEventListener("mouseenter", () => {
+          tooltip.textContent = cell.dataset.tip;
+          tooltip.style.display = "block";
+        });
+        cell.addEventListener("mousemove", e => {
+          tooltip.style.left = (e.clientX + 12) + "px";
+          tooltip.style.top = (e.clientY - 28) + "px";
+        });
+        cell.addEventListener("mouseleave", () => {
+          tooltip.style.display = "none";
+        });
+      });
+    }
+
+    function renderCompletionCircle() {
+      const person = getActivePerson();
+      const circumference = 2 * Math.PI * 74;
+
+      if (!person) {
+        document.getElementById("ringProgress").style.strokeDashoffset = circumference;
+        document.getElementById("totalPctText").textContent = "0%";
+        document.getElementById("circleMeta").innerHTML = "Add a student to track completion";
+        return;
+      }
+
+      const { total, done, pct } = calcPersonCompletion(person);
+      const offset = circumference * (1 - pct / 100);
+
+      document.getElementById("ringProgress").style.strokeDashoffset = offset;
+      document.getElementById("totalPctText").textContent = `${pct}%`;
+      document.getElementById("circleMeta").innerHTML = `
+        <div><strong>${done}</strong> of <strong>${total}</strong> videos completed</div>
+        <div style="font-size:0.82rem; margin-top:4px;">Across <strong>${person.subjects.length}</strong> subject${person.subjects.length === 1 ? "" : "s"}</div>
+      `;
+    }
+
+    function renderSubjects() {
+      const person = getActivePerson();
+      const titleEl = document.getElementById("subjectsTitle");
+      const grid = document.getElementById("subjectsGrid");
+
+      if (!person) {
+        titleEl.textContent = "Subjects & Video Completion";
+        grid.innerHTML = `<div class="empty-msg">Please add a student above first before adding subjects.</div>`;
+        return;
+      }
+
+      titleEl.textContent = `${person.name} — Subjects Completion`;
+
+      if (!person.subjects.length) {
+        grid.innerHTML = `<div class="empty-msg">No subjects added yet for ${escapeHTML(person.name)}. Click <strong>+ Add Subject</strong> above to add one!</div>`;
+        return;
+      }
+
+      grid.innerHTML = person.subjects.map(sub => {
+        const pct = sub.total > 0 ? Math.round((sub.completed / sub.total) * 100) : 0;
+        const isPending = pendingRemoveSubjectId === sub.id;
+
+        const bottomSection = isPending
+          ? `
+            <div class="confirm-strip" style="margin-top: 4px;">
+              <span>Confirm if you want to remove <strong>${escapeHTML(sub.name)}</strong>?</span>
+              <div class="confirm-strip-actions">
+                <button class="confirm-yes-btn" onclick="confirmRemoveSubject('${sub.id}')">Confirm</button>
+                <button class="confirm-no-btn" onclick="cancelRemoveSubject()">Cancel</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="subject-actions">
+              <button class="mini-btn" onclick="updateSubjectProgress('${sub.id}', -1)" title="Undo 1 video">-1</button>
+              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 1)">+1 Video</button>
+              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 2)">+2</button>
+              <div class="custom-add-wrap">
+                <input type="number" id="custom-${sub.id}" class="custom-num" min="1" value="5" />
+                <button class="mini-btn" onclick="applyCustomAdd('${sub.id}')">+Add</button>
+              </div>
+              <button class="mini-btn danger" onclick="requestRemoveSubject('${sub.id}')" title="Remove subject">✕</button>
+            </div>
+          `;
+
+        return `
+          <div class="subject-card ${isPending ? "pending-remove" : ""}">
+            <div class="subject-top">
+              <div>
+                <div class="subject-name">${escapeHTML(sub.name)}</div>
+                <div class="subject-stats">${sub.completed} / ${sub.total} videos (${pct}%)</div>
+              </div>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width: ${pct}%"></div>
+            </div>
+            ${bottomSection}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function render() {
+      renderQuote();
+      renderPeople();
+      renderCalendar();
+      renderCompletionCircle();
+      renderSubjects();
+    }
+
+    checkAccessOnLoad();
+  </script>
+</body>
+</html>
+
