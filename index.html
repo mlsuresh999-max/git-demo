@@ -24,7 +24,7 @@
       --accent-soft: #fce7f3;
 
       /* Blue Streak Palette */
-      --cal-0: #f8f1f5;
+      --cal-0: #f3eaf0;
       --cal-1: #bae6fd; /* 1 video: Light Blue */
       --cal-2: #60a5fa; /* 2 videos: Medium Blue */
       --cal-3: #2563eb; /* 3-4 videos: Deep Blue */
@@ -569,7 +569,7 @@
       line-height: 1.1;
     }
 
-    /* High-contrast Blue Levels for Real Calendar Cells */
+    /* High-contrast Blue Levels */
     .lvl-0 { background: var(--cal-0); border: 1px solid #ecdce4; color: #5b2141; }
     .lvl-1 { background: var(--cal-1); border: 1px solid #7dd3fc; color: #0c4a6e; }
     .lvl-2 { background: var(--cal-2); border: 1px solid #3b82f6; color: #0f172a; }
@@ -823,6 +823,95 @@
       background: #fff;
     }
 
+    /* Bottom Whole-Year LeetCode-Style Separated-Month Heatmap */
+    .year-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .year-headline {
+      font-size: 1.12rem;
+      color: var(--text-main);
+    }
+    .year-headline strong {
+      font-size: 1.35rem;
+      color: #9d174d;
+    }
+
+    .year-metrics {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .year-metrics strong {
+      color: #1d4ed8;
+    }
+
+    .year-scroll {
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .year-months-row {
+      display: inline-flex;
+      gap: 12px;
+      align-items: flex-start;
+      min-width: max-content;
+      padding: 4px 2px;
+    }
+
+    .ym-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ym-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 13px);
+      grid-auto-columns: 13px;
+      gap: 3px;
+    }
+
+    .ym-cell {
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 0.1s ease, outline 0.1s ease;
+    }
+
+    .ym-cell.empty-pad {
+      background: transparent !important;
+      border: none !important;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .ym-cell:hover:not(.empty-pad) {
+      transform: scale(1.25);
+      outline: 1.5px solid #1e3a8a;
+      z-index: 2;
+    }
+
+    .ym-cell.today-cell {
+      outline: 1.8px solid var(--accent);
+    }
+
+    .ym-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     /* Tooltip */
     .tooltip {
       position: fixed;
@@ -1004,7 +1093,7 @@
         <div>
           <h2 class="section-title" id="subjectsTitle">Subjects & Video Completion</h2>
           <p style="font-size: 0.84rem; color: var(--text-muted);">
-            Update your daily completed videos below — it automatically updates your percentage circle & today's blue streak!
+            Update your daily completed videos below — it automatically updates your percentage circle & both streak calendars!
           </p>
         </div>
         <button class="plus-btn" onclick="togglePanel('addSubjectPanel')">+ Add Subject</button>
@@ -1029,6 +1118,33 @@
       </div>
 
       <div id="subjectsGrid" class="subjects-grid"></div>
+    </section>
+
+    <!-- Bottom Whole-Year Separated-Month LeetCode-Style Progress -->
+    <section class="card">
+      <div class="year-header">
+        <div class="year-headline" id="yearHeadline">
+          <strong>0</strong> videos completed in the past one year
+        </div>
+        <div class="year-metrics" id="yearMetrics"></div>
+      </div>
+
+      <div class="year-scroll">
+        <div id="yearMonthsRow" class="year-months-row"></div>
+      </div>
+
+      <div class="cal-footer">
+        <span id="yearOwnerNote">Whole-year study consistency overview</span>
+        <div class="legend">
+          <span>Less</span>
+          <span class="legend-box lvl-0" title="0 videos"></span>
+          <span class="legend-box lvl-1" title="1 video (Light Blue)"></span>
+          <span class="legend-box lvl-2" title="2 videos (Medium Blue)"></span>
+          <span class="legend-box lvl-3" title="3-4 videos (Deep Blue)"></span>
+          <span class="legend-box lvl-4" title="More than 4 videos (Full Dark Blue)"></span>
+          <span>More (5+)</span>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1099,6 +1215,11 @@
       d.setHours(0, 0, 0, 0);
       d.setDate(d.getDate() - n);
       return toDateKey(d);
+    }
+
+    function dateKeyToDayIndex(key) {
+      const [y, m, d] = key.split("-").map(Number);
+      return Math.round(Date.UTC(y, m - 1, d) / 86400000);
     }
 
     function buildSampleDailyLogs(seedOffset = 0) {
@@ -1339,6 +1460,25 @@
         }
       }
 
+      // Calculate all-time max streak & totals
+      const positiveKeys = Object.keys(dailyLogs)
+        .filter(k => (dailyLogs[k] || 0) > 0)
+        .sort();
+
+      let maxStreak = 0;
+      let run = 0;
+      let prevIdx = null;
+      positiveKeys.forEach(k => {
+        const idx = dateKeyToDayIndex(k);
+        if (prevIdx !== null && idx === prevIdx + 1) {
+          run++;
+        } else {
+          run = 1;
+        }
+        if (run > maxStreak) maxStreak = run;
+        prevIdx = idx;
+      });
+
       let activeDays = 0;
       let totalLoggedVideos = 0;
       Object.values(dailyLogs).forEach(v => {
@@ -1348,7 +1488,7 @@
         }
       });
 
-      return { currentStreak, activeDays, totalLoggedVideos };
+      return { currentStreak, maxStreak, activeDays, totalLoggedVideos };
     }
 
     function getBlueLevel(count) {
@@ -1682,12 +1822,10 @@
       let monthVideos = 0;
       let gridHTML = "";
 
-      // Leading empty slots before the 1st of the month
       for (let i = 0; i < firstWeekday; i++) {
         gridHTML += `<div class="cal-day empty-slot"></div>`;
       }
 
-      // Exact days 1..daysInMonth
       for (let day = 1; day <= daysInMonth; day++) {
         const cellDate = new Date(calViewYear, calViewMonth, day);
         const key = toDateKey(cellDate);
@@ -1728,13 +1866,105 @@
       const todayCount = person.dailyLogs[todayKey] || 0;
       todayEl.innerHTML =
         `Today (${todayKey}): <strong>${todayCount} video${todayCount === 1 ? "" : "s"}</strong> completed`;
+    }
+
+    function renderYearlyHeatmap() {
+      const person = getActivePerson();
+      const headlineEl = document.getElementById("yearHeadline");
+      const metricsEl = document.getElementById("yearMetrics");
+      const rowEl = document.getElementById("yearMonthsRow");
+      const noteEl = document.getElementById("yearOwnerNote");
+
+      if (!person) {
+        headlineEl.innerHTML = `<strong>0</strong> videos completed in the past one year`;
+        metricsEl.innerHTML = "";
+        rowEl.innerHTML = `<div class="empty-msg">Add a student to view their whole-year progress.</div>`;
+        noteEl.textContent = "Whole-year study consistency overview";
+        attachTooltips();
+        return;
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const todayKey = toDateKey(today);
+
+      // Start 1 year ago (same date last year, matching LeetCode's 12/13 month separated blocks)
+      const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+      oneYearAgo.setHours(0, 0, 0, 0);
+
+      let yearVideos = 0;
+      let yearActiveDays = 0;
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      let blocksHTML = "";
+      let cursorYear = oneYearAgo.getFullYear();
+      let cursorMonth = oneYearAgo.getMonth();
+
+      while (
+        cursorYear < today.getFullYear() ||
+        (cursorYear === today.getFullYear() && cursorMonth <= today.getMonth())
+      ) {
+        const monthFirst = new Date(cursorYear, cursorMonth, 1);
+        const monthLast = new Date(cursorYear, cursorMonth + 1, 0);
+
+        const segStart = monthFirst < oneYearAgo ? new Date(oneYearAgo) : monthFirst;
+        const segEnd = monthLast > today ? new Date(today) : monthLast;
+
+        let cellsHTML = "";
+        const leadingPads = segStart.getDay();
+        for (let p = 0; p < leadingPads; p++) {
+          cellsHTML += `<div class="ym-cell empty-pad"></div>`;
+        }
+
+        const iter = new Date(segStart);
+        while (iter <= segEnd) {
+          const key = toDateKey(iter);
+          const count = person.dailyLogs[key] || 0;
+          yearVideos += count;
+          if (count > 0) yearActiveDays++;
+
+          const lvl = getBlueLevel(count);
+          const isToday = key === todayKey ? "today-cell" : "";
+          const niceDate = iter.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+          cellsHTML += `
+            <div class="ym-cell ${lvl} ${isToday}"
+                 data-tip="${count} video${count === 1 ? "" : "s"} on ${niceDate}"
+                 onclick="editDayLog('${key}')"></div>
+          `;
+          iter.setDate(iter.getDate() + 1);
+        }
+
+        blocksHTML += `
+          <div class="ym-block">
+            <div class="ym-grid">${cellsHTML}</div>
+            <span class="ym-label">${monthNames[cursorMonth]}</span>
+          </div>
+        `;
+
+        cursorMonth++;
+        if (cursorMonth > 11) {
+          cursorMonth = 0;
+          cursorYear++;
+        }
+      }
+
+      const { currentStreak, maxStreak } = calcStreaks(person.dailyLogs);
+      headlineEl.innerHTML = `<strong>${yearVideos}</strong> video${yearVideos === 1 ? "" : "s"} completed in the past one year`;
+      metricsEl.innerHTML = `
+        <span>Total active days: <strong>${yearActiveDays}</strong></span>
+        <span>Current streak: <strong>${currentStreak}</strong></span>
+        <span>All-time max streak: <strong>${maxStreak}</strong></span>
+      `;
+      rowEl.innerHTML = blocksHTML;
+      noteEl.textContent = `${person.name} — Whole-Year projectG Study Progress (Click any square to edit)`;
 
       attachTooltips();
     }
 
     function attachTooltips() {
       const tooltip = document.getElementById("tooltip");
-      document.querySelectorAll(".cal-day[data-tip]").forEach(cell => {
+      document.querySelectorAll("[data-tip]").forEach(cell => {
         cell.addEventListener("mouseenter", () => {
           tooltip.textContent = cell.dataset.tip;
           tooltip.style.display = "block";
@@ -1840,6 +2070,7 @@
       renderCalendar();
       renderCompletionCircle();
       renderSubjects();
+      renderYearlyHeatmap();
     }
 
     /* Boot App (Firebase Live Sync) */
