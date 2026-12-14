@@ -1,11 +1,14 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Progress Tracker — projectG</title>
+
+  <!-- Firebase Compat SDKs for Live Teammate Sync -->
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-database-compat.js"></script>
+
   <style>
     :root {
       --bg-main: #fff0f5;
@@ -139,6 +142,34 @@
       position: relative;
     }
 
+    .sync-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+    }
+    .sync-badge.live {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .sync-badge.error {
+      background: #fff1f2;
+      border-color: #fda4af;
+      color: #be123c;
+    }
+    .sync-badge.local {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
     .header-actions {
       position: absolute;
       top: 16px;
@@ -147,11 +178,12 @@
       gap: 8px;
     }
 
-    @media (max-width: 680px) {
-      .header-actions {
+    @media (max-width: 780px) {
+      .sync-badge, .header-actions {
         position: static;
+        display: inline-flex;
         justify-content: center;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
       }
     }
 
@@ -782,7 +814,7 @@
     <div class="auth-card">
       <div class="auth-icon">🔑</div>
       <h1>Progress Tracker</h1>
-      <p>Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
+      <p id="authSubtitle">Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
       <input
         type="password"
         id="authCodeInput"
@@ -801,6 +833,7 @@
   <div id="appContainer" class="container">
     <!-- Top Header + Consistency Quote -->
     <header class="card top-header">
+      <span id="syncBadge" class="sync-badge local">🟡 Connecting...</span>
       <div class="header-actions">
         <button class="btn-outline" onclick="changeAccessCode()">🔑 Change Code</button>
         <button class="btn-outline" onclick="lockWebsite()">🔒 Lock</button>
@@ -958,29 +991,186 @@
 
   <script>
     // =========================================================
-    // ADMIN ACCESS CODE CONFIGURATION
-    // Change this value and re-upload/save to require everyone
-    // to log in once with the new code.
+    // 1. DEFAULT ACCESS CODE (Change anytime)
     // =========================================================
     const DEFAULT_ACCESS_CODE = "projectG123";
 
-    const STORAGE_KEY = "exam_progress_tracker_pink_v2";
+    // =========================================================
+    // 2. YOUR CONNECTED FIREBASE CONFIG
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-MbFjvReRmgsKO1rtZAT7o7VQs1PG0QA",
+      authDomain: "pogresstracker.firebaseapp.com",
+      databaseURL: "https://pogresstracker-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "pogresstracker",
+      storageBucket: "pogresstracker.firebasestorage.app",
+      messagingSenderId: "752694086322",
+      appId: "1:752694086322:web:1891a13318a1a0da0d57ab",
+      measurementId: "G-JDZJ094M5D"
+    };
+
+    const STORAGE_KEY = "exam_progress_tracker_pink_v3";
     const AUTH_KEY = "projectg_verified_code_v1";
     const CUSTOM_CODE_KEY = "projectg_custom_code_v1";
+    const VIEW_PREF_KEY = "projectg_view_pref_v1";
 
     const QUOTES = [
+      '"Work when you do not feel like it..."',
       '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
       '"Small daily progress over months creates results no last-minute cramming can ever match."',
       '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
       '"One more video, one more concept, one more day of discipline — keep your streak alive!"'
     ];
 
-    // Two-step removal state
     let pendingRemovePersonId = null;
     let pendingRemoveSubjectId = null;
+    let firebaseStatus = "connecting";
+
+    const isFirebaseConfigured = Boolean(
+      typeof firebase !== "undefined" &&
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("PASTE_") &&
+      firebaseConfig.databaseURL &&
+      !firebaseConfig.databaseURL.startsWith("PASTE_")
+    );
+
+    let dbRoot = null;
+    let cloudAccessCode = DEFAULT_ACCESS_CODE;
+
+    /* Date & Sample Data Helpers */
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function daysAgoKey(n) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - n);
+      return toDateKey(d);
+    }
+
+    function buildSampleDailyLogs(seedOffset = 0) {
+      const pattern = [5, 2, 1, 3, 6, 0, 4, 2, 1, 5, 3, 2, 0, 1, 4, 6, 2, 3, 1, 0, 2, 5];
+      const logs = {};
+      for (let i = 0; i < 65; i++) {
+        const val = pattern[(i + seedOffset) % pattern.length];
+        if (val > 0) logs[daysAgoKey(i)] = val;
+      }
+      return logs;
+    }
+
+    function getDefaultPeople() {
+      return [
+        {
+          id: "p1",
+          createdAt: 1,
+          name: "Person 1 (Alex)",
+          exam: "GATE / Aptitude",
+          subjects: [
+            { id: "s1", name: "Quantitative Aptitude", total: 40, completed: 24 },
+            { id: "s2", name: "Logical Reasoning", total: 30, completed: 18 },
+            { id: "s3", name: "General Awareness", total: 25, completed: 10 }
+          ],
+          dailyLogs: buildSampleDailyLogs(0)
+        },
+        {
+          id: "p2",
+          createdAt: 2,
+          name: "Person 2 (Priya)",
+          exam: "SSC / Banking",
+          subjects: [
+            { id: "s4", name: "Mathematics", total: 50, completed: 20 },
+            { id: "s5", name: "English Comprehension", total: 30, completed: 21 },
+            { id: "s6", name: "Current Affairs", total: 20, completed: 8 }
+          ],
+          dailyLogs: buildSampleDailyLogs(3)
+        }
+      ];
+    }
+
+    function loadViewPrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(VIEW_PREF_KEY)) || { quoteIndex: 0, activePersonId: "p1" };
+      } catch {
+        return { quoteIndex: 0, activePersonId: "p1" };
+      }
+    }
+
+    function saveViewPrefs() {
+      localStorage.setItem(VIEW_PREF_KEY, JSON.stringify({
+        quoteIndex: state.quoteIndex,
+        activePersonId: state.activePersonId
+      }));
+    }
+
+    function normalizePeople(rawPeople) {
+      if (!rawPeople) return [];
+      const arr = Array.isArray(rawPeople) ? rawPeople : Object.values(rawPeople);
+      return arr
+        .filter(Boolean)
+        .map(p => ({
+          id: p.id,
+          createdAt: p.createdAt || 0,
+          name: p.name || "Student",
+          exam: p.exam || "Competitive Exam",
+          subjects: p.subjects ? (Array.isArray(p.subjects) ? p.subjects : Object.values(p.subjects)).filter(Boolean) : [],
+          dailyLogs: p.dailyLogs || {}
+        }))
+        .sort((a, b) => (a.createdAt - b.createdAt) || String(a.id).localeCompare(String(b.id)));
+    }
+
+    function peopleArrayToMap(arr) {
+      const map = {};
+      arr.forEach(p => { map[p.id] = p; });
+      return map;
+    }
+
+    function loadLocalState() {
+      const prefs = loadViewPrefs();
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.people)) {
+          return {
+            quoteIndex: prefs.quoteIndex || 0,
+            activePersonId: prefs.activePersonId || (raw.people[0] ? raw.people[0].id : null),
+            people: normalizePeople(raw.people)
+          };
+        }
+      } catch {}
+      return {
+        quoteIndex: prefs.quoteIndex || 0,
+        activePersonId: prefs.activePersonId || "p1",
+        people: getDefaultPeople()
+      };
+    }
+
+    let state = loadLocalState();
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ people: state.people }));
+      saveViewPrefs();
+    }
+
+    function syncPersonToCloud(person) {
+      saveViewPrefs();
+      if (isFirebaseConfigured && dbRoot) {
+        dbRoot.child("people/" + person.id).set(person).catch(err => {
+          alert("Could not save to Firebase! Please check that your Realtime Database Rules are set to true.");
+          console.error(err);
+        });
+      } else {
+        saveLocalState();
+      }
+    }
 
     /* Access Control Functions */
     function getRequiredAccessCode() {
+      if (isFirebaseConfigured) {
+        return cloudAccessCode || DEFAULT_ACCESS_CODE;
+      }
       try {
         const saved = JSON.parse(localStorage.getItem(CUSTOM_CODE_KEY));
         if (saved && saved.baseDefault === DEFAULT_ACCESS_CODE && saved.customCode) {
@@ -1038,7 +1228,7 @@
         return;
       }
 
-      const nextCode = prompt("Enter the NEW access code (existing logins will expire until they enter this new code):");
+      const nextCode = prompt("Enter the NEW access code (all teammates will be asked to enter this new code once):");
       if (nextCode === null) return;
       const trimmed = nextCode.trim();
       if (trimmed.length < 3) {
@@ -1046,13 +1236,18 @@
         return;
       }
 
-      localStorage.setItem(CUSTOM_CODE_KEY, JSON.stringify({
-        baseDefault: DEFAULT_ACCESS_CODE,
-        customCode: trimmed
-      }));
+      if (isFirebaseConfigured && dbRoot) {
+        cloudAccessCode = trimmed;
+        dbRoot.child("accessCode").set(trimmed);
+      } else {
+        localStorage.setItem(CUSTOM_CODE_KEY, JSON.stringify({
+          baseDefault: DEFAULT_ACCESS_CODE,
+          customCode: trimmed
+        }));
+      }
 
       localStorage.removeItem(AUTH_KEY);
-      alert("Access code updated! You will now be asked to sign in once with the new code.");
+      alert("Access code updated! Everyone will now need to enter the new code once.");
       checkAccessOnLoad();
     }
 
@@ -1061,77 +1256,7 @@
       checkAccessOnLoad();
     }
 
-    /* Date & Sample Data Helpers */
-    function toDateKey(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const d = String(date.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function daysAgoKey(n) {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() - n);
-      return toDateKey(d);
-    }
-
-    function buildSampleDailyLogs(seedOffset = 0) {
-      const pattern = [5, 2, 1, 3, 6, 0, 4, 2, 1, 5, 3, 2, 0, 1, 4, 6, 2, 3, 1, 0, 2, 5];
-      const logs = {};
-      for (let i = 0; i < 65; i++) {
-        const val = pattern[(i + seedOffset) % pattern.length];
-        if (val > 0) logs[daysAgoKey(i)] = val;
-      }
-      return logs;
-    }
-
-    function getDefaultState() {
-      return {
-        quoteIndex: 0,
-        activePersonId: "p1",
-        people: [
-          {
-            id: "p1",
-            name: "Person 1 (Alex)",
-            exam: "GATE / Aptitude",
-            subjects: [
-              { id: "s1", name: "Quantitative Aptitude", total: 40, completed: 24 },
-              { id: "s2", name: "Logical Reasoning", total: 30, completed: 18 },
-              { id: "s3", name: "General Awareness", total: 25, completed: 10 }
-            ],
-            dailyLogs: buildSampleDailyLogs(0)
-          },
-          {
-            id: "p2",
-            name: "Person 2 (Priya)",
-            exam: "SSC / Banking",
-            subjects: [
-              { id: "s4", name: "Mathematics", total: 50, completed: 20 },
-              { id: "s5", name: "English Comprehension", total: 30, completed: 21 },
-              { id: "s6", name: "Current Affairs", total: 20, completed: 8 }
-            ],
-            dailyLogs: buildSampleDailyLogs(3)
-          }
-        ]
-      };
-    }
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : getDefaultState();
-      } catch {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
+    /* App Helpers */
     function escapeHTML(str) {
       return String(str).replace(/[&<>"']/g, ch => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1188,7 +1313,7 @@
     /* Actions */
     function nextQuote() {
       state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
-      saveState();
+      saveViewPrefs();
       renderQuote();
     }
 
@@ -1200,7 +1325,7 @@
       state.activePersonId = id;
       pendingRemovePersonId = null;
       pendingRemoveSubjectId = null;
-      saveState();
+      saveViewPrefs();
       render();
     }
 
@@ -1212,6 +1337,7 @@
 
       const newPerson = {
         id: "p" + Date.now(),
+        createdAt: Date.now(),
         name,
         exam: examEl.value.trim() || "Competitive Exam",
         subjects: [],
@@ -1224,7 +1350,8 @@
       nameEl.value = "";
       examEl.value = "";
       document.getElementById("addPersonPanel").classList.remove("open");
-      saveState();
+
+      syncPersonToCloud(newPerson);
       render();
     }
 
@@ -1248,7 +1375,13 @@
       }
       pendingRemovePersonId = null;
       pendingRemoveSubjectId = null;
-      saveState();
+      saveViewPrefs();
+
+      if (isFirebaseConfigured && dbRoot) {
+        dbRoot.child("people/" + personId).remove();
+      } else {
+        saveLocalState();
+      }
       render();
     }
 
@@ -1279,7 +1412,8 @@
       totalEl.value = "";
       doneEl.value = "0";
       document.getElementById("addSubjectPanel").classList.remove("open");
-      saveState();
+
+      syncPersonToCloud(person);
       render();
     }
 
@@ -1298,7 +1432,7 @@
       const todayKey = toDateKey(new Date());
       person.dailyLogs[todayKey] = Math.max(0, (person.dailyLogs[todayKey] || 0) + actualDelta);
 
-      saveState();
+      syncPersonToCloud(person);
       render();
     }
 
@@ -1326,7 +1460,8 @@
       if (!person) return;
       person.subjects = person.subjects.filter(s => s.id !== subjectId);
       pendingRemoveSubjectId = null;
-      saveState();
+
+      syncPersonToCloud(person);
       render();
     }
 
@@ -1342,20 +1477,46 @@
       } else {
         person.dailyLogs[dateKey] = num;
       }
-      saveState();
+
+      syncPersonToCloud(person);
       render();
     }
 
     function resetDemo() {
       if (!confirm("Reset all students and progress back to sample demo data?")) return;
-      state = getDefaultState();
+      const demoPeople = getDefaultPeople();
+      state.people = demoPeople;
+      state.activePersonId = demoPeople[0].id;
       pendingRemovePersonId = null;
       pendingRemoveSubjectId = null;
-      saveState();
+      saveViewPrefs();
+
+      if (isFirebaseConfigured && dbRoot) {
+        dbRoot.child("people").set(peopleArrayToMap(demoPeople));
+      } else {
+        saveLocalState();
+      }
       render();
     }
 
     /* Render Functions */
+    function renderSyncBadge() {
+      const badge = document.getElementById("syncBadge");
+      if (!isFirebaseConfigured) {
+        badge.className = "sync-badge local";
+        badge.textContent = "🟡 Local Mode";
+      } else if (firebaseStatus === "live") {
+        badge.className = "sync-badge live";
+        badge.textContent = "🟢 Live Sync Active";
+      } else if (firebaseStatus === "error") {
+        badge.className = "sync-badge error";
+        badge.textContent = "🔴 Firebase Locked (Set Rules to true)";
+      } else {
+        badge.className = "sync-badge local";
+        badge.textContent = "🟡 Connecting to Firebase...";
+      }
+    }
+
     function renderQuote() {
       document.getElementById("quoteText").textContent = QUOTES[state.quoteIndex % QUOTES.length];
     }
@@ -1371,6 +1532,9 @@
         compareEl.innerHTML = "";
         return;
       }
+
+      const active = getActivePerson();
+      if (active) state.activePersonId = active.id;
 
       tabsEl.innerHTML = state.people.map(p => {
         const { pct } = calcPersonCompletion(p);
@@ -1610,6 +1774,7 @@
     }
 
     function render() {
+      renderSyncBadge();
       renderQuote();
       renderPeople();
       renderCalendar();
@@ -1617,8 +1782,44 @@
       renderSubjects();
     }
 
-    checkAccessOnLoad();
+    /* Boot App (Firebase Live Sync) */
+    if (isFirebaseConfigured) {
+      firebase.initializeApp(firebaseConfig);
+      dbRoot = firebase.database().ref("projectG_tracker");
+
+      dbRoot.on("value", snapshot => {
+        firebaseStatus = "live";
+        if (!snapshot.exists()) {
+          const initialPayload = {
+            accessCode: DEFAULT_ACCESS_CODE,
+            people: peopleArrayToMap(getDefaultPeople())
+          };
+          dbRoot.set(initialPayload);
+          return;
+        }
+
+        const data = snapshot.val() || {};
+        cloudAccessCode = data.accessCode || DEFAULT_ACCESS_CODE;
+        state.people = normalizePeople(data.people);
+
+        if (!state.people.some(p => p.id === state.activePersonId)) {
+          state.activePersonId = state.people[0] ? state.people[0].id : null;
+        }
+
+        checkAccessOnLoad();
+      }, error => {
+        firebaseStatus = "error";
+        console.error("Firebase sync error:", error);
+        const errEl = document.getElementById("authError");
+        if (errEl && error && error.code === "PERMISSION_DENIED") {
+          errEl.textContent = "Database is locked! Go to Firebase → Realtime Database → Rules and set .read & .write to true.";
+        }
+        renderSyncBadge();
+      });
+    } else {
+      firebaseStatus = "local";
+      checkAccessOnLoad();
+    }
   </script>
 </body>
 </html>
-
