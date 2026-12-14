@@ -24,7 +24,7 @@
       --accent-soft: #fce7f3;
 
       /* Blue Streak Palette */
-      --cal-0: #f3edf1;
+      --cal-0: #f8f1f5;
       --cal-1: #bae6fd; /* 1 video: Light Blue */
       --cal-2: #60a5fa; /* 2 videos: Medium Blue */
       --cal-3: #2563eb; /* 3-4 videos: Deep Blue */
@@ -426,21 +426,21 @@
       background: var(--accent-soft);
     }
 
-    /* Main Row: Calendar + Total Completion Circle */
+    /* Main Row: Real Calendar + Total Completion Circle */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1.85fr 1fr;
       gap: 20px;
       align-items: stretch;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 920px) {
       .dashboard-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    /* projectG Study Streak Calendar */
+    /* Real Monthly Calendar */
     .cal-header {
       display: flex;
       justify-content: space-between;
@@ -452,9 +452,9 @@
 
     .streak-stats {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
@@ -467,81 +467,123 @@
     }
     .stat-pill strong { color: #1d4ed8; }
 
-    .cal-scroll {
-      overflow-x: auto;
-      padding-bottom: 6px;
-    }
-
-    .cal-wrapper {
-      display: inline-block;
-      min-width: 680px;
-    }
-
-    .cal-months {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 13px;
-      gap: 2px;
-      margin-left: 30px;
-      margin-bottom: 5px;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      height: 15px;
-    }
-
-    .cal-body {
+    .cal-nav {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-label {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #831843;
+    }
+
+    .cal-nav-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-arrow-btn {
+      background: #fff;
+      color: var(--accent-hover);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .nav-arrow-btn:hover { background: var(--accent-soft); }
+
+    .cal-weekdays-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cal-month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 6px;
     }
 
-    .cal-weekdays {
-      display: grid;
-      grid-template-rows: repeat(7, 11px);
-      gap: 2px;
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      width: 24px;
-      line-height: 11px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(7, 11px);
-      grid-auto-columns: 11px;
-      gap: 2px;
-    }
-
-    .cal-cell {
-      width: 11px;
-      height: 11px;
-      border-radius: 2.5px;
-      background: var(--cal-0);
+    .cal-day {
+      min-height: 54px;
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       cursor: pointer;
-      transition: transform 0.1s ease, outline 0.1s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+      user-select: none;
     }
 
-    .cal-cell.empty-pad {
+    .cal-day.empty-slot {
       background: transparent;
+      border: 1px dashed rgba(244, 114, 182, 0.22);
       cursor: default;
       pointer-events: none;
     }
 
-    .cal-cell:hover:not(.empty-pad) {
-      transform: scale(1.25);
-      outline: 1.5px solid #1e3a8a;
-      z-index: 2;
+    .cal-day.future-day {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .cal-cell.today-cell {
-      outline: 1.5px solid var(--accent);
+    .cal-day:hover:not(.empty-slot):not(.future-day) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
     }
 
-    .lvl-0 { background: var(--cal-0); border: 1px solid #eadce3; }
-    .lvl-1 { background: var(--cal-1); }
-    .lvl-2 { background: var(--cal-2); }
-    .lvl-3 { background: var(--cal-3); }
-    .lvl-4 { background: var(--cal-4); }
+    .cal-day.today-cell {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .day-num {
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .day-vid {
+      font-size: 0.7rem;
+      font-weight: 700;
+      opacity: 0.95;
+      line-height: 1.1;
+    }
+
+    /* High-contrast Blue Levels for Real Calendar Cells */
+    .lvl-0 { background: var(--cal-0); border: 1px solid #ecdce4; color: #5b2141; }
+    .lvl-1 { background: var(--cal-1); border: 1px solid #7dd3fc; color: #0c4a6e; }
+    .lvl-2 { background: var(--cal-2); border: 1px solid #3b82f6; color: #0f172a; }
+    .lvl-3 { background: var(--cal-3); border: 1px solid #1d4ed8; color: #ffffff; }
+    .lvl-4 { background: var(--cal-4); border: 1px solid #172554; color: #ffffff; }
+
+    @media (max-width: 520px) {
+      .cal-day {
+        min-height: 44px;
+        padding: 4px 2px;
+      }
+      .day-num { font-size: 0.8rem; }
+      .day-vid { font-size: 0.64rem; }
+    }
 
     .cal-footer {
       display: flex;
@@ -549,7 +591,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.78rem;
       color: var(--text-muted);
     }
@@ -561,8 +603,8 @@
     }
 
     .legend-box {
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       border-radius: 3px;
       display: inline-block;
     }
@@ -883,37 +925,40 @@
       <div id="compareGrid" class="compare-grid"></div>
     </section>
 
-    <!-- Calendar (Left) + Total Percentage Circle (Right) -->
+    <!-- Real Monthly Calendar (Left) + Total Percentage Circle (Right) -->
     <section class="dashboard-grid">
-      <!-- projectG Study Streak Calendar -->
+      <!-- projectG Study Streak Real Calendar -->
       <div class="card">
         <div class="cal-header">
           <div>
             <h2 class="section-title" id="calOwnerTitle">projectG Study Streak</h2>
             <p style="font-size: 0.82rem; color: var(--text-muted);">
-              Hover any square to view videos completed; click any square to edit that day's count.
+              Click any date (today or past) to edit videos completed on that day.
             </p>
           </div>
           <div class="streak-stats" id="streakStats"></div>
         </div>
 
-        <div class="cal-scroll">
-          <div class="cal-wrapper">
-            <div id="calMonths" class="cal-months"></div>
-            <div class="cal-body">
-              <div class="cal-weekdays">
-                <span></span>
-                <span>Mon</span>
-                <span></span>
-                <span>Wed</span>
-                <span></span>
-                <span>Fri</span>
-                <span></span>
-              </div>
-              <div id="calGrid" class="cal-grid"></div>
-            </div>
+        <div class="cal-nav">
+          <span id="calMonthLabel" class="cal-month-label">December 2026</span>
+          <div class="cal-nav-btns">
+            <button class="nav-arrow-btn" onclick="changeCalendarMonth(-1)">◀ Prev</button>
+            <button class="nav-arrow-btn" onclick="goToTodayMonth()">Today</button>
+            <button class="nav-arrow-btn" onclick="changeCalendarMonth(1)">Next ▶</button>
           </div>
         </div>
+
+        <div class="cal-weekdays-row">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+
+        <div id="calGrid" class="cal-month-grid"></div>
 
         <div class="cal-footer">
           <span id="todaySummary"></span>
@@ -1015,7 +1060,6 @@
     const VIEW_PREF_KEY = "projectg_view_pref_v1";
 
     const QUOTES = [
-      '"Work when you do not feel like it..."',
       '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
       '"Small daily progress over months creates results no last-minute cramming can ever match."',
       '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
@@ -1025,6 +1069,11 @@
     let pendingRemovePersonId = null;
     let pendingRemoveSubjectId = null;
     let firebaseStatus = "connecting";
+
+    // Real calendar viewed month & year
+    const nowRef = new Date();
+    let calViewYear = nowRef.getFullYear();
+    let calViewMonth = nowRef.getMonth();
 
     const isFirebaseConfigured = Boolean(
       typeof firebase !== "undefined" &&
@@ -1310,6 +1359,21 @@
       return "lvl-4";
     }
 
+    /* Calendar Month Navigation */
+    function changeCalendarMonth(offset) {
+      const d = new Date(calViewYear, calViewMonth + offset, 1);
+      calViewYear = d.getFullYear();
+      calViewMonth = d.getMonth();
+      renderCalendar();
+    }
+
+    function goToTodayMonth() {
+      const t = new Date();
+      calViewYear = t.getFullYear();
+      calViewMonth = t.getMonth();
+      renderCalendar();
+    }
+
     /* Actions */
     function nextQuote() {
       state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
@@ -1591,14 +1655,16 @@
       const person = getActivePerson();
       const titleEl = document.getElementById("calOwnerTitle");
       const statsEl = document.getElementById("streakStats");
+      const monthLabelEl = document.getElementById("calMonthLabel");
       const gridEl = document.getElementById("calGrid");
-      const monthsEl = document.getElementById("calMonths");
       const todayEl = document.getElementById("todaySummary");
+
+      const viewDate = new Date(calViewYear, calViewMonth, 1);
+      monthLabelEl.textContent = viewDate.toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
       if (!person) {
         titleEl.textContent = "projectG Study Streak";
         statsEl.innerHTML = "";
-        monthsEl.innerHTML = "";
         gridEl.innerHTML = "";
         todayEl.textContent = "Add a student to view their study streak.";
         return;
@@ -1606,64 +1672,58 @@
 
       titleEl.textContent = `${person.name} — projectG Study Streak`;
 
-      const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(person.dailyLogs);
-      statsEl.innerHTML = `
-        <span class="stat-pill">Streak: <strong>${currentStreak} days</strong></span>
-        <span class="stat-pill">Active Days: <strong>${activeDays}</strong></span>
-        <span class="stat-pill">Videos Watched: <strong>${totalLoggedVideos}</strong></span>
-      `;
-
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const todayKey = toDateKey(today);
 
-      const endOfWeek = new Date(today);
-      endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
+      const firstWeekday = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
 
-      const totalDays = 52 * 7;
-      const startDate = new Date(endOfWeek);
-      startDate.setDate(endOfWeek.getDate() - totalDays + 1);
-
+      let monthVideos = 0;
       let gridHTML = "";
-      let monthsHTML = "";
-      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      let lastMonthShown = -1;
 
-      for (let w = 0; w < 52; w++) {
-        let weekMonthLabel = "";
-        for (let d = 0; d < 7; d++) {
-          const cellDate = new Date(startDate);
-          cellDate.setDate(startDate.getDate() + w * 7 + d);
-
-          if (cellDate > today) {
-            gridHTML += `<div class="cal-cell empty-pad"></div>`;
-            continue;
-          }
-
-          if (d === 0 || cellDate.getDate() === 1) {
-            const m = cellDate.getMonth();
-            if (m !== lastMonthShown && (d === 0 || cellDate.getDate() <= 7)) {
-              weekMonthLabel = monthNames[m];
-              lastMonthShown = m;
-            }
-          }
-
-          const key = toDateKey(cellDate);
-          const count = person.dailyLogs[key] || 0;
-          const lvl = getBlueLevel(count);
-          const isToday = key === todayKey ? "today-cell" : "";
-          const niceDate = cellDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-
-          gridHTML += `<div class="cal-cell ${lvl} ${isToday}"
-            data-date="${key}"
-            data-tip="${count} video${count === 1 ? "" : "s"} on ${niceDate}"
-            onclick="editDayLog('${key}')"></div>`;
-        }
-        monthsHTML += `<span>${weekMonthLabel}</span>`;
+      // Leading empty slots before the 1st of the month
+      for (let i = 0; i < firstWeekday; i++) {
+        gridHTML += `<div class="cal-day empty-slot"></div>`;
       }
 
-      monthsEl.innerHTML = monthsHTML;
+      // Exact days 1..daysInMonth
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(calViewYear, calViewMonth, day);
+        const key = toDateKey(cellDate);
+        const count = person.dailyLogs[key] || 0;
+        const isFuture = cellDate > today;
+        const isToday = key === todayKey;
+
+        if (!isFuture) monthVideos += count;
+
+        const lvl = isFuture ? "lvl-0" : getBlueLevel(count);
+        const niceDate = cellDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+        const tip = isFuture
+          ? `${niceDate} (Upcoming)`
+          : `${count} video${count === 1 ? "" : "s"} on ${niceDate}`;
+
+        const clickAttr = isFuture ? "" : `onclick="editDayLog('${key}')"`;
+
+        gridHTML += `
+          <div class="cal-day ${lvl} ${isToday ? "today-cell" : ""} ${isFuture ? "future-day" : ""}"
+               data-tip="${tip}"
+               ${clickAttr}>
+            <span class="day-num">${day}</span>
+            <span class="day-vid">${!isFuture && count > 0 ? `${count} vid` : ""}</span>
+          </div>
+        `;
+      }
+
       gridEl.innerHTML = gridHTML;
+
+      const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(person.dailyLogs);
+      statsEl.innerHTML = `
+        <span class="stat-pill">Streak: <strong>${currentStreak}d</strong></span>
+        <span class="stat-pill">This Month: <strong>${monthVideos} vid</strong></span>
+        <span class="stat-pill">Active Days: <strong>${activeDays}</strong></span>
+        <span class="stat-pill">All-Time: <strong>${totalLoggedVideos} vid</strong></span>
+      `;
 
       const todayCount = person.dailyLogs[todayKey] || 0;
       todayEl.innerHTML =
@@ -1674,7 +1734,7 @@
 
     function attachTooltips() {
       const tooltip = document.getElementById("tooltip");
-      document.querySelectorAll(".cal-cell[data-tip]").forEach(cell => {
+      document.querySelectorAll(".cal-day[data-tip]").forEach(cell => {
         cell.addEventListener("mouseenter", () => {
           tooltip.textContent = cell.dataset.tip;
           tooltip.style.display = "block";
