@@ -11,24 +11,89 @@
 
   <style>
     :root {
-      --bg-main: #fff0f5;
       --bg-gradient: linear-gradient(135deg, #fff0f6 0%, #ffe4ef 50%, #fdf2f8 100%);
+      --header-gradient: linear-gradient(135deg, #ffffff 0%, #ffe8f2 100%);
       --card-bg: #ffffff;
       --card-soft: #fff7fa;
+      --panel-bg: #fff5f9;
+      --input-bg: #ffffff;
+      --quote-bg: rgba(255, 255, 255, 0.78);
       --border: #f9cfe0;
       --border-strong: #f472b6;
       --text-main: #3b0726;
       --text-muted: #834768;
+      --heading-color: #9d174d;
+      --section-heading: #831843;
       --accent: #db2777;
       --accent-hover: #be185d;
       --accent-soft: #fce7f3;
+      --accent-soft-hover: #fbcfe8;
+      --track-bg: #fce7f3;
+      --blue-accent: #1d4ed8;
+      --danger-bg: #fff1f2;
+      --danger-border: #fb7185;
+      --danger-text: #881337;
+      --shadow-card: 0 6px 20px rgba(219, 39, 119, 0.07);
 
-      /* Blue Streak Palette */
+      /* Blue Streak Palette (Light Mode) */
       --cal-0: #f3eaf0;
-      --cal-1: #bae6fd; /* 1 video: Light Blue */
-      --cal-2: #60a5fa; /* 2 videos: Medium Blue */
-      --cal-3: #2563eb; /* 3-4 videos: Deep Blue */
-      --cal-4: #1e3a8a; /* >4 videos: Full Dark Blue */
+      --cal-0-border: #ecdce4;
+      --cal-0-text: #5b2141;
+      --cal-1: #bae6fd;
+      --cal-1-border: #7dd3fc;
+      --cal-1-text: #0c4a6e;
+      --cal-2: #60a5fa;
+      --cal-2-border: #3b82f6;
+      --cal-2-text: #0f172a;
+      --cal-3: #2563eb;
+      --cal-3-border: #1d4ed8;
+      --cal-3-text: #ffffff;
+      --cal-4: #1e3a8a;
+      --cal-4-border: #172554;
+      --cal-4-text: #ffffff;
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #120b14 0%, #1c1020 50%, #140c18 100%);
+      --header-gradient: linear-gradient(135deg, #211426 0%, #2a172e 100%);
+      --card-bg: #1e1323;
+      --card-soft: #27192d;
+      --panel-bg: #291a30;
+      --input-bg: #160e1a;
+      --quote-bg: rgba(39, 25, 45, 0.85);
+      --border: #4b2847;
+      --border-strong: #ec4899;
+      --text-main: #fce7f3;
+      --text-muted: #cfa9c2;
+      --heading-color: #f9a8d4;
+      --section-heading: #fbcfe8;
+      --accent: #ec4899;
+      --accent-hover: #db2777;
+      --accent-soft: #3d1d38;
+      --accent-soft-hover: #502448;
+      --track-bg: #381e34;
+      --blue-accent: #60a5fa;
+      --danger-bg: #3b1420;
+      --danger-border: #e11d48;
+      --danger-text: #fecdd3;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+      /* Blue Streak Palette (Dark Mode) */
+      --cal-0: #2b1d32;
+      --cal-0-border: #442b4d;
+      --cal-0-text: #d8b4cb;
+      --cal-1: #bae6fd;
+      --cal-1-border: #7dd3fc;
+      --cal-1-text: #0c4a6e;
+      --cal-2: #60a5fa;
+      --cal-2-border: #3b82f6;
+      --cal-2-text: #0f172a;
+      --cal-3: #2563eb;
+      --cal-3-border: #3b82f6;
+      --cal-3-text: #ffffff;
+      --cal-4: #1e3a8a;
+      --cal-4-border: #60a5fa;
+      --cal-4-text: #ffffff;
     }
 
     * {
@@ -44,6 +109,7 @@
       min-height: 100vh;
       padding: 24px 16px 48px;
       line-height: 1.5;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     /* Access Gate */
@@ -58,12 +124,12 @@
     .auth-card {
       width: 100%;
       max-width: 420px;
-      background: #ffffff;
+      background: var(--card-bg);
       border: 1.5px solid var(--border-strong);
       border-radius: 22px;
       padding: 30px 26px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(219, 39, 119, 0.14);
+      box-shadow: var(--shadow-card);
     }
 
     .auth-icon {
@@ -82,7 +148,7 @@
 
     .auth-card h1 {
       font-size: 1.7rem;
-      color: #9d174d;
+      color: var(--heading-color);
       margin-bottom: 6px;
     }
 
@@ -97,6 +163,8 @@
       padding: 12px 14px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
+      background: var(--input-bg);
+      color: var(--text-main);
       font-size: 1rem;
       text-align: center;
       letter-spacing: 0.05em;
@@ -105,11 +173,11 @@
     }
     .auth-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.14);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
     }
 
     .auth-error {
-      color: #be123c;
+      color: #f43f5e;
       font-size: 0.85rem;
       font-weight: 600;
       min-height: 20px;
@@ -132,13 +200,13 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 6px 20px rgba(219, 39, 119, 0.07);
+      box-shadow: var(--shadow-card);
     }
 
     /* Header & Quote */
     .top-header {
       text-align: center;
-      background: linear-gradient(135deg, #ffffff 0%, #ffe8f2 100%);
+      background: var(--header-gradient);
       position: relative;
     }
 
@@ -151,7 +219,7 @@
       padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--input-bg);
       color: var(--text-muted);
     }
     .sync-badge.live {
@@ -159,31 +227,150 @@
       border-color: #6ee7b7;
       color: #065f46;
     }
+    [data-theme="dark"] .sync-badge.live {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
     .sync-badge.error {
       background: #fff1f2;
       border-color: #fda4af;
       color: #be123c;
+    }
+    [data-theme="dark"] .sync-badge.error {
+      background: #4c0519;
+      border-color: #f43f5e;
+      color: #fecdd3;
     }
     .sync-badge.local {
       background: #fffbeb;
       border-color: #fcd34d;
       color: #92400e;
     }
+    [data-theme="dark"] .sync-badge.local {
+      background: #451a03;
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
 
-    .header-actions {
+    /* Settings Icon & Dropdown (Top Right Corner) */
+    .settings-wrap {
       position: absolute;
-      top: 16px;
+      top: 14px;
       right: 16px;
+      z-index: 120;
+    }
+
+    .settings-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--heading-color);
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .settings-icon-btn:hover {
+      background: var(--accent-soft);
+      transform: rotate(25deg);
+    }
+
+    .settings-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 230px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      display: none;
+      text-align: left;
+    }
+    .settings-menu.open {
+      display: block;
+    }
+
+    .settings-group-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 4px 6px 6px;
+    }
+
+    .theme-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .theme-opt-btn {
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theme-opt-btn:hover {
+      background: var(--accent-soft);
+    }
+    .theme-opt-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .settings-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0;
+    }
+
+    .settings-item-btn {
+      width: 100%;
       display: flex;
+      align-items: center;
       gap: 8px;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+    .settings-item-btn:hover {
+      background: var(--accent-soft);
+      color: var(--heading-color);
     }
 
     @media (max-width: 780px) {
-      .sync-badge, .header-actions {
-        position: static;
-        display: inline-flex;
-        justify-content: center;
-        margin-bottom: 8px;
+      .top-header {
+        padding-top: 56px;
+      }
+      .sync-badge {
+        top: 14px;
+        left: 14px;
+      }
+      .settings-wrap {
+        top: 12px;
+        right: 14px;
       }
     }
 
@@ -191,14 +378,14 @@
       font-size: 2.1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #9d174d;
+      color: var(--heading-color);
     }
 
     .quote-box {
       margin: 10px auto 0;
       max-width: 720px;
       padding: 10px 18px;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--quote-bg);
       border: 1px solid var(--border);
       border-radius: 999px;
       display: inline-flex;
@@ -217,7 +404,7 @@
 
     .quote-btn {
       background: var(--accent-soft);
-      color: var(--accent-hover);
+      color: var(--heading-color);
       border: 1px solid var(--border);
       padding: 3px 10px;
       border-radius: 999px;
@@ -225,7 +412,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .quote-btn:hover { background: #fbcfe8; }
+    .quote-btn:hover { background: var(--accent-soft-hover); }
 
     /* Persons Bar */
     .people-header {
@@ -240,7 +427,7 @@
     .section-title {
       font-size: 1.08rem;
       font-weight: 700;
-      color: #831843;
+      color: var(--section-heading);
     }
 
     .people-tabs {
@@ -279,15 +466,15 @@
 
     .person-tab.pending-remove {
       border-color: #e11d48;
-      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.2);
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);
     }
 
     .tab-pct {
       font-size: 0.78rem;
       padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(219, 39, 119, 0.12);
-      color: var(--accent-hover);
+      background: rgba(219, 39, 119, 0.16);
+      color: var(--heading-color);
     }
 
     .person-tab.active .tab-pct {
@@ -303,15 +490,15 @@
       height: 20px;
       border-radius: 50%;
       border: none;
-      background: rgba(190, 18, 60, 0.12);
-      color: #be123c;
+      background: rgba(225, 29, 72, 0.16);
+      color: #f43f5e;
       font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
       line-height: 1;
     }
     .remove-person-x:hover {
-      background: #be123c;
+      background: #e11d48;
       color: #fff;
     }
     .person-tab.active .remove-person-x {
@@ -330,13 +517,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #fff1f2;
-      border: 1.5px solid #fb7185;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
       border-radius: 12px;
       padding: 10px 14px;
       margin-top: 12px;
       font-size: 0.88rem;
-      color: #881337;
+      color: var(--danger-text);
     }
 
     .confirm-strip-actions {
@@ -358,16 +545,16 @@
     .confirm-yes-btn:hover { background: #be123c; }
 
     .confirm-no-btn {
-      background: #fff;
-      color: #881337;
-      border: 1px solid #fda4af;
+      background: var(--input-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
       padding: 6px 12px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.82rem;
       cursor: pointer;
     }
-    .confirm-no-btn:hover { background: #ffe4e6; }
+    .confirm-no-btn:hover { background: var(--accent-soft); }
 
     .plus-btn {
       display: inline-flex;
@@ -388,8 +575,8 @@
     .plus-btn:active { transform: scale(0.98); }
 
     .btn-outline {
-      background: #fff;
-      color: var(--accent-hover);
+      background: var(--input-bg);
+      color: var(--heading-color);
       border: 1px solid var(--border-strong);
       padding: 7px 12px;
       border-radius: 10px;
@@ -465,7 +652,7 @@
       border-radius: 999px;
       font-weight: 600;
     }
-    .stat-pill strong { color: #1d4ed8; }
+    .stat-pill strong { color: var(--blue-accent); }
 
     .cal-nav {
       display: flex;
@@ -482,7 +669,7 @@
     .cal-month-label {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #831843;
+      color: var(--section-heading);
     }
 
     .cal-nav-btns {
@@ -492,8 +679,8 @@
     }
 
     .nav-arrow-btn {
-      background: #fff;
-      color: var(--accent-hover);
+      background: var(--input-bg);
+      color: var(--heading-color);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 4px 11px;
@@ -548,7 +735,7 @@
 
     .cal-day:hover:not(.empty-slot):not(.future-day) {
       transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
     }
 
     .cal-day.today-cell {
@@ -570,11 +757,11 @@
     }
 
     /* High-contrast Blue Levels */
-    .lvl-0 { background: var(--cal-0); border: 1px solid #ecdce4; color: #5b2141; }
-    .lvl-1 { background: var(--cal-1); border: 1px solid #7dd3fc; color: #0c4a6e; }
-    .lvl-2 { background: var(--cal-2); border: 1px solid #3b82f6; color: #0f172a; }
-    .lvl-3 { background: var(--cal-3); border: 1px solid #1d4ed8; color: #ffffff; }
-    .lvl-4 { background: var(--cal-4); border: 1px solid #172554; color: #ffffff; }
+    .lvl-0 { background: var(--cal-0); border: 1px solid var(--cal-0-border); color: var(--cal-0-text); }
+    .lvl-1 { background: var(--cal-1); border: 1px solid var(--cal-1-border); color: var(--cal-1-text); }
+    .lvl-2 { background: var(--cal-2); border: 1px solid var(--cal-2-border); color: var(--cal-2-text); }
+    .lvl-3 { background: var(--cal-3); border: 1px solid var(--cal-3-border); color: var(--cal-3-text); }
+    .lvl-4 { background: var(--cal-4); border: 1px solid var(--cal-4-border); color: var(--cal-4-text); }
 
     @media (max-width: 520px) {
       .cal-day {
@@ -633,7 +820,7 @@
 
     .ring-bg {
       fill: none;
-      stroke: #fce7f3;
+      stroke: var(--track-bg);
       stroke-width: 14;
     }
 
@@ -657,7 +844,7 @@
     .ring-pct {
       font-size: 2.1rem;
       font-weight: 800;
-      color: #9d174d;
+      color: var(--heading-color);
       line-height: 1.1;
     }
 
@@ -704,8 +891,8 @@
     }
 
     .subject-card.pending-remove {
-      border-color: #fb7185;
-      background: #fff5f6;
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
     }
 
     .subject-top {
@@ -718,7 +905,7 @@
     .subject-name {
       font-weight: 700;
       font-size: 1.02rem;
-      color: #831843;
+      color: var(--section-heading);
     }
 
     .subject-stats {
@@ -730,7 +917,7 @@
     .bar-bg {
       width: 100%;
       height: 10px;
-      background: #fce7f3;
+      background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -754,8 +941,8 @@
       padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--accent-hover);
+      background: var(--input-bg);
+      color: var(--heading-color);
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
@@ -769,8 +956,8 @@
     .mini-btn.primary:hover { background: var(--accent-hover); }
 
     .mini-btn.danger {
-      border-color: #fda4af;
-      color: #be123c;
+      border-color: var(--danger-border);
+      color: #f43f5e;
       margin-left: auto;
     }
 
@@ -785,13 +972,15 @@
       padding: 4px 6px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--text-main);
       font-size: 0.82rem;
       text-align: center;
     }
 
     /* Inline Form Panel */
     .inline-panel {
-      background: #fff5f9;
+      background: var(--panel-bg);
       border: 1.5px dashed var(--border-strong);
       border-radius: 14px;
       padding: 14px;
@@ -820,7 +1009,8 @@
       border: 1px solid var(--border);
       border-radius: 9px;
       font-size: 0.92rem;
-      background: #fff;
+      background: var(--input-bg);
+      color: var(--text-main);
     }
 
     /* Bottom Whole-Year LeetCode-Style Separated-Month Heatmap */
@@ -839,7 +1029,7 @@
     }
     .year-headline strong {
       font-size: 1.35rem;
-      color: #9d174d;
+      color: var(--heading-color);
     }
 
     .year-metrics {
@@ -850,7 +1040,7 @@
       color: var(--text-muted);
     }
     .year-metrics strong {
-      color: #1d4ed8;
+      color: var(--blue-accent);
     }
 
     .year-scroll {
@@ -898,7 +1088,7 @@
 
     .ym-cell:hover:not(.empty-pad) {
       transform: scale(1.25);
-      outline: 1.5px solid #1e3a8a;
+      outline: 1.5px solid #60a5fa;
       z-index: 2;
     }
 
@@ -916,7 +1106,7 @@
     .tooltip {
       position: fixed;
       pointer-events: none;
-      background: #1e293b;
+      background: #0f172a;
       color: #fff;
       padding: 5px 10px;
       border-radius: 7px;
@@ -924,7 +1114,7 @@
       font-weight: 600;
       z-index: 999;
       display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
       white-space: nowrap;
     }
 
@@ -962,13 +1152,31 @@
 
   <!-- Main Protected Website -->
   <div id="appContainer" class="container">
-    <!-- Top Header + Consistency Quote -->
+    <!-- Top Header + Consistency Quote + Settings Menu -->
     <header class="card top-header">
       <span id="syncBadge" class="sync-badge local">🟡 Connecting...</span>
-      <div class="header-actions">
-        <button class="btn-outline" onclick="changeAccessCode()">🔑 Change Code</button>
-        <button class="btn-outline" onclick="lockWebsite()">🔒 Lock</button>
+
+      <!-- Settings Icon & Dropdown Menu -->
+      <div id="settingsWrap" class="settings-wrap">
+        <button class="settings-icon-btn" title="Settings" aria-label="Settings" onclick="toggleSettingsMenu(event)">
+          ⚙️
+        </button>
+        <div id="settingsMenu" class="settings-menu" onclick="event.stopPropagation()">
+          <div class="settings-group-label">Theme</div>
+          <div class="theme-switch-row">
+            <button id="btnThemeLight" class="theme-opt-btn" onclick="setTheme('light')">☀️ Light</button>
+            <button id="btnThemeDark" class="theme-opt-btn" onclick="setTheme('dark')">🌙 Dark</button>
+          </div>
+          <hr class="settings-divider" />
+          <button class="settings-item-btn" onclick="changeAccessCode()">
+            <span>🔑</span><span>Change Access Code</span>
+          </button>
+          <button class="settings-item-btn" onclick="lockWebsite()">
+            <span>🔒</span><span>Lock Website</span>
+          </button>
+        </div>
       </div>
+
       <h1>Progress Tracker</h1>
       <div class="quote-box">
         <span class="quote-text" id="quoteText"></span>
@@ -1174,9 +1382,9 @@
     const AUTH_KEY = "projectg_verified_code_v1";
     const CUSTOM_CODE_KEY = "projectg_custom_code_v1";
     const VIEW_PREF_KEY = "projectg_view_pref_v1";
+    const THEME_KEY = "projectg_theme_v1";
 
     const QUOTES = [
-      '"Work when you do not feel like it..."',
       '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
       '"Small daily progress over months creates results no last-minute cramming can ever match."',
       '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
@@ -1202,6 +1410,46 @@
 
     let dbRoot = null;
     let cloudAccessCode = DEFAULT_ACCESS_CODE;
+
+    /* Theme & Settings Menu Controls */
+    function setTheme(theme) {
+      const normalized = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      localStorage.setItem(THEME_KEY, normalized);
+
+      const btnLight = document.getElementById("btnThemeLight");
+      const btnDark = document.getElementById("btnThemeDark");
+      if (btnLight && btnDark) {
+        btnLight.classList.toggle("active", normalized === "light");
+        btnDark.classList.toggle("active", normalized === "dark");
+      }
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      setTheme(savedTheme);
+    }
+
+    function toggleSettingsMenu(event) {
+      if (event) event.stopPropagation();
+      document.getElementById("settingsMenu").classList.toggle("open");
+    }
+
+    function closeSettingsMenu() {
+      const menu = document.getElementById("settingsMenu");
+      if (menu) menu.classList.remove("open");
+    }
+
+    document.addEventListener("click", e => {
+      const wrap = document.getElementById("settingsWrap");
+      if (wrap && !wrap.contains(e.target)) {
+        closeSettingsMenu();
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeSettingsMenu();
+    });
 
     /* Date & Sample Data Helpers */
     function toDateKey(date) {
@@ -1391,6 +1639,7 @@
     }
 
     function changeAccessCode() {
+      closeSettingsMenu();
       const current = getRequiredAccessCode();
       const verify = prompt("Enter current access code to confirm you are the admin:");
       if (verify === null) return;
@@ -1423,6 +1672,7 @@
     }
 
     function lockWebsite() {
+      closeSettingsMenu();
       localStorage.removeItem(AUTH_KEY);
       checkAccessOnLoad();
     }
@@ -1461,7 +1711,6 @@
         }
       }
 
-      // Calculate all-time max streak & totals
       const positiveKeys = Object.keys(dailyLogs)
         .filter(k => (dailyLogs[k] || 0) > 0)
         .sort();
@@ -1784,8 +2033,8 @@
               </div>
             </div>
             <div style="text-align:right;">
-              <strong style="color:var(--accent-hover);">${pct}%</strong>
-              <div style="font-size:0.74rem; color:#1d4ed8;">🔥 ${currentStreak}d streak (${done}/${total})</div>
+              <strong style="color:var(--heading-color);">${pct}%</strong>
+              <div style="font-size:0.74rem; color:var(--blue-accent);">🔥 ${currentStreak}d streak (${done}/${total})</div>
             </div>
           </div>
         `;
@@ -1889,7 +2138,6 @@
       today.setHours(0, 0, 0, 0);
       const todayKey = toDateKey(today);
 
-      // Start 1 year ago (same date last year, matching LeetCode's 12/13 month separated blocks)
       const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
       oneYearAgo.setHours(0, 0, 0, 0);
 
@@ -2075,6 +2323,8 @@
     }
 
     /* Boot App (Firebase Live Sync) */
+    initTheme();
+
     if (isFirebaseConfigured) {
       firebase.initializeApp(firebaseConfig);
       dbRoot = firebase.database().ref("projectG_tracker");
