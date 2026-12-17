@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "index.html"
-      - "icon.png.jpeg"
+      - "icon.jpeg"
       - "icon.png"
       - "icon.jpg"
       - ".github/workflows/build-apk.yml"
@@ -51,7 +51,7 @@ jobs:
           const sharp = require("sharp");
           (async () => {
             fs.mkdirSync("assets", { recursive: true });
-            const srcFile = fs.existsSync("icon.png.jpeg") ? "icon.png.jpeg" : (fs.existsSync("icon.png") ? "icon.png" : (fs.existsSync("icon.jpg") ? "icon.jpg" : null));
+            const srcFile = fs.existsSync("icon.png.jpeg") ? "icon.jpeg" : (fs.existsSync("icon.png") ? "icon.png" : (fs.existsSync("icon.jpg") ? "icon.jpg" : null));
             let baseIcon;
             if (srcFile) {
               baseIcon = await sharp(srcFile)
