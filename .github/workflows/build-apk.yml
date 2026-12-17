@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "index.html"
+      - "icon.png.jpeg"
+      - "icon.png"
+      - "icon.jpg"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 
@@ -33,13 +36,54 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets sharp
 
       - name: Initialize Capacitor & Add Android Platform
         run: |
           npx cap telemetry off
           npx cap init "projectG Tracker" "com.projectg.tracker" --web-dir www
           npx cap add android
+
+      - name: Prepare & Apply App Icon
+        run: |
+          node -e '
+          const fs = require("fs");
+          const sharp = require("sharp");
+          (async () => {
+            fs.mkdirSync("assets", { recursive: true });
+            const srcFile = fs.existsSync("icon.png.jpeg") ? "icon.png.jpeg" : (fs.existsSync("icon.png") ? "icon.png" : (fs.existsSync("icon.jpg") ? "icon.jpg" : null));
+            let baseIcon;
+            if (srcFile) {
+              baseIcon = await sharp(srcFile)
+                .resize(1024, 1024, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+                .png()
+                .toBuffer();
+            } else {
+              const svg = `<svg width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ec4899"/>
+                    <stop offset="100%" stop-color="#2563eb"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1024" height="1024" fill="url(#g)"/>
+                <text x="512" y="610" font-family="sans-serif" font-size="430" font-weight="bold" fill="#ffffff" text-anchor="middle">pG</text>
+              </svg>`;
+              baseIcon = await sharp(Buffer.from(svg)).png().toBuffer();
+            }
+            await sharp(baseIcon).toFile("assets/icon-only.png");
+            const paddedFg = await sharp(baseIcon).resize(720, 720, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+            await sharp({ create: { width: 1024, height: 1024, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+              .composite([{ input: paddedFg, gravity: "center" }]).png().toFile("assets/icon-foreground.png");
+            await sharp(baseIcon).flatten({ background: { r: 219, g: 39, b: 119 } }).blur(20).png().toFile("assets/icon-background.png");
+            const splashLogo = await sharp(baseIcon).resize(520, 520, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+            await sharp({ create: { width: 2732, height: 2732, channels: 4, background: { r: 255, g: 240, b: 245, alpha: 1 } } })
+              .composite([{ input: splashLogo, gravity: "center" }]).png().toFile("assets/splash.png");
+            await sharp({ create: { width: 2732, height: 2732, channels: 4, background: { r: 19, g: 10, b: 20, alpha: 1 } } })
+              .composite([{ input: splashLogo, gravity: "center" }]).png().toFile("assets/splash-dark.png");
+          })();
+          '
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build Android Debug APK
