@@ -10,14 +10,14 @@
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-database-compat.js"></script>
 
   <style>
-    :root {
-      --bg-gradient: linear-gradient(135deg, #fff0f6 0%, #ffe4ef 50%, #fdf2f8 100%);
+    :root, [data-theme="pink"] {
+      --bg-gradient: linear-gradient(160deg, #fff0f6 0%, #ffe4ef 55%, #fdf2f8 100%);
       --header-gradient: linear-gradient(135deg, #ffffff 0%, #ffe8f2 100%);
       --card-bg: #ffffff;
       --card-soft: #fff7fa;
       --panel-bg: #fff5f9;
       --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.78);
+      --quote-bg: rgba(255, 255, 255, 0.85);
       --border: #f9cfe0;
       --border-strong: #f472b6;
       --text-main: #3b0726;
@@ -30,12 +30,13 @@
       --accent-soft-hover: #fbcfe8;
       --track-bg: #fce7f3;
       --blue-accent: #1d4ed8;
+      --ring-start: #ec4899;
+      --ring-end: #2563eb;
       --danger-bg: #fff1f2;
       --danger-border: #fb7185;
       --danger-text: #881337;
-      --shadow-card: 0 6px 20px rgba(219, 39, 119, 0.07);
+      --shadow-card: 0 4px 14px rgba(219, 39, 119, 0.08);
 
-      /* Blue Streak Palette (Light Mode) */
       --cal-0: #f3eaf0;
       --cal-0-border: #ecdce4;
       --cal-0-text: #5b2141;
@@ -54,13 +55,13 @@
     }
 
     [data-theme="dark"] {
-      --bg-gradient: linear-gradient(135deg, #120b14 0%, #1c1020 50%, #140c18 100%);
-      --header-gradient: linear-gradient(135deg, #211426 0%, #2a172e 100%);
-      --card-bg: #1e1323;
-      --card-soft: #27192d;
-      --panel-bg: #291a30;
-      --input-bg: #160e1a;
-      --quote-bg: rgba(39, 25, 45, 0.85);
+      --bg-gradient: linear-gradient(160deg, #100a12 0%, #1a0f1e 55%, #120b16 100%);
+      --header-gradient: linear-gradient(135deg, #211426 0%, #2c1830 100%);
+      --card-bg: #1c1221;
+      --card-soft: #25182b;
+      --panel-bg: #2a1b31;
+      --input-bg: #140c18;
+      --quote-bg: rgba(37, 24, 43, 0.9);
       --border: #4b2847;
       --border-strong: #ec4899;
       --text-main: #fce7f3;
@@ -73,12 +74,13 @@
       --accent-soft-hover: #502448;
       --track-bg: #381e34;
       --blue-accent: #60a5fa;
+      --ring-start: #f472b6;
+      --ring-end: #60a5fa;
       --danger-bg: #3b1420;
       --danger-border: #e11d48;
       --danger-text: #fecdd3;
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
 
-      /* Blue Streak Palette (Dark Mode) */
       --cal-0: #2b1d32;
       --cal-0-border: #442b4d;
       --cal-0-text: #d8b4cb;
@@ -96,38 +98,139 @@
       --cal-4-text: #ffffff;
     }
 
+    [data-theme="ocean"] {
+      --bg-gradient: linear-gradient(160deg, #eff6ff 0%, #e0f2fe 55%, #f0f9ff 100%);
+      --header-gradient: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --card-soft: #f4f9ff;
+      --panel-bg: #eff6ff;
+      --input-bg: #ffffff;
+      --quote-bg: rgba(255, 255, 255, 0.88);
+      --border: #bae6fd;
+      --border-strong: #38bdf8;
+      --text-main: #0c2d48;
+      --text-muted: #4b728f;
+      --heading-color: #0369a1;
+      --section-heading: #075985;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-soft-hover: #bae6fd;
+      --track-bg: #e0f2fe;
+      --blue-accent: #1d4ed8;
+      --ring-start: #06b6d4;
+      --ring-end: #2563eb;
+      --danger-bg: #fff1f2;
+      --danger-border: #fb7185;
+      --danger-text: #881337;
+      --shadow-card: 0 4px 14px rgba(2, 132, 199, 0.08);
+
+      --cal-0: #eef2f7;
+      --cal-0-border: #dce4ef;
+      --cal-0-text: #334155;
+    }
+
+    [data-theme="mint"] {
+      --bg-gradient: linear-gradient(160deg, #ecfdf5 0%, #d1fae5 55%, #f0fdf4 100%);
+      --header-gradient: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%);
+      --card-bg: #ffffff;
+      --card-soft: #f2fcf7;
+      --panel-bg: #ecfdf5;
+      --input-bg: #ffffff;
+      --quote-bg: rgba(255, 255, 255, 0.88);
+      --border: #a7f3d0;
+      --border-strong: #34d399;
+      --text-main: #063729;
+      --text-muted: #3d7563;
+      --heading-color: #047857;
+      --section-heading: #065f46;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #d1fae5;
+      --accent-soft-hover: #a7f3d0;
+      --track-bg: #d1fae5;
+      --blue-accent: #1d4ed8;
+      --ring-start: #10b981;
+      --ring-end: #2563eb;
+      --danger-bg: #fff1f2;
+      --danger-border: #fb7185;
+      --danger-text: #881337;
+      --shadow-card: 0 4px 14px rgba(5, 150, 105, 0.08);
+
+      --cal-0: #eef5f2;
+      --cal-0-border: #d9e8e1;
+      --cal-0-text: #1f4d3d;
+    }
+
+    [data-theme="sunset"] {
+      --bg-gradient: linear-gradient(160deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%);
+      --header-gradient: linear-gradient(135deg, #ffffff 0%, #fde68a 100%);
+      --card-bg: #ffffff;
+      --card-soft: #fffbf0;
+      --panel-bg: #fef9e7;
+      --input-bg: #ffffff;
+      --quote-bg: rgba(255, 255, 255, 0.88);
+      --border: #fde68a;
+      --border-strong: #f59e0b;
+      --text-main: #451a03;
+      --text-muted: #92602a;
+      --heading-color: #b45309;
+      --section-heading: #92400e;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-soft-hover: #fde68a;
+      --track-bg: #fef3c7;
+      --blue-accent: #1d4ed8;
+      --ring-start: #f59e0b;
+      --ring-end: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #fb7185;
+      --danger-text: #881337;
+      --shadow-card: 0 4px 14px rgba(217, 119, 6, 0.08);
+
+      --cal-0: #f5f1ea;
+      --cal-0-border: #e8dfd2;
+      --cal-0-text: #5c3a1a;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background: var(--bg-gradient);
       color: var(--text-main);
       min-height: 100vh;
-      padding: 24px 16px 48px;
-      line-height: 1.5;
+      padding: 12px 10px 40px;
+      line-height: 1.45;
       transition: background 0.25s ease, color 0.2s ease;
     }
 
-    /* Access Gate */
+    button {
+      touch-action: manipulation;
+    }
+
+    /* Mobile-First Shell */
     .auth-screen {
-      min-height: calc(100vh - 72px);
+      min-height: calc(100vh - 40px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 10px;
     }
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--card-bg);
       border: 1.5px solid var(--border-strong);
       border-radius: 22px;
-      padding: 30px 26px;
+      padding: 28px 22px;
       text-align: center;
       box-shadow: var(--shadow-card);
     }
@@ -135,7 +238,7 @@
     .auth-icon {
       width: 54px;
       height: 54px;
-      margin: 0 auto 14px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       background: var(--accent-soft);
       color: var(--accent);
@@ -147,15 +250,15 @@
     }
 
     .auth-card h1 {
-      font-size: 1.7rem;
+      font-size: 1.6rem;
       color: var(--heading-color);
       margin-bottom: 6px;
     }
 
     .auth-card p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .auth-input {
@@ -168,113 +271,97 @@
       font-size: 1rem;
       text-align: center;
       letter-spacing: 0.05em;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       outline: none;
     }
     .auth-input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
+      box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16);
     }
 
     .auth-error {
       color: #f43f5e;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       min-height: 20px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
+    /* Mobile App Container (Single Column App View) */
     .container {
-      max-width: 1160px;
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
       display: none;
-      gap: 20px;
+      gap: 14px;
     }
 
     .container.unlocked {
       display: grid;
+      grid-template-columns: 1fr;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
+      width: 100%;
+      overflow: hidden;
     }
 
-    /* Header & Quote */
+    /* Mobile App Top Header */
     .top-header {
-      text-align: center;
       background: var(--header-gradient);
+      text-align: center;
+      overflow: visible;
+    }
+
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
       position: relative;
     }
 
     .sync-badge {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--input-bg);
       color: var(--text-muted);
     }
-    .sync-badge.live {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
-    [data-theme="dark"] .sync-badge.live {
-      background: #064e3b;
-      border-color: #10b981;
-      color: #a7f3d0;
-    }
-    .sync-badge.error {
-      background: #fff1f2;
-      border-color: #fda4af;
-      color: #be123c;
-    }
-    [data-theme="dark"] .sync-badge.error {
-      background: #4c0519;
-      border-color: #f43f5e;
-      color: #fecdd3;
-    }
-    .sync-badge.local {
-      background: #fffbeb;
-      border-color: #fcd34d;
-      color: #92400e;
-    }
-    [data-theme="dark"] .sync-badge.local {
-      background: #451a03;
-      border-color: #f59e0b;
-      color: #fde68a;
-    }
+    .sync-badge.live { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    [data-theme="dark"] .sync-badge.live { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
+    .sync-badge.error { background: #fff1f2; border-color: #fda4af; color: #be123c; }
+    [data-theme="dark"] .sync-badge.error { background: #4c0519; border-color: #f43f5e; color: #fecdd3; }
+    .sync-badge.local { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    [data-theme="dark"] .sync-badge.local { background: #451a03; border-color: #f59e0b; color: #fde68a; }
 
-    /* Settings Icon & Dropdown (Top Right Corner) */
+    /* Settings Icon & Dropdown (Top Right) */
     .settings-wrap {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      z-index: 120;
+      position: relative;
+      z-index: 150;
     }
 
     .settings-icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1.5px solid var(--border-strong);
       background: var(--input-bg);
       color: var(--heading-color);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
     .settings-icon-btn:hover {
       background: var(--accent-soft);
@@ -285,18 +372,16 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 230px;
+      width: 245px;
       background: var(--card-bg);
       border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 10px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
       display: none;
       text-align: left;
     }
-    .settings-menu.open {
-      display: block;
-    }
+    .settings-menu.open { display: block; }
 
     .settings-group-label {
       font-size: 0.72rem;
@@ -304,30 +389,31 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      padding: 4px 6px 6px;
+      padding: 2px 4px 8px;
     }
 
-    .theme-switch-row {
+    .theme-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .theme-opt-btn {
-      padding: 7px 8px;
-      border-radius: 9px;
+      padding: 8px 6px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-soft);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
-    .theme-opt-btn:hover {
-      background: var(--accent-soft);
+    .theme-opt-btn.span-2 {
+      grid-column: 1 / -1;
     }
+    .theme-opt-btn:hover { background: var(--accent-soft); }
     .theme-opt-btn.active {
       background: var(--accent);
       color: #fff;
@@ -337,7 +423,7 @@
     .settings-divider {
       border: none;
       border-top: 1px solid var(--border);
-      margin: 8px 0;
+      margin: 10px 0;
     }
 
     .settings-item-btn {
@@ -350,7 +436,7 @@
       border-radius: 9px;
       background: transparent;
       color: var(--text-main);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
@@ -360,45 +446,29 @@
       color: var(--heading-color);
     }
 
-    @media (max-width: 780px) {
-      .top-header {
-        padding-top: 56px;
-      }
-      .sync-badge {
-        top: 14px;
-        left: 14px;
-      }
-      .settings-wrap {
-        top: 12px;
-        right: 14px;
-      }
-    }
-
     .top-header h1 {
-      font-size: 2.1rem;
+      font-size: 1.65rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--heading-color);
     }
 
     .quote-box {
-      margin: 10px auto 0;
-      max-width: 720px;
-      padding: 10px 18px;
+      margin-top: 10px;
+      padding: 10px 14px;
       background: var(--quote-bg);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      display: inline-flex;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
+      gap: 6px;
     }
 
     .quote-text {
       font-style: italic;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.85rem;
       font-weight: 500;
     }
 
@@ -408,60 +478,91 @@
       border: 1px solid var(--border);
       padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       cursor: pointer;
     }
-    .quote-btn:hover { background: var(--accent-soft-hover); }
 
-    /* Persons Bar */
-    .people-header {
+    /* Section Headers */
+    .section-head-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 1.08rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--section-heading);
     }
 
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .plus-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+    .plus-btn:hover { background: var(--accent-hover); }
+    .plus-btn:active { transform: scale(0.97); }
+
+    .btn-outline {
+      background: var(--input-bg);
+      color: var(--heading-color);
+      border: 1px solid var(--border-strong);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    /* Students Horizontal Pills */
     .people-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .person-tab {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px 8px 15px;
+      gap: 6px;
+      padding: 7px 10px 7px 13px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
       background: var(--card-soft);
       color: var(--text-main);
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .person-tab:hover {
-      border-color: var(--border-strong);
-      background: var(--accent-soft);
+      transition: all 0.18s ease;
     }
 
     .person-tab.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.28);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     }
 
     .person-tab.pending-remove {
@@ -470,13 +571,13 @@
     }
 
     .tab-pct {
-      font-size: 0.78rem;
-      padding: 2px 8px;
+      font-size: 0.74rem;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: rgba(219, 39, 119, 0.16);
+      background: var(--accent-soft);
       color: var(--heading-color);
+      font-weight: 700;
     }
-
     .person-tab.active .tab-pct {
       background: rgba(255, 255, 255, 0.24);
       color: #fff;
@@ -492,22 +593,13 @@
       border: none;
       background: rgba(225, 29, 72, 0.16);
       color: #f43f5e;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-      line-height: 1;
-    }
-    .remove-person-x:hover {
-      background: #e11d48;
-      color: #fff;
     }
     .person-tab.active .remove-person-x {
       background: rgba(255, 255, 255, 0.26);
       color: #fff;
-    }
-    .person-tab.active .remove-person-x:hover {
-      background: #ffffff;
-      color: #be123c;
     }
 
     /* Two-Step Inline Confirmation Bar */
@@ -516,19 +608,19 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       background: var(--danger-bg);
       border: 1.5px solid var(--danger-border);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-top: 12px;
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.83rem;
       color: var(--danger-text);
     }
 
     .confirm-strip-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -536,121 +628,82 @@
       background: #e11d48;
       color: #fff;
       border: none;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-    .confirm-yes-btn:hover { background: #be123c; }
 
     .confirm-no-btn {
       background: var(--input-bg);
       color: var(--danger-text);
       border: 1px solid var(--danger-border);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
-    .confirm-no-btn:hover { background: var(--accent-soft); }
 
-    .plus-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 999px;
+    /* Inline Form Panel */
+    .inline-panel {
+      background: var(--panel-bg);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .inline-panel.open { display: flex; }
+
+    .inline-panel-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 120px;
+    }
+    .field label {
+      font-size: 0.76rem;
       font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.1s ease;
+      color: var(--text-muted);
     }
-    .plus-btn:hover { background: var(--accent-hover); }
-    .plus-btn:active { transform: scale(0.98); }
-
-    .btn-outline {
-      background: var(--input-bg);
-      color: var(--heading-color);
-      border: 1px solid var(--border-strong);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .btn-outline:hover { background: var(--accent-soft); }
-
-    /* Compare Strip */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .compare-mini {
-      background: var(--card-soft);
+    .field input, .field select {
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .compare-mini.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--input-bg);
+      color: var(--text-main);
+      width: 100%;
     }
 
-    /* Main Row: Real Calendar + Total Completion Circle */
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.85fr 1fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 920px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Real Monthly Calendar */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
+    /* Mobile Real Monthly Calendar */
     .streak-stats {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .stat-pill {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
+      padding: 6px 10px;
+      border-radius: 10px;
       font-weight: 600;
+      text-align: center;
     }
     .stat-pill strong { color: var(--blue-accent); }
 
@@ -658,23 +711,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
-      margin-bottom: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
     }
 
     .cal-month-label {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--section-heading);
     }
 
     .cal-nav-btns {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
@@ -683,20 +736,19 @@
       color: var(--heading-color);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 4px 11px;
+      padding: 5px 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
-    .nav-arrow-btn:hover { background: var(--accent-soft); }
 
     .cal-weekdays-row {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 4px;
+      margin-bottom: 5px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
     }
@@ -704,130 +756,112 @@
     .cal-month-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
+      gap: 4px;
     }
 
     .cal-day {
-      min-height: 54px;
-      border-radius: 10px;
-      padding: 6px;
+      min-height: 44px;
+      border-radius: 9px;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-      position: relative;
       user-select: none;
     }
 
     .cal-day.empty-slot {
       background: transparent;
-      border: 1px dashed rgba(244, 114, 182, 0.22);
+      border: 1px dashed var(--border);
+      opacity: 0.45;
       cursor: default;
       pointer-events: none;
     }
 
     .cal-day.future-day {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
     }
 
-    .cal-day:hover:not(.empty-slot):not(.future-day) {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
-    }
-
     .cal-day.today-cell {
-      outline: 2.5px solid var(--accent);
+      outline: 2.2px solid var(--accent);
       outline-offset: 1px;
     }
 
     .day-num {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .day-vid {
-      font-size: 0.7rem;
+      font-size: 0.63rem;
       font-weight: 700;
-      opacity: 0.95;
       line-height: 1.1;
     }
 
-    /* High-contrast Blue Levels */
     .lvl-0 { background: var(--cal-0); border: 1px solid var(--cal-0-border); color: var(--cal-0-text); }
     .lvl-1 { background: var(--cal-1); border: 1px solid var(--cal-1-border); color: var(--cal-1-text); }
     .lvl-2 { background: var(--cal-2); border: 1px solid var(--cal-2-border); color: var(--cal-2-text); }
     .lvl-3 { background: var(--cal-3); border: 1px solid var(--cal-3-border); color: var(--cal-3-text); }
     .lvl-4 { background: var(--cal-4); border: 1px solid var(--cal-4-border); color: var(--cal-4-text); }
 
-    @media (max-width: 520px) {
-      .cal-day {
-        min-height: 44px;
-        padding: 4px 2px;
-      }
-      .day-num { font-size: 0.8rem; }
-      .day-vid { font-size: 0.64rem; }
-    }
-
     .cal-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 0.78rem;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
 
     .legend {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .legend-box {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 3px;
       display: inline-block;
     }
 
-    /* Circular Percentage Card */
-    .circle-card {
+    /* Compact Mobile Total Completion Circle Card */
+    .circle-card-body {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .ring-wrap {
       position: relative;
-      width: 176px;
-      height: 176px;
-      margin: 12px 0;
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
     }
 
     .ring-svg {
       transform: rotate(-90deg);
-      width: 176px;
-      height: 176px;
+      width: 132px;
+      height: 132px;
     }
 
     .ring-bg {
       fill: none;
       stroke: var(--track-bg);
-      stroke-width: 14;
+      stroke-width: 12;
     }
 
     .ring-progress {
       fill: none;
-      stroke: url(#pinkBlueGrad);
-      stroke-width: 14;
+      stroke: url(#themeRingGrad);
+      stroke-width: 12;
       stroke-linecap: round;
       transition: stroke-dashoffset 0.5s ease;
     }
@@ -842,52 +876,42 @@
     }
 
     .ring-pct {
-      font-size: 2.1rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--heading-color);
       line-height: 1.1;
     }
 
     .ring-sub {
-      font-size: 0.78rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .circle-meta {
-      font-size: 0.9rem;
+      flex: 1;
+      font-size: 0.88rem;
       color: var(--text-muted);
-      margin-top: 4px;
     }
-
     .circle-meta strong {
       color: var(--text-main);
     }
 
-    /* Subjects Section */
-    .subjects-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    /* Subjects Mobile List */
     .subjects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .subject-card {
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .subject-card.pending-remove {
@@ -898,25 +922,25 @@
     .subject-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
     }
 
     .subject-name {
       font-weight: 700;
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       color: var(--section-heading);
     }
 
     .subject-stats {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .bar-bg {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--track-bg);
       border-radius: 999px;
       overflow: hidden;
@@ -924,7 +948,7 @@
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #ec4899, #2563eb);
+      background: linear-gradient(90deg, var(--ring-start), var(--ring-end));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -938,8 +962,8 @@
     }
 
     .mini-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border-strong);
       background: var(--input-bg);
       color: var(--heading-color);
@@ -947,14 +971,11 @@
       font-size: 0.8rem;
       cursor: pointer;
     }
-    .mini-btn:hover { background: var(--accent-soft); }
     .mini-btn.primary {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-    .mini-btn.primary:hover { background: var(--accent-hover); }
-
     .mini-btn.danger {
       border-color: var(--danger-border);
       color: #f43f5e;
@@ -968,137 +989,150 @@
     }
 
     .custom-num {
-      width: 54px;
-      padding: 4px 6px;
+      width: 48px;
+      padding: 6px 4px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--input-bg);
       color: var(--text-main);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-align: center;
     }
 
-    /* Inline Form Panel */
-    .inline-panel {
-      background: var(--panel-bg);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-      display: none;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: flex-end;
-    }
-    .inline-panel.open { display: flex; }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 160px;
-    }
-    .field label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .field input {
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.92rem;
-      background: var(--input-bg);
-      color: var(--text-main);
-    }
-
-    /* Bottom Whole-Year LeetCode-Style Separated-Month Heatmap */
-    .year-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    /* Whole-Year LeetCode-Style Separated-Month Heatmap (Mobile Swipeable) */
     .year-headline {
-      font-size: 1.12rem;
+      font-size: 0.98rem;
       color: var(--text-main);
+      margin-bottom: 6px;
     }
     .year-headline strong {
-      font-size: 1.35rem;
+      font-size: 1.2rem;
       color: var(--heading-color);
     }
 
     .year-metrics {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
+      margin-bottom: 12px;
     }
-    .year-metrics strong {
-      color: var(--blue-accent);
-    }
+    .year-metrics strong { color: var(--blue-accent); }
 
     .year-scroll {
       overflow-x: auto;
-      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
     }
 
     .year-months-row {
       display: inline-flex;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-start;
       min-width: max-content;
-      padding: 4px 2px;
+      padding: 2px;
     }
 
     .ym-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ym-grid {
       display: grid;
       grid-auto-flow: column;
-      grid-template-rows: repeat(7, 13px);
-      grid-auto-columns: 13px;
-      gap: 3px;
+      grid-template-rows: repeat(7, 11px);
+      grid-auto-columns: 11px;
+      gap: 2.5px;
     }
 
     .ym-cell {
-      width: 13px;
-      height: 13px;
-      border-radius: 3px;
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
       cursor: pointer;
-      transition: transform 0.1s ease, outline 0.1s ease;
     }
 
     .ym-cell.empty-pad {
       background: transparent !important;
       border: none !important;
-      cursor: default;
       pointer-events: none;
     }
 
-    .ym-cell:hover:not(.empty-pad) {
-      transform: scale(1.25);
-      outline: 1.5px solid #60a5fa;
-      z-index: 2;
-    }
-
     .ym-cell.today-cell {
-      outline: 1.8px solid var(--accent);
+      outline: 1.5px solid var(--accent);
     }
 
     .ym-label {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Final Section: Percentage Comparison Board */
+    .compare-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .compare-row-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compare-row-card.leader {
+      border-color: var(--border-strong);
+    }
+
+    .compare-row-card.pending-remove {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .compare-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compare-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--heading-color);
+    }
+
+    .compare-pct-big {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--heading-color);
+    }
+
+    .compare-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -1110,7 +1144,7 @@
       color: #fff;
       padding: 5px 10px;
       border-radius: 7px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       z-index: 999;
       display: none;
@@ -1120,22 +1154,21 @@
 
     .empty-msg {
       color: var(--text-muted);
-      font-size: 0.92rem;
-      padding: 18px;
+      font-size: 0.86rem;
+      padding: 16px;
       text-align: center;
       border: 1px dashed var(--border);
       border-radius: 12px;
-      grid-column: 1 / -1;
     }
   </style>
 </head>
 <body>
-  <!-- Access Code Login Screen (Shown only once until code changes) -->
+  <!-- Access Code Login Screen -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="auth-icon">🔑</div>
       <h1>Progress Tracker</h1>
-      <p id="authSubtitle">Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
+      <p>Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
       <input
         type="password"
         id="authCodeInput"
@@ -1150,30 +1183,34 @@
     </div>
   </div>
 
-  <!-- Main Protected Website -->
+  <!-- Mobile App View Container -->
   <div id="appContainer" class="container">
-    <!-- Top Header + Consistency Quote + Settings Menu -->
+    <!-- 1. Top App Header + Consistency Quote + Settings Icon -->
     <header class="card top-header">
-      <span id="syncBadge" class="sync-badge local">🟡 Connecting...</span>
+      <div class="app-topbar">
+        <span id="syncBadge" class="sync-badge local">🟡 Connecting...</span>
 
-      <!-- Settings Icon & Dropdown Menu -->
-      <div id="settingsWrap" class="settings-wrap">
-        <button class="settings-icon-btn" title="Settings" aria-label="Settings" onclick="toggleSettingsMenu(event)">
-          ⚙️
-        </button>
-        <div id="settingsMenu" class="settings-menu" onclick="event.stopPropagation()">
-          <div class="settings-group-label">Theme</div>
-          <div class="theme-switch-row">
-            <button id="btnThemeLight" class="theme-opt-btn" onclick="setTheme('light')">☀️ Light</button>
-            <button id="btnThemeDark" class="theme-opt-btn" onclick="setTheme('dark')">🌙 Dark</button>
+        <div id="settingsWrap" class="settings-wrap">
+          <button class="settings-icon-btn" title="Settings" aria-label="Settings" onclick="toggleSettingsMenu(event)">
+            ⚙️
+          </button>
+          <div id="settingsMenu" class="settings-menu" onclick="event.stopPropagation()">
+            <div class="settings-group-label">Select Theme</div>
+            <div class="theme-grid">
+              <button id="themeBtn-pink" class="theme-opt-btn" onclick="setTheme('pink')">🌸 Blush Pink</button>
+              <button id="themeBtn-dark" class="theme-opt-btn" onclick="setTheme('dark')">🌙 Dark</button>
+              <button id="themeBtn-ocean" class="theme-opt-btn" onclick="setTheme('ocean')">🌊 Ocean</button>
+              <button id="themeBtn-mint" class="theme-opt-btn" onclick="setTheme('mint')">🌿 Mint</button>
+              <button id="themeBtn-sunset" class="theme-opt-btn span-2" onclick="setTheme('sunset')">☀️ Warm Amber</button>
+            </div>
+            <hr class="settings-divider" />
+            <button class="settings-item-btn" onclick="changeAccessCode()">
+              <span>🔑</span><span>Change Access Code</span>
+            </button>
+            <button class="settings-item-btn" onclick="lockWebsite()">
+              <span>🔒</span><span>Lock App</span>
+            </button>
           </div>
-          <hr class="settings-divider" />
-          <button class="settings-item-btn" onclick="changeAccessCode()">
-            <span>🔑</span><span>Change Access Code</span>
-          </button>
-          <button class="settings-item-btn" onclick="lockWebsite()">
-            <span>🔒</span><span>Lock Website</span>
-          </button>
         </div>
       </div>
 
@@ -1184,175 +1221,198 @@
       </div>
     </header>
 
-    <!-- Students Switcher, Add (+) & Two-Step Remove (✕ -> Confirm) -->
+    <!-- 2. Students Switcher -->
     <section class="card">
-      <div class="people-header">
+      <div class="section-head-row">
         <div>
-          <span class="section-title">Students Preparing Together</span>
-          <span style="font-size: 0.85rem; color: var(--text-muted); margin-left: 8px;">
-            (Click a student to view/update, or click ✕ to remove)
-          </span>
+          <div class="section-title">Students</div>
+          <div class="section-sub">Tap a student to view or tap ✕ to remove</div>
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="plus-btn" onclick="togglePanel('addPersonPanel')">+ Add Person</button>
-          <button class="btn-outline" onclick="resetDemo()">Reset Demo</button>
+        <div style="display: flex; gap: 6px;">
+          <button class="plus-btn" onclick="togglePanel('addPersonPanel')">+ Add</button>
+          <button class="btn-outline" onclick="resetDemo()">Reset</button>
         </div>
       </div>
 
-      <!-- Add Person Form -->
       <div id="addPersonPanel" class="inline-panel">
-        <div class="field">
-          <label>Student Name</label>
-          <input type="text" id="newPersonName" placeholder="e.g., Person 3 (Rahul)" />
+        <div class="inline-panel-row">
+          <div class="field">
+            <label>Student Name</label>
+            <input type="text" id="newPersonName" placeholder="e.g., Rahul" />
+          </div>
+          <div class="field">
+            <label>Target Exam (Optional)</label>
+            <input type="text" id="newPersonExam" placeholder="e.g., GATE / SSC" />
+          </div>
         </div>
-        <div class="field">
-          <label>Target Exam (Optional)</label>
-          <input type="text" id="newPersonExam" placeholder="e.g., UPSC / GATE / SSC / JEE" />
+        <div class="inline-panel-row">
+          <button class="plus-btn" onclick="addPerson()">Save Student</button>
+          <button class="btn-outline" onclick="togglePanel('addPersonPanel')">Cancel</button>
         </div>
-        <button class="plus-btn" onclick="addPerson()">Save Student</button>
-        <button class="btn-outline" onclick="togglePanel('addPersonPanel')">Cancel</button>
       </div>
 
       <div id="peopleTabs" class="people-tabs"></div>
-
-      <!-- Step 2 Confirmation Strip for Removing a Person -->
       <div id="personConfirmSlot"></div>
-
-      <!-- Quick Comparison Strip -->
-      <div id="compareGrid" class="compare-grid"></div>
     </section>
 
-    <!-- Real Monthly Calendar (Left) + Total Percentage Circle (Right) -->
-    <section class="dashboard-grid">
-      <!-- projectG Study Streak Real Calendar -->
-      <div class="card">
-        <div class="cal-header">
-          <div>
-            <h2 class="section-title" id="calOwnerTitle">projectG Study Streak</h2>
-            <p style="font-size: 0.82rem; color: var(--text-muted);">
-              Click any date (today or past) to edit videos completed on that day.
-            </p>
-          </div>
-          <div class="streak-stats" id="streakStats"></div>
-        </div>
-
-        <div class="cal-nav">
-          <span id="calMonthLabel" class="cal-month-label">December 2026</span>
-          <div class="cal-nav-btns">
-            <button class="nav-arrow-btn" onclick="changeCalendarMonth(-1)">◀ Prev</button>
-            <button class="nav-arrow-btn" onclick="goToTodayMonth()">Today</button>
-            <button class="nav-arrow-btn" onclick="changeCalendarMonth(1)">Next ▶</button>
-          </div>
-        </div>
-
-        <div class="cal-weekdays-row">
-          <span>Sun</span>
-          <span>Mon</span>
-          <span>Tue</span>
-          <span>Wed</span>
-          <span>Thu</span>
-          <span>Fri</span>
-          <span>Sat</span>
-        </div>
-
-        <div id="calGrid" class="cal-month-grid"></div>
-
-        <div class="cal-footer">
-          <span id="todaySummary"></span>
-          <div class="legend">
-            <span>0</span>
-            <span class="legend-box lvl-0" title="0 videos"></span>
-            <span class="legend-box lvl-1" title="1 video (Light Blue)"></span>
-            <span class="legend-box lvl-2" title="2 videos (Medium Blue)"></span>
-            <span class="legend-box lvl-3" title="3-4 videos (Deep Blue)"></span>
-            <span class="legend-box lvl-4" title="More than 4 videos (Full Dark Blue)"></span>
-            <span>5+ videos</span>
-          </div>
+    <!-- 3. Real Monthly Calendar (projectG Study Streak) -->
+    <section class="card">
+      <div class="section-head-row" style="margin-bottom: 8px;">
+        <div>
+          <h2 class="section-title" id="calOwnerTitle">projectG Study Streak</h2>
+          <div class="section-sub">Tap any past or today date to edit videos</div>
         </div>
       </div>
 
-      <!-- Total Percentage Circle -->
-      <div class="card circle-card">
+      <div class="streak-stats" id="streakStats"></div>
+
+      <div class="cal-nav">
+        <span id="calMonthLabel" class="cal-month-label">December 2026</span>
+        <div class="cal-nav-btns">
+          <button class="nav-arrow-btn" onclick="changeCalendarMonth(-1)">◀</button>
+          <button class="nav-arrow-btn" onclick="goToTodayMonth()">Today</button>
+          <button class="nav-arrow-btn" onclick="changeCalendarMonth(1)">▶</button>
+        </div>
+      </div>
+
+      <div class="cal-weekdays-row">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+
+      <div id="calGrid" class="cal-month-grid"></div>
+
+      <div class="cal-footer">
+        <span id="todaySummary"></span>
+        <div class="legend">
+          <span>0</span>
+          <span class="legend-box lvl-0"></span>
+          <span class="legend-box lvl-1"></span>
+          <span class="legend-box lvl-2"></span>
+          <span class="legend-box lvl-3"></span>
+          <span class="legend-box lvl-4"></span>
+          <span>5+</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Total Percentage Circle -->
+    <section class="card">
+      <div class="section-head-row" style="margin-bottom: 10px;">
         <h2 class="section-title">Total Completion</h2>
+      </div>
+      <div class="circle-card-body">
         <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 176 176">
+          <svg class="ring-svg" viewBox="0 0 150 150">
             <defs>
-              <linearGradient id="pinkBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ec4899" />
-                <stop offset="100%" stop-color="#2563eb" />
+              <linearGradient id="themeRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--ring-start);" />
+                <stop offset="100%" style="stop-color: var(--ring-end);" />
               </linearGradient>
             </defs>
-            <circle class="ring-bg" cx="88" cy="88" r="74"></circle>
-            <circle id="ringProgress" class="ring-progress" cx="88" cy="88" r="74"
-              stroke-dasharray="464.96" stroke-dashoffset="464.96"></circle>
+            <circle class="ring-bg" cx="75" cy="75" r="62"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="75" cy="75" r="62"
+              stroke-dasharray="389.56" stroke-dashoffset="389.56"></circle>
           </svg>
           <div class="ring-center">
             <span id="totalPctText" class="ring-pct">0%</span>
-            <span class="ring-sub">Overall</span>
+            <span class="ring-sub">Completed</span>
           </div>
         </div>
         <div id="circleMeta" class="circle-meta"></div>
       </div>
     </section>
 
-    <!-- Subjects of Completion -->
+    <!-- 5. Subjects Completion -->
     <section class="card">
-      <div class="subjects-header">
+      <div class="section-head-row">
         <div>
-          <h2 class="section-title" id="subjectsTitle">Subjects & Video Completion</h2>
-          <p style="font-size: 0.84rem; color: var(--text-muted);">
-            Update your daily completed videos below — it automatically updates your percentage circle & both streak calendars!
-          </p>
+          <h2 class="section-title" id="subjectsTitle">Subjects Completion</h2>
+          <div class="section-sub">Update daily videos to update circle & streak</div>
         </div>
-        <button class="plus-btn" onclick="togglePanel('addSubjectPanel')">+ Add Subject</button>
+        <button class="plus-btn" onclick="togglePanel('addSubjectPanel')">+ Subject</button>
       </div>
 
-      <!-- Add Subject Form -->
       <div id="addSubjectPanel" class="inline-panel">
         <div class="field">
           <label>Subject Name</label>
           <input type="text" id="newSubName" placeholder="e.g., Quantitative Aptitude" />
         </div>
-        <div class="field" style="max-width: 170px;">
-          <label>Total Videos</label>
-          <input type="number" id="newSubTotal" min="1" placeholder="e.g., 50" />
+        <div class="inline-panel-row">
+          <div class="field">
+            <label>Total Videos</label>
+            <input type="number" id="newSubTotal" min="1" placeholder="e.g., 50" />
+          </div>
+          <div class="field">
+            <label>Completed</label>
+            <input type="number" id="newSubDone" min="0" value="0" />
+          </div>
         </div>
-        <div class="field" style="max-width: 170px;">
-          <label>Already Completed (Optional)</label>
-          <input type="number" id="newSubDone" min="0" value="0" />
+        <div class="inline-panel-row">
+          <button class="plus-btn" onclick="addSubject()">+ Add Subject</button>
+          <button class="btn-outline" onclick="togglePanel('addSubjectPanel')">Cancel</button>
         </div>
-        <button class="plus-btn" onclick="addSubject()">+ Add</button>
-        <button class="btn-outline" onclick="togglePanel('addSubjectPanel')">Cancel</button>
       </div>
 
       <div id="subjectsGrid" class="subjects-grid"></div>
     </section>
 
-    <!-- Bottom Whole-Year Separated-Month LeetCode-Style Progress -->
+    <!-- 6. Whole-Year Separated-Month Study Progress -->
     <section class="card">
-      <div class="year-header">
-        <div class="year-headline" id="yearHeadline">
-          <strong>0</strong> videos completed in the past one year
-        </div>
-        <div class="year-metrics" id="yearMetrics"></div>
+      <div class="year-headline" id="yearHeadline">
+        <strong>0</strong> videos completed in the past one year
       </div>
+      <div class="year-metrics" id="yearMetrics"></div>
 
       <div class="year-scroll">
         <div id="yearMonthsRow" class="year-months-row"></div>
       </div>
 
       <div class="cal-footer">
-        <span id="yearOwnerNote">Whole-year study consistency overview</span>
+        <span id="yearOwnerNote">Swipe horizontally to view all months</span>
         <div class="legend">
           <span>Less</span>
-          <span class="legend-box lvl-0" title="0 videos"></span>
-          <span class="legend-box lvl-1" title="1 video (Light Blue)"></span>
-          <span class="legend-box lvl-2" title="2 videos (Medium Blue)"></span>
-          <span class="legend-box lvl-3" title="3-4 videos (Deep Blue)"></span>
-          <span class="legend-box lvl-4" title="More than 4 videos (Full Dark Blue)"></span>
-          <span>More (5+)</span>
+          <span class="legend-box lvl-0"></span>
+          <span class="legend-box lvl-1"></span>
+          <span class="legend-box lvl-2"></span>
+          <span class="legend-box lvl-3"></span>
+          <span class="legend-box lvl-4"></span>
+          <span>5+</span>
         </div>
       </div>
+    </section>
+
+    <!-- 7. FINAL SECTION: Percentage Comparison Between Persons (+ Add to Compare) -->
+    <section class="card">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title">📊 Progress Comparison (%)</h2>
+          <div class="section-sub">Compare completion percentage across students</div>
+        </div>
+        <button class="plus-btn" onclick="openComparePanel()">+ Compare</button>
+      </div>
+
+      <div id="addComparePanel" class="inline-panel">
+        <div class="field">
+          <label>Select Person to Compare</label>
+          <select id="compareSelect" onchange="toggleCompareNewFields()"></select>
+        </div>
+        <div id="compareNewFields" class="inline-panel-row" style="display: none;">
+          <div class="field">
+            <label>New Student Name</label>
+            <input type="text" id="compareNewName" placeholder="e.g., Sneha" />
+          </div>
+          <div class="field">
+            <label>Target Exam (Optional)</label>
+            <input type="text" id="compareNewExam" placeholder="e.g., UPSC" />
+          </div>
+        </div>
+        <div class="inline-panel-row">
+          <button class="plus-btn" onclick="addPersonToCompare()">+ Add to Compare</button>
+          <button class="btn-outline" onclick="togglePanel('addComparePanel')">Cancel</button>
+        </div>
+      </div>
+
+      <div id="compareBoard" class="compare-list"></div>
     </section>
   </div>
 
@@ -1360,7 +1420,7 @@
 
   <script>
     // =========================================================
-    // 1. DEFAULT ACCESS CODE (Change anytime)
+    // 1. DEFAULT ACCESS CODE
     // =========================================================
     const DEFAULT_ACCESS_CODE = "projectG123";
 
@@ -1378,14 +1438,14 @@
       measurementId: "G-JDZJ094M5D"
     };
 
-    const STORAGE_KEY = "exam_progress_tracker_pink_v3";
+    const STORAGE_KEY = "exam_progress_tracker_pink_v4";
     const AUTH_KEY = "projectg_verified_code_v1";
     const CUSTOM_CODE_KEY = "projectg_custom_code_v1";
     const VIEW_PREF_KEY = "projectg_view_pref_v1";
-    const THEME_KEY = "projectg_theme_v1";
+    const THEME_KEY = "projectg_theme_v2";
+    const VALID_THEMES = ["pink", "dark", "ocean", "mint", "sunset"];
 
     const QUOTES = [
-      '"Work when you do not feel like it..."',
       '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
       '"Small daily progress over months creates results no last-minute cramming can ever match."',
       '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
@@ -1394,9 +1454,9 @@
 
     let pendingRemovePersonId = null;
     let pendingRemoveSubjectId = null;
+    let pendingRemoveCompareId = null;
     let firebaseStatus = "connecting";
 
-    // Real calendar viewed month & year
     const nowRef = new Date();
     let calViewYear = nowRef.getFullYear();
     let calViewMonth = nowRef.getMonth();
@@ -1412,23 +1472,21 @@
     let dbRoot = null;
     let cloudAccessCode = DEFAULT_ACCESS_CODE;
 
-    /* Theme & Settings Menu Controls */
+    /* Theme & Settings Menu */
     function setTheme(theme) {
-      const normalized = theme === "dark" ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", normalized);
-      localStorage.setItem(THEME_KEY, normalized);
+      const valid = VALID_THEMES.includes(theme) ? theme : "pink";
+      document.documentElement.setAttribute("data-theme", valid);
+      localStorage.setItem(THEME_KEY, valid);
 
-      const btnLight = document.getElementById("btnThemeLight");
-      const btnDark = document.getElementById("btnThemeDark");
-      if (btnLight && btnDark) {
-        btnLight.classList.toggle("active", normalized === "light");
-        btnDark.classList.toggle("active", normalized === "dark");
-      }
+      VALID_THEMES.forEach(t => {
+        const btn = document.getElementById("themeBtn-" + t);
+        if (btn) btn.classList.toggle("active", t === valid);
+      });
     }
 
     function initTheme() {
-      const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-      setTheme(savedTheme);
+      const saved = localStorage.getItem(THEME_KEY) || "pink";
+      setTheme(saved);
     }
 
     function toggleSettingsMenu(event) {
@@ -1443,16 +1501,14 @@
 
     document.addEventListener("click", e => {
       const wrap = document.getElementById("settingsWrap");
-      if (wrap && !wrap.contains(e.target)) {
-        closeSettingsMenu();
-      }
+      if (wrap && !wrap.contains(e.target)) closeSettingsMenu();
     });
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") closeSettingsMenu();
     });
 
-    /* Date & Sample Data Helpers */
+    /* Date & Sample Helpers */
     function toDateKey(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -1556,21 +1612,27 @@
           return {
             quoteIndex: prefs.quoteIndex || 0,
             activePersonId: prefs.activePersonId || (raw.people[0] ? raw.people[0].id : null),
-            people: normalizePeople(raw.people)
+            people: normalizePeople(raw.people),
+            compareIds: Array.isArray(raw.compareIds) ? raw.compareIds : raw.people.map(p => p.id)
           };
         }
       } catch {}
+      const def = getDefaultPeople();
       return {
         quoteIndex: prefs.quoteIndex || 0,
         activePersonId: prefs.activePersonId || "p1",
-        people: getDefaultPeople()
+        people: def,
+        compareIds: def.map(p => p.id)
       };
     }
 
     let state = loadLocalState();
 
     function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ people: state.people }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        people: state.people,
+        compareIds: state.compareIds
+      }));
       saveViewPrefs();
     }
 
@@ -1586,11 +1648,17 @@
       }
     }
 
-    /* Access Control Functions */
-    function getRequiredAccessCode() {
-      if (isFirebaseConfigured) {
-        return cloudAccessCode || DEFAULT_ACCESS_CODE;
+    function syncCompareIdsToCloud() {
+      if (isFirebaseConfigured && dbRoot) {
+        dbRoot.child("compareIds").set(state.compareIds).catch(console.error);
+      } else {
+        saveLocalState();
       }
+    }
+
+    /* Access Control */
+    function getRequiredAccessCode() {
+      if (isFirebaseConfigured) return cloudAccessCode || DEFAULT_ACCESS_CODE;
       try {
         const saved = JSON.parse(localStorage.getItem(CUSTOM_CODE_KEY));
         if (saved && saved.baseDefault === DEFAULT_ACCESS_CODE && saved.customCode) {
@@ -1815,6 +1883,7 @@
       if (event) event.stopPropagation();
       pendingRemovePersonId = (pendingRemovePersonId === personId) ? null : personId;
       pendingRemoveSubjectId = null;
+      pendingRemoveCompareId = null;
       renderPeople();
     }
 
@@ -1825,21 +1894,25 @@
 
     function confirmRemovePerson(personId) {
       state.people = state.people.filter(p => p.id !== personId);
+      state.compareIds = state.compareIds.filter(id => id !== personId);
       if (state.activePersonId === personId) {
         state.activePersonId = state.people[0] ? state.people[0].id : null;
       }
       pendingRemovePersonId = null;
       pendingRemoveSubjectId = null;
+      pendingRemoveCompareId = null;
       saveViewPrefs();
 
       if (isFirebaseConfigured && dbRoot) {
         dbRoot.child("people/" + personId).remove();
+        dbRoot.child("compareIds").set(state.compareIds);
       } else {
         saveLocalState();
       }
       render();
     }
 
+    /* Subjects */
     function addSubject() {
       const person = getActivePerson();
       if (!person) return alert("Please add a student first.");
@@ -1898,10 +1971,10 @@
       updateSubjectProgress(subjectId, val);
     }
 
-    /* Two-Step Subject Removal */
     function requestRemoveSubject(subjectId) {
       pendingRemoveSubjectId = (pendingRemoveSubjectId === subjectId) ? null : subjectId;
       pendingRemovePersonId = null;
+      pendingRemoveCompareId = null;
       renderSubjects();
     }
 
@@ -1937,17 +2010,106 @@
       render();
     }
 
+    /* Comparison Controls */
+    function populateCompareSelect() {
+      const sel = document.getElementById("compareSelect");
+      if (!sel) return;
+      const available = state.people.filter(p => !state.compareIds.includes(p.id));
+      let optionsHTML = available.map(p => {
+        const { pct } = calcPersonCompletion(p);
+        return `<option value="${p.id}">${escapeHTML(p.name)} (${pct}%)</option>`;
+      }).join("");
+      optionsHTML += `<option value="__new__">+ Create & Add New Student...</option>`;
+      sel.innerHTML = optionsHTML;
+      toggleCompareNewFields();
+    }
+
+    function openComparePanel() {
+      populateCompareSelect();
+      togglePanel("addComparePanel");
+    }
+
+    function toggleCompareNewFields() {
+      const sel = document.getElementById("compareSelect");
+      const box = document.getElementById("compareNewFields");
+      if (!sel || !box) return;
+      box.style.display = sel.value === "__new__" ? "flex" : "none";
+    }
+
+    function addPersonToCompare() {
+      const sel = document.getElementById("compareSelect");
+      if (!sel) return;
+
+      if (sel.value === "__new__") {
+        const nameEl = document.getElementById("compareNewName");
+        const examEl = document.getElementById("compareNewExam");
+        const name = nameEl.value.trim();
+        if (!name) return alert("Please enter the new student's name.");
+
+        const newPerson = {
+          id: "p" + Date.now(),
+          createdAt: Date.now(),
+          name,
+          exam: examEl.value.trim() || "Competitive Exam",
+          subjects: [],
+          dailyLogs: {}
+        };
+        state.people.push(newPerson);
+        if (!state.compareIds.includes(newPerson.id)) {
+          state.compareIds.push(newPerson.id);
+        }
+        nameEl.value = "";
+        examEl.value = "";
+        syncPersonToCloud(newPerson);
+        syncCompareIdsToCloud();
+      } else {
+        const chosenId = sel.value;
+        if (chosenId && !state.compareIds.includes(chosenId)) {
+          state.compareIds.push(chosenId);
+          syncCompareIdsToCloud();
+        }
+      }
+
+      document.getElementById("addComparePanel").classList.remove("open");
+      render();
+    }
+
+    function requestRemoveCompare(personId) {
+      pendingRemoveCompareId = (pendingRemoveCompareId === personId) ? null : personId;
+      pendingRemovePersonId = null;
+      pendingRemoveSubjectId = null;
+      renderComparison();
+    }
+
+    function cancelRemoveCompare() {
+      pendingRemoveCompareId = null;
+      renderComparison();
+    }
+
+    function confirmRemoveCompare(personId) {
+      state.compareIds = state.compareIds.filter(id => id !== personId);
+      pendingRemoveCompareId = null;
+      syncCompareIdsToCloud();
+      render();
+    }
+
     function resetDemo() {
       if (!confirm("Reset all students and progress back to sample demo data?")) return;
       const demoPeople = getDefaultPeople();
       state.people = demoPeople;
       state.activePersonId = demoPeople[0].id;
+      state.compareIds = demoPeople.map(p => p.id);
       pendingRemovePersonId = null;
       pendingRemoveSubjectId = null;
+      pendingRemoveCompareId = null;
       saveViewPrefs();
 
       if (isFirebaseConfigured && dbRoot) {
-        dbRoot.child("people").set(peopleArrayToMap(demoPeople));
+        dbRoot.set({
+          accessCode: cloudAccessCode || DEFAULT_ACCESS_CODE,
+          people: peopleArrayToMap(demoPeople),
+          compareIds: state.compareIds
+        });
       } else {
         saveLocalState();
       }
@@ -1959,16 +2121,16 @@
       const badge = document.getElementById("syncBadge");
       if (!isFirebaseConfigured) {
         badge.className = "sync-badge local";
-        badge.textContent = "🟡 Local Mode";
+        badge.textContent = "🟡 Local";
       } else if (firebaseStatus === "live") {
         badge.className = "sync-badge live";
-        badge.textContent = "🟢 Live Sync Active";
+        badge.textContent = "🟢 Live Sync";
       } else if (firebaseStatus === "error") {
         badge.className = "sync-badge error";
-        badge.textContent = "🔴 Firebase Locked (Set Rules to true)";
+        badge.textContent = "🔴 Rules Locked";
       } else {
         badge.className = "sync-badge local";
-        badge.textContent = "🟡 Connecting to Firebase...";
+        badge.textContent = "🟡 Connecting...";
       }
     }
 
@@ -1979,12 +2141,10 @@
     function renderPeople() {
       const tabsEl = document.getElementById("peopleTabs");
       const confirmSlot = document.getElementById("personConfirmSlot");
-      const compareEl = document.getElementById("compareGrid");
 
       if (!state.people.length) {
-        tabsEl.innerHTML = `<div class="empty-msg" style="width:100%;">No students added yet. Click <strong>+ Add Person</strong> to add one.</div>`;
+        tabsEl.innerHTML = `<div class="empty-msg" style="width:100%;">No students added yet. Tap <strong>+ Add</strong> above.</div>`;
         confirmSlot.innerHTML = "";
-        compareEl.innerHTML = "";
         return;
       }
 
@@ -2008,9 +2168,9 @@
       if (pendingPerson) {
         confirmSlot.innerHTML = `
           <div class="confirm-strip">
-            <span>Confirm if you want to remove <strong>${escapeHTML(pendingPerson.name)}</strong> and all their tracked progress?</span>
+            <span>Confirm if you want to remove <strong>${escapeHTML(pendingPerson.name)}</strong>?</span>
             <div class="confirm-strip-actions">
-              <button class="confirm-yes-btn" onclick="confirmRemovePerson('${pendingPerson.id}')">Confirm Remove</button>
+              <button class="confirm-yes-btn" onclick="confirmRemovePerson('${pendingPerson.id}')">Confirm</button>
               <button class="confirm-no-btn" onclick="cancelRemovePerson()">Cancel</button>
             </div>
           </div>
@@ -2018,28 +2178,6 @@
       } else {
         confirmSlot.innerHTML = "";
       }
-
-      const todayKey = toDateKey(new Date());
-      compareEl.innerHTML = state.people.map(p => {
-        const { done, total, pct } = calcPersonCompletion(p);
-        const { currentStreak } = calcStreaks(p.dailyLogs);
-        const todayCount = p.dailyLogs[todayKey] || 0;
-        const isActive = p.id === state.activePersonId;
-        return `
-          <div class="compare-mini ${isActive ? "active" : ""}" onclick="selectPerson('${p.id}')">
-            <div>
-              <strong>${escapeHTML(p.name)}</strong>
-              <div style="font-size:0.75rem; color:var(--text-muted);">
-                ${escapeHTML(p.exam)} • Today: <strong>${todayCount}</strong> vid
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <strong style="color:var(--heading-color);">${pct}%</strong>
-              <div style="font-size:0.74rem; color:var(--blue-accent);">🔥 ${currentStreak}d streak (${done}/${total})</div>
-            </div>
-          </div>
-        `;
-      }).join("");
     }
 
     function renderCalendar() {
@@ -2057,7 +2195,7 @@
         titleEl.textContent = "projectG Study Streak";
         statsEl.innerHTML = "";
         gridEl.innerHTML = "";
-        todayEl.textContent = "Add a student to view their study streak.";
+        todayEl.textContent = "Add a student to view study streak.";
         return;
       }
 
@@ -2099,7 +2237,7 @@
                data-tip="${tip}"
                ${clickAttr}>
             <span class="day-num">${day}</span>
-            <span class="day-vid">${!isFuture && count > 0 ? `${count} vid` : ""}</span>
+            <span class="day-vid">${!isFuture && count > 0 ? `${count}v` : ""}</span>
           </div>
         `;
       }
@@ -2108,15 +2246,97 @@
 
       const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(person.dailyLogs);
       statsEl.innerHTML = `
-        <span class="stat-pill">Streak: <strong>${currentStreak}d</strong></span>
-        <span class="stat-pill">This Month: <strong>${monthVideos} vid</strong></span>
-        <span class="stat-pill">Active Days: <strong>${activeDays}</strong></span>
-        <span class="stat-pill">All-Time: <strong>${totalLoggedVideos} vid</strong></span>
+        <div class="stat-pill">🔥 Streak: <strong>${currentStreak}d</strong></div>
+        <div class="stat-pill">📅 Month: <strong>${monthVideos} vid</strong></div>
+        <div class="stat-pill">✅ Active: <strong>${activeDays}d</strong></div>
+        <div class="stat-pill">🎬 Total: <strong>${totalLoggedVideos} vid</strong></div>
       `;
 
       const todayCount = person.dailyLogs[todayKey] || 0;
-      todayEl.innerHTML =
-        `Today (${todayKey}): <strong>${todayCount} video${todayCount === 1 ? "" : "s"}</strong> completed`;
+      todayEl.innerHTML = `Today: <strong>${todayCount} vid</strong>`;
+    }
+
+    function renderCompletionCircle() {
+      const person = getActivePerson();
+      const circumference = 2 * Math.PI * 62;
+
+      if (!person) {
+        document.getElementById("ringProgress").style.strokeDashoffset = circumference;
+        document.getElementById("totalPctText").textContent = "0%";
+        document.getElementById("circleMeta").innerHTML = "Add a student to track completion.";
+        return;
+      }
+
+      const { total, done, pct } = calcPersonCompletion(person);
+      const offset = circumference * (1 - pct / 100);
+
+      document.getElementById("ringProgress").style.strokeDashoffset = offset;
+      document.getElementById("totalPctText").textContent = `${pct}%`;
+      document.getElementById("circleMeta").innerHTML = `
+        <div style="margin-bottom:4px;"><strong>${escapeHTML(person.name)}</strong></div>
+        <div><strong>${done}</strong> / <strong>${total}</strong> videos completed</div>
+        <div style="font-size:0.78rem; margin-top:4px;">Across <strong>${person.subjects.length}</strong> subject${person.subjects.length === 1 ? "" : "s"}</div>
+      `;
+    }
+
+    function renderSubjects() {
+      const person = getActivePerson();
+      const titleEl = document.getElementById("subjectsTitle");
+      const grid = document.getElementById("subjectsGrid");
+
+      if (!person) {
+        titleEl.textContent = "Subjects Completion";
+        grid.innerHTML = `<div class="empty-msg">Please add a student above first.</div>`;
+        return;
+      }
+
+      titleEl.textContent = `${person.name} — Subjects`;
+
+      if (!person.subjects.length) {
+        grid.innerHTML = `<div class="empty-msg">No subjects yet. Tap <strong>+ Subject</strong> to add one!</div>`;
+        return;
+      }
+
+      grid.innerHTML = person.subjects.map(sub => {
+        const pct = sub.total > 0 ? Math.round((sub.completed / sub.total) * 100) : 0;
+        const isPending = pendingRemoveSubjectId === sub.id;
+
+        const bottomSection = isPending
+          ? `
+            <div class="confirm-strip" style="margin-top: 2px;">
+              <span>Confirm remove <strong>${escapeHTML(sub.name)}</strong>?</span>
+              <div class="confirm-strip-actions">
+                <button class="confirm-yes-btn" onclick="confirmRemoveSubject('${sub.id}')">Confirm</button>
+                <button class="confirm-no-btn" onclick="cancelRemoveSubject()">Cancel</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="subject-actions">
+              <button class="mini-btn" onclick="updateSubjectProgress('${sub.id}', -1)">-1</button>
+              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 1)">+1 Vid</button>
+              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 2)">+2</button>
+              <div class="custom-add-wrap">
+                <input type="number" id="custom-${sub.id}" class="custom-num" min="1" value="5" />
+                <button class="mini-btn" onclick="applyCustomAdd('${sub.id}')">+Add</button>
+              </div>
+              <button class="mini-btn danger" onclick="requestRemoveSubject('${sub.id}')" title="Remove subject">✕</button>
+            </div>
+          `;
+
+        return `
+          <div class="subject-card ${isPending ? "pending-remove" : ""}">
+            <div class="subject-top">
+              <div class="subject-name">${escapeHTML(sub.name)}</div>
+              <div class="subject-stats">${sub.completed}/${sub.total} (${pct}%)</div>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width: ${pct}%"></div>
+            </div>
+            ${bottomSection}
+          </div>
+        `;
+      }).join("");
     }
 
     function renderYearlyHeatmap() {
@@ -2129,8 +2349,8 @@
       if (!person) {
         headlineEl.innerHTML = `<strong>0</strong> videos completed in the past one year`;
         metricsEl.innerHTML = "";
-        rowEl.innerHTML = `<div class="empty-msg">Add a student to view their whole-year progress.</div>`;
-        noteEl.textContent = "Whole-year study consistency overview";
+        rowEl.innerHTML = `<div class="empty-msg">Add a student to view whole-year progress.</div>`;
+        noteEl.textContent = "Swipe horizontally to view all months";
         attachTooltips();
         return;
       }
@@ -2202,14 +2422,83 @@
       const { currentStreak, maxStreak } = calcStreaks(person.dailyLogs);
       headlineEl.innerHTML = `<strong>${yearVideos}</strong> video${yearVideos === 1 ? "" : "s"} completed in the past one year`;
       metricsEl.innerHTML = `
-        <span>Total active days: <strong>${yearActiveDays}</strong></span>
+        <span>Active days: <strong>${yearActiveDays}</strong></span>
         <span>Current streak: <strong>${currentStreak}</strong></span>
-        <span>All-time max streak: <strong>${maxStreak}</strong></span>
+        <span>Max streak: <strong>${maxStreak}</strong></span>
       `;
       rowEl.innerHTML = blocksHTML;
-      noteEl.textContent = `${person.name} — Whole-Year projectG Study Progress (Click any square to edit)`;
+      noteEl.textContent = `${person.name} — Swipe horizontally across months`;
 
       attachTooltips();
+    }
+
+    function renderComparison() {
+      const board = document.getElementById("compareBoard");
+      populateCompareSelect();
+
+      const validIds = state.compareIds.filter(id => state.people.some(p => p.id === id));
+      if (!validIds.length) {
+        board.innerHTML = `<div class="empty-msg">No students selected for comparison. Tap <strong>+ Compare</strong> above to add students!</div>`;
+        return;
+      }
+
+      const todayKey = toDateKey(new Date());
+      const ranked = validIds
+        .map(id => {
+          const person = state.people.find(p => p.id === id);
+          const { done, total, pct } = calcPersonCompletion(person);
+          const { currentStreak } = calcStreaks(person.dailyLogs);
+          const todayCount = person.dailyLogs[todayKey] || 0;
+          return { person, done, total, pct, currentStreak, todayCount };
+        })
+        .sort((a, b) => b.pct - a.pct || b.done - a.done);
+
+      const topPct = ranked[0].pct;
+
+      board.innerHTML = ranked.map((item, idx) => {
+        const { person, done, total, pct, currentStreak, todayCount } = item;
+        const isPending = pendingRemoveCompareId === person.id;
+        const rankLabel = idx === 0 && pct > 0 ? "🏆 #1" : `#${idx + 1}`;
+        const gapText = idx === 0
+          ? (pct > 0 ? "Leading!" : "Start studying!")
+          : `${topPct - pct}% behind #1`;
+
+        const footerOrConfirm = isPending
+          ? `
+            <div class="confirm-strip" style="margin-top: 2px;">
+              <span>Remove <strong>${escapeHTML(person.name)}</strong> from comparison?</span>
+              <div class="confirm-strip-actions">
+                <button class="confirm-yes-btn" onclick="confirmRemoveCompare('${person.id}')">Confirm</button>
+                <button class="confirm-no-btn" onclick="cancelRemoveCompare()">Cancel</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="compare-meta">
+              <span>${done}/${total} vid • 🔥 ${currentStreak}d • Today: ${todayCount}v</span>
+              <strong>${gapText}</strong>
+            </div>
+          `;
+
+        return `
+          <div class="compare-row-card ${idx === 0 ? "leader" : ""} ${isPending ? "pending-remove" : ""}">
+            <div class="compare-top">
+              <div class="compare-name-wrap">
+                <span class="rank-badge">${rankLabel}</span>
+                <strong style="color:var(--section-heading); font-size:0.95rem;">${escapeHTML(person.name)}</strong>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="compare-pct-big">${pct}%</span>
+                <button class="mini-btn danger" style="padding:3px 8px;" onclick="requestRemoveCompare('${person.id}')" title="Remove from compare">✕</button>
+              </div>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width: ${pct}%"></div>
+            </div>
+            ${footerOrConfirm}
+          </div>
+        `;
+      }).join("");
     }
 
     function attachTooltips() {
@@ -2220,97 +2509,13 @@
           tooltip.style.display = "block";
         });
         cell.addEventListener("mousemove", e => {
-          tooltip.style.left = (e.clientX + 12) + "px";
+          tooltip.style.left = Math.min(window.innerWidth - 160, e.clientX + 10) + "px";
           tooltip.style.top = (e.clientY - 28) + "px";
         });
         cell.addEventListener("mouseleave", () => {
           tooltip.style.display = "none";
         });
       });
-    }
-
-    function renderCompletionCircle() {
-      const person = getActivePerson();
-      const circumference = 2 * Math.PI * 74;
-
-      if (!person) {
-        document.getElementById("ringProgress").style.strokeDashoffset = circumference;
-        document.getElementById("totalPctText").textContent = "0%";
-        document.getElementById("circleMeta").innerHTML = "Add a student to track completion";
-        return;
-      }
-
-      const { total, done, pct } = calcPersonCompletion(person);
-      const offset = circumference * (1 - pct / 100);
-
-      document.getElementById("ringProgress").style.strokeDashoffset = offset;
-      document.getElementById("totalPctText").textContent = `${pct}%`;
-      document.getElementById("circleMeta").innerHTML = `
-        <div><strong>${done}</strong> of <strong>${total}</strong> videos completed</div>
-        <div style="font-size:0.82rem; margin-top:4px;">Across <strong>${person.subjects.length}</strong> subject${person.subjects.length === 1 ? "" : "s"}</div>
-      `;
-    }
-
-    function renderSubjects() {
-      const person = getActivePerson();
-      const titleEl = document.getElementById("subjectsTitle");
-      const grid = document.getElementById("subjectsGrid");
-
-      if (!person) {
-        titleEl.textContent = "Subjects & Video Completion";
-        grid.innerHTML = `<div class="empty-msg">Please add a student above first before adding subjects.</div>`;
-        return;
-      }
-
-      titleEl.textContent = `${person.name} — Subjects Completion`;
-
-      if (!person.subjects.length) {
-        grid.innerHTML = `<div class="empty-msg">No subjects added yet for ${escapeHTML(person.name)}. Click <strong>+ Add Subject</strong> above to add one!</div>`;
-        return;
-      }
-
-      grid.innerHTML = person.subjects.map(sub => {
-        const pct = sub.total > 0 ? Math.round((sub.completed / sub.total) * 100) : 0;
-        const isPending = pendingRemoveSubjectId === sub.id;
-
-        const bottomSection = isPending
-          ? `
-            <div class="confirm-strip" style="margin-top: 4px;">
-              <span>Confirm if you want to remove <strong>${escapeHTML(sub.name)}</strong>?</span>
-              <div class="confirm-strip-actions">
-                <button class="confirm-yes-btn" onclick="confirmRemoveSubject('${sub.id}')">Confirm</button>
-                <button class="confirm-no-btn" onclick="cancelRemoveSubject()">Cancel</button>
-              </div>
-            </div>
-          `
-          : `
-            <div class="subject-actions">
-              <button class="mini-btn" onclick="updateSubjectProgress('${sub.id}', -1)" title="Undo 1 video">-1</button>
-              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 1)">+1 Video</button>
-              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 2)">+2</button>
-              <div class="custom-add-wrap">
-                <input type="number" id="custom-${sub.id}" class="custom-num" min="1" value="5" />
-                <button class="mini-btn" onclick="applyCustomAdd('${sub.id}')">+Add</button>
-              </div>
-              <button class="mini-btn danger" onclick="requestRemoveSubject('${sub.id}')" title="Remove subject">✕</button>
-            </div>
-          `;
-
-        return `
-          <div class="subject-card ${isPending ? "pending-remove" : ""}">
-            <div class="subject-top">
-              <div>
-                <div class="subject-name">${escapeHTML(sub.name)}</div>
-                <div class="subject-stats">${sub.completed} / ${sub.total} videos (${pct}%)</div>
-              </div>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${pct}%"></div>
-            </div>
-            ${bottomSection}
-          </div>
-        `;
-      }).join("");
     }
 
     function render() {
@@ -2321,9 +2526,10 @@
       renderCompletionCircle();
       renderSubjects();
       renderYearlyHeatmap();
+      renderComparison();
     }
 
-    /* Boot App (Firebase Live Sync) */
+    /* Boot App */
     initTheme();
 
     if (isFirebaseConfigured) {
@@ -2333,17 +2539,25 @@
       dbRoot.on("value", snapshot => {
         firebaseStatus = "live";
         if (!snapshot.exists()) {
-          const initialPayload = {
+          const defPeople = getDefaultPeople();
+          dbRoot.set({
             accessCode: DEFAULT_ACCESS_CODE,
-            people: peopleArrayToMap(getDefaultPeople())
-          };
-          dbRoot.set(initialPayload);
+            people: peopleArrayToMap(defPeople),
+            compareIds: defPeople.map(p => p.id)
+          });
           return;
         }
 
         const data = snapshot.val() || {};
         cloudAccessCode = data.accessCode || DEFAULT_ACCESS_CODE;
         state.people = normalizePeople(data.people);
+
+        if (data.compareIds === undefined) {
+          // If compareIds was never created on existing DB yet, show all current students once; if explicitly empty, keep empty
+          state.compareIds = [];
+        } else {
+          state.compareIds = (Array.isArray(data.compareIds) ? data.compareIds : Object.values(data.compareIds)).filter(Boolean);
+        }
 
         if (!state.people.some(p => p.id === state.activePersonId)) {
           state.activePersonId = state.people[0] ? state.people[0].id : null;
