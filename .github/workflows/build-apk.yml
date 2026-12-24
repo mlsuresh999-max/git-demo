@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "index.html"
-      - "icon.jpeg"
+      - "icon.png.jpeg"
       - "icon.png"
       - "icon.jpg"
       - ".github/workflows/build-apk.yml"
@@ -36,13 +36,32 @@ jobs:
           mkdir -p www
           cp index.html www/index.html
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets sharp
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capacitor/assets sharp
 
       - name: Initialize Capacitor & Add Android Platform
         run: |
           npx cap telemetry off
           npx cap init "projectG Tracker" "com.projectg.tracker" --web-dir www
           npx cap add android
+
+      - name: Add Android Notification & Offline Alarm Permissions
+        run: |
+          node -e '
+          const fs = require("fs");
+          const p = "android/app/src/main/AndroidManifest.xml";
+          let xml = fs.readFileSync(p, "utf8");
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            "android.permission.SCHEDULE_EXACT_ALARM",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.WAKE_LOCK"
+          ].forEach(perm => {
+            if (!xml.includes(perm)) {
+              xml = xml.replace("<application", `<uses-permission android:name="${perm}" />\n    <application`);
+            }
+          });
+          fs.writeFileSync(p, xml, "utf8");
+          '
 
       - name: Prepare & Apply App Icon
         run: |
@@ -51,7 +70,7 @@ jobs:
           const sharp = require("sharp");
           (async () => {
             fs.mkdirSync("assets", { recursive: true });
-            const srcFile = fs.existsSync("icon.png.jpeg") ? "icon.jpeg" : (fs.existsSync("icon.png") ? "icon.png" : (fs.existsSync("icon.jpg") ? "icon.jpg" : null));
+            const srcFile = fs.existsSync("icon.png.jpeg") ? "icon.png.jpeg" : (fs.existsSync("icon.png") ? "icon.png" : (fs.existsSync("icon.jpg") ? "icon.jpg" : null));
             let baseIcon;
             if (srcFile) {
               baseIcon = await sharp(srcFile)
