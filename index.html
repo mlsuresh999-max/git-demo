@@ -4,430 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Progress Tracker — projectG</title>
-
-  <!-- Firebase Compat SDKs for Live Teammate Sync -->
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-database-compat.js"></script>
-
   <style>
-    /* =======================================================
-       5 COLOR THEMES x LIGHT & DARK MODE FOR ALL
-       ======================================================= */
     :root {
-      --cal-0: #f3eaf0;
-      --cal-0-border: #e5d8e0;
-      --cal-0-text: #4b233a;
-      --cal-1: #bae6fd;
-      --cal-1-border: #7dd3fc;
-      --cal-1-text: #0c4a6e;
-      --cal-2: #60a5fa;
-      --cal-2-border: #3b82f6;
-      --cal-2-text: #0f172a;
-      --cal-3: #2563eb;
-      --cal-3-border: #1d4ed8;
-      --cal-3-text: #ffffff;
-      --cal-4: #1e3a8a;
-      --cal-4-border: #172554;
-      --cal-4-text: #ffffff;
-      --blue-accent: #1d4ed8;
-      --danger-bg: #fff1f2;
-      --danger-border: #fb7185;
-      --danger-text: #881337;
+      --cal-0: #f3eaf0; --cal-0-border: #e5d8e0; --cal-0-text: #4b233a;
+      --cal-1: #bae6fd; --cal-1-border: #7dd3fc; --cal-1-text: #0c4a6e;
+      --cal-2: #60a5fa; --cal-2-border: #3b82f6; --cal-2-text: #0f172a;
+      --cal-3: #2563eb; --cal-3-border: #1d4ed8; --cal-3-text: #ffffff;
+      --cal-4: #1e3a8a; --cal-4-border: #172554; --cal-4-text: #ffffff;
+      --blue-accent: #1d4ed8; --danger-bg: #fff1f2; --danger-border: #fb7185; --danger-text: #881337;
     }
-
     [data-mode="dark"] {
-      --cal-0: #282430;
-      --cal-0-border: #3f384c;
-      --cal-0-text: #d8cee6;
-      --cal-3-border: #3b82f6;
-      --cal-4-border: #60a5fa;
-      --blue-accent: #60a5fa;
-      --danger-bg: #3b1420;
-      --danger-border: #f43f5e;
-      --danger-text: #fecdd3;
+      --cal-0: #282430; --cal-0-border: #3f384c; --cal-0-text: #d8cee6;
+      --cal-3-border: #3b82f6; --cal-4-border: #60a5fa; --blue-accent: #60a5fa;
+      --danger-bg: #3b1420; --danger-border: #f43f5e; --danger-text: #fecdd3;
     }
-
-    /* 1. PINK THEME */
     [data-color="pink"][data-mode="light"] {
-      --bg-gradient: linear-gradient(160deg, #fff0f6 0%, #ffe4ef 55%, #fdf2f8 100%);
-      --header-gradient: linear-gradient(135deg, #ffffff 0%, #ffe8f2 100%);
-      --card-bg: #ffffff;
-      --card-soft: #fff7fa;
-      --panel-bg: #fff3f8;
-      --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.88);
-      --border: #f9cfe0;
-      --border-strong: #f472b6;
-      --text-main: #3b0726;
-      --text-muted: #834768;
-      --heading-color: #9d174d;
-      --section-heading: #831843;
-      --accent: #db2777;
-      --accent-hover: #be185d;
-      --accent-soft: #fce7f3;
-      --track-bg: #fce7f3;
-      --ring-start: #ec4899;
-      --ring-end: #2563eb;
-      --shadow-card: 0 4px 14px rgba(219, 39, 119, 0.08);
+      --bg-gradient: linear-gradient(160deg,#fff0f6,#ffe4ef 55%,#fdf2f8); --header-gradient: linear-gradient(135deg,#fff,#ffe8f2);
+      --card-bg: #fff; --card-soft: #fff7fa; --panel-bg: #fff3f8; --input-bg: #fff; --quote-bg: rgba(255,255,255,.88);
+      --border: #f9cfe0; --border-strong: #f472b6; --text-main: #3b0726; --text-muted: #834768;
+      --heading-color: #9d174d; --section-heading: #831843; --accent: #db2777; --accent-hover: #be185d;
+      --accent-soft: #fce7f3; --track-bg: #fce7f3; --ring-start: #ec4899; --ring-end: #2563eb; --shadow-card: 0 4px 14px rgba(219,39,119,.08);
     }
     [data-color="pink"][data-mode="dark"] {
-      --bg-gradient: linear-gradient(160deg, #120914 0%, #1c0f20 55%, #140b17 100%);
-      --header-gradient: linear-gradient(135deg, #221327 0%, #2e1832 100%);
-      --card-bg: #1c1121;
-      --card-soft: #26172c;
-      --panel-bg: #2b1a32;
-      --input-bg: #130b17;
-      --quote-bg: rgba(38, 23, 44, 0.9);
-      --border: #4d2647;
-      --border-strong: #ec4899;
-      --text-main: #fce7f3;
-      --text-muted: #cfa9c2;
-      --heading-color: #f9a8d4;
-      --section-heading: #fbcfe8;
-      --accent: #ec4899;
-      --accent-hover: #db2777;
-      --accent-soft: #3d1c38;
-      --track-bg: #391c34;
-      --ring-start: #f472b6;
-      --ring-end: #60a5fa;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --bg-gradient: linear-gradient(160deg,#120914,#1c0f20 55%,#140b17); --header-gradient: linear-gradient(135deg,#221327,#2e1832);
+      --card-bg: #1c1121; --card-soft: #26172c; --panel-bg: #2b1a32; --input-bg: #130b17; --quote-bg: rgba(38,23,44,.9);
+      --border: #4d2647; --border-strong: #ec4899; --text-main: #fce7f3; --text-muted: #cfa9c2;
+      --heading-color: #f9a8d4; --section-heading: #fbcfe8; --accent: #ec4899; --accent-hover: #db2777;
+      --accent-soft: #3d1c38; --track-bg: #391c34; --ring-start: #f472b6; --ring-end: #60a5fa; --shadow-card: 0 6px 20px rgba(0,0,0,.45);
     }
-
-    /* 2. OCEAN BLUE THEME */
     [data-color="blue"][data-mode="light"] {
-      --bg-gradient: linear-gradient(160deg, #eff6ff 0%, #e0f2fe 55%, #f0f9ff 100%);
-      --header-gradient: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
-      --card-bg: #ffffff;
-      --card-soft: #f4f9ff;
-      --panel-bg: #edf6ff;
-      --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.9);
-      --border: #bae6fd;
-      --border-strong: #38bdf8;
-      --text-main: #0c2d48;
-      --text-muted: #4b728f;
-      --heading-color: #0369a1;
-      --section-heading: #075985;
-      --accent: #0284c7;
-      --accent-hover: #0369a1;
-      --accent-soft: #e0f2fe;
-      --track-bg: #e0f2fe;
-      --ring-start: #06b6d4;
-      --ring-end: #2563eb;
-      --shadow-card: 0 4px 14px rgba(2, 132, 199, 0.09);
-      --cal-0: #eef2f7;
-      --cal-0-border: #dce4ef;
-      --cal-0-text: #334155;
+      --bg-gradient: linear-gradient(160deg,#eff6ff,#e0f2fe 55%,#f0f9ff); --header-gradient: linear-gradient(135deg,#fff,#e0f2fe);
+      --card-bg: #fff; --card-soft: #f4f9ff; --panel-bg: #edf6ff; --input-bg: #fff; --quote-bg: rgba(255,255,255,.9);
+      --border: #bae6fd; --border-strong: #38bdf8; --text-main: #0c2d48; --text-muted: #4b728f;
+      --heading-color: #0369a1; --section-heading: #075985; --accent: #0284c7; --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe; --track-bg: #e0f2fe; --ring-start: #06b6d4; --ring-end: #2563eb; --shadow-card: 0 4px 14px rgba(2,132,199,.09);
+      --cal-0: #eef2f7; --cal-0-border: #dce4ef; --cal-0-text: #334155;
     }
     [data-color="blue"][data-mode="dark"] {
-      --bg-gradient: linear-gradient(160deg, #07101c 0%, #0d1a2d 55%, #091321 100%);
-      --header-gradient: linear-gradient(135deg, #102036 0%, #152b47 100%);
-      --card-bg: #0f1b2d;
-      --card-soft: #15243b;
-      --panel-bg: #182944;
-      --input-bg: #09121f;
-      --quote-bg: rgba(21, 36, 59, 0.92);
-      --border: #1e3a5f;
-      --border-strong: #38bdf8;
-      --text-main: #e0f2fe;
-      --text-muted: #93c5fd;
-      --heading-color: #7dd3fc;
-      --section-heading: #bae6fd;
-      --accent: #0ea5e9;
-      --accent-hover: #0284c7;
-      --accent-soft: #133152;
-      --track-bg: #173252;
-      --ring-start: #38bdf8;
-      --ring-end: #60a5fa;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.5);
+      --bg-gradient: linear-gradient(160deg,#07101c,#0d1a2d 55%,#091321); --header-gradient: linear-gradient(135deg,#102036,#152b47);
+      --card-bg: #0f1b2d; --card-soft: #15243b; --panel-bg: #182944; --input-bg: #09121f; --quote-bg: rgba(21,36,59,.92);
+      --border: #1e3a5f; --border-strong: #38bdf8; --text-main: #e0f2fe; --text-muted: #93c5fd;
+      --heading-color: #7dd3fc; --section-heading: #bae6fd; --accent: #0ea5e9; --accent-hover: #0284c7;
+      --accent-soft: #133152; --track-bg: #173252; --ring-start: #38bdf8; --ring-end: #60a5fa; --shadow-card: 0 6px 20px rgba(0,0,0,.5);
     }
-
-    /* 3. MINT GREEN THEME */
     [data-color="green"][data-mode="light"] {
-      --bg-gradient: linear-gradient(160deg, #ecfdf5 0%, #d1fae5 55%, #f0fdf4 100%);
-      --header-gradient: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%);
-      --card-bg: #ffffff;
-      --card-soft: #f2fcf7;
-      --panel-bg: #e8fbf2;
-      --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.9);
-      --border: #a7f3d0;
-      --border-strong: #34d399;
-      --text-main: #063729;
-      --text-muted: #3d7563;
-      --heading-color: #047857;
-      --section-heading: #065f46;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: #d1fae5;
-      --track-bg: #d1fae5;
-      --ring-start: #10b981;
-      --ring-end: #2563eb;
-      --shadow-card: 0 4px 14px rgba(5, 150, 105, 0.09);
-      --cal-0: #eef5f2;
-      --cal-0-border: #d9e8e1;
-      --cal-0-text: #1f4d3d;
+      --bg-gradient: linear-gradient(160deg,#ecfdf5,#d1fae5 55%,#f0fdf4); --header-gradient: linear-gradient(135deg,#fff,#d1fae5);
+      --card-bg: #fff; --card-soft: #f2fcf7; --panel-bg: #e8fbf2; --input-bg: #fff; --quote-bg: rgba(255,255,255,.9);
+      --border: #a7f3d0; --border-strong: #34d399; --text-main: #063729; --text-muted: #3d7563;
+      --heading-color: #047857; --section-heading: #065f46; --accent: #059669; --accent-hover: #047857;
+      --accent-soft: #d1fae5; --track-bg: #d1fae5; --ring-start: #10b981; --ring-end: #2563eb; --shadow-card: 0 4px 14px rgba(5,150,105,.09);
+      --cal-0: #eef5f2; --cal-0-border: #d9e8e1; --cal-0-text: #1f4d3d;
     }
     [data-color="green"][data-mode="dark"] {
-      --bg-gradient: linear-gradient(160deg, #061410 0%, #0b221a 55%, #071812 100%);
-      --header-gradient: linear-gradient(135deg, #0e2920 0%, #14382c 100%);
-      --card-bg: #0c211a;
-      --card-soft: #122c23;
-      --panel-bg: #153329;
-      --input-bg: #071510;
-      --quote-bg: rgba(18, 44, 35, 0.92);
-      --border: #1b4d3c;
-      --border-strong: #34d399;
-      --text-main: #d1fae5;
-      --text-muted: #6ee7b7;
-      --heading-color: #6ee7b7;
-      --section-heading: #a7f3d0;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: #143c2e;
-      --track-bg: #164031;
-      --ring-start: #34d399;
-      --ring-end: #60a5fa;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.5);
+      --bg-gradient: linear-gradient(160deg,#061410,#0b221a 55%,#071812); --header-gradient: linear-gradient(135deg,#0e2920,#14382c);
+      --card-bg: #0c211a; --card-soft: #122c23; --panel-bg: #153329; --input-bg: #071510; --quote-bg: rgba(18,44,35,.92);
+      --border: #1b4d3c; --border-strong: #34d399; --text-main: #d1fae5; --text-muted: #6ee7b7;
+      --heading-color: #6ee7b7; --section-heading: #a7f3d0; --accent: #10b981; --accent-hover: #059669;
+      --accent-soft: #143c2e; --track-bg: #164031; --ring-start: #34d399; --ring-end: #60a5fa; --shadow-card: 0 6px 20px rgba(0,0,0,.5);
     }
-
-    /* 4. ROYAL PURPLE THEME */
     [data-color="purple"][data-mode="light"] {
-      --bg-gradient: linear-gradient(160deg, #f5f3ff 0%, #ede9fe 55%, #faf5ff 100%);
-      --header-gradient: linear-gradient(135deg, #ffffff 0%, #ede9fe 100%);
-      --card-bg: #ffffff;
-      --card-soft: #f9f7ff;
-      --panel-bg: #f3efff;
-      --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.9);
-      --border: #ddd6fe;
-      --border-strong: #a78bfa;
-      --text-main: #2e1065;
-      --text-muted: #6d4c9c;
-      --heading-color: #6d28d9;
-      --section-heading: #5b21b6;
-      --accent: #7c3aed;
-      --accent-hover: #6d28d9;
-      --accent-soft: #ede9fe;
-      --track-bg: #ede9fe;
-      --ring-start: #8b5cf6;
-      --ring-end: #2563eb;
-      --shadow-card: 0 4px 14px rgba(124, 58, 237, 0.09);
-      --cal-0: #f2eff9;
-      --cal-0-border: #e2dcf2;
-      --cal-0-text: #432874;
+      --bg-gradient: linear-gradient(160deg,#f5f3ff,#ede9fe 55%,#faf5ff); --header-gradient: linear-gradient(135deg,#fff,#ede9fe);
+      --card-bg: #fff; --card-soft: #f9f7ff; --panel-bg: #f3efff; --input-bg: #fff; --quote-bg: rgba(255,255,255,.9);
+      --border: #ddd6fe; --border-strong: #a78bfa; --text-main: #2e1065; --text-muted: #6d4c9c;
+      --heading-color: #6d28d9; --section-heading: #5b21b6; --accent: #7c3aed; --accent-hover: #6d28d9;
+      --accent-soft: #ede9fe; --track-bg: #ede9fe; --ring-start: #8b5cf6; --ring-end: #2563eb; --shadow-card: 0 4px 14px rgba(124,58,237,.09);
+      --cal-0: #f2eff9; --cal-0-border: #e2dcf2; --cal-0-text: #432874;
     }
     [data-color="purple"][data-mode="dark"] {
-      --bg-gradient: linear-gradient(160deg, #0e091a 0%, #17102b 55%, #110b20 100%);
-      --header-gradient: linear-gradient(135deg, #1d1435 0%, #271b45 100%);
-      --card-bg: #171029;
-      --card-soft: #201638;
-      --panel-bg: #251a40;
-      --input-bg: #0f0a1c;
-      --quote-bg: rgba(32, 22, 56, 0.92);
-      --border: #3d2c68;
-      --border-strong: #a78bfa;
-      --text-main: #ede9fe;
-      --text-muted: #c4b5fd;
-      --heading-color: #c4b5fd;
-      --section-heading: #ddd6fe;
-      --accent: #8b5cf6;
-      --accent-hover: #7c3aed;
-      --accent-soft: #2d204d;
-      --track-bg: #2c1f4a;
-      --ring-start: #a78bfa;
-      --ring-end: #60a5fa;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.5);
+      --bg-gradient: linear-gradient(160deg,#0e091a,#17102b 55%,#110b20); --header-gradient: linear-gradient(135deg,#1d1435,#271b45);
+      --card-bg: #171029; --card-soft: #201638; --panel-bg: #251a40; --input-bg: #0f0a1c; --quote-bg: rgba(32,22,56,.92);
+      --border: #3d2c68; --border-strong: #a78bfa; --text-main: #ede9fe; --text-muted: #c4b5fd;
+      --heading-color: #c4b5fd; --section-heading: #ddd6fe; --accent: #8b5cf6; --accent-hover: #7c3aed;
+      --accent-soft: #2d204d; --track-bg: #2c1f4a; --ring-start: #a78bfa; --ring-end: #60a5fa; --shadow-card: 0 6px 20px rgba(0,0,0,.5);
     }
-
-    /* 5. WARM AMBER THEME */
     [data-color="amber"][data-mode="light"] {
-      --bg-gradient: linear-gradient(160deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%);
-      --header-gradient: linear-gradient(135deg, #ffffff 0%, #fde68a 100%);
-      --card-bg: #ffffff;
-      --card-soft: #fffbf0;
-      --panel-bg: #fef7e0;
-      --input-bg: #ffffff;
-      --quote-bg: rgba(255, 255, 255, 0.9);
-      --border: #fde68a;
-      --border-strong: #f59e0b;
-      --text-main: #451a03;
-      --text-muted: #92602a;
-      --heading-color: #b45309;
-      --section-heading: #92400e;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: #fef3c7;
-      --track-bg: #fef3c7;
-      --ring-start: #f59e0b;
-      --ring-end: #2563eb;
-      --shadow-card: 0 4px 14px rgba(217, 119, 6, 0.09);
-      --cal-0: #f5f0e6;
-      --cal-0-border: #e8decb;
-      --cal-0-text: #5c3a1a;
+      --bg-gradient: linear-gradient(160deg,#fffbeb,#fef3c7 55%,#fff7ed); --header-gradient: linear-gradient(135deg,#fff,#fde68a);
+      --card-bg: #fff; --card-soft: #fffbf0; --panel-bg: #fef7e0; --input-bg: #fff; --quote-bg: rgba(255,255,255,.9);
+      --border: #fde68a; --border-strong: #f59e0b; --text-main: #451a03; --text-muted: #92602a;
+      --heading-color: #b45309; --section-heading: #92400e; --accent: #d97706; --accent-hover: #b45309;
+      --accent-soft: #fef3c7; --track-bg: #fef3c7; --ring-start: #f59e0b; --ring-end: #2563eb; --shadow-card: 0 4px 14px rgba(217,119,6,.09);
+      --cal-0: #f5f0e6; --cal-0-border: #e8decb; --cal-0-text: #5c3a1a;
     }
     [data-color="amber"][data-mode="dark"] {
-      --bg-gradient: linear-gradient(160deg, #140e06 0%, #1f1609 55%, #171007 100%);
-      --header-gradient: linear-gradient(135deg, #261b0b 0%, #33240f 100%);
-      --card-bg: #1e1509;
-      --card-soft: #291d0d;
-      --panel-bg: #302210;
-      --input-bg: #120d05;
-      --quote-bg: rgba(41, 29, 13, 0.92);
-      --border: #593f18;
-      --border-strong: #fbbf24;
-      --text-main: #fef3c7;
-      --text-muted: #fcd34d;
-      --heading-color: #fcd34d;
-      --section-heading: #fde68a;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: #422d0f;
-      --track-bg: #3d2a10;
-      --ring-start: #fbbf24;
-      --ring-end: #60a5fa;
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.5);
+      --bg-gradient: linear-gradient(160deg,#140e06,#1f1609 55%,#171007); --header-gradient: linear-gradient(135deg,#261b0b,#33240f);
+      --card-bg: #1e1509; --card-soft: #291d0d; --panel-bg: #302210; --input-bg: #120d05; --quote-bg: rgba(41,29,13,.92);
+      --border: #593f18; --border-strong: #fbbf24; --text-main: #fef3c7; --text-muted: #fcd34d;
+      --heading-color: #fcd34d; --section-heading: #fde68a; --accent: #f59e0b; --accent-hover: #d97706;
+      --accent-soft: #422d0f; --track-bg: #3d2a10; --ring-start: #fbbf24; --ring-end: #60a5fa; --shadow-card: 0 6px 20px rgba(0,0,0,.5);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; padding: 10px 10px 36px; line-height: 1.45; }
+    button { touch-action: manipulation; }
 
-    body {
-      background: var(--bg-gradient);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 10px 10px 36px;
-      line-height: 1.45;
-      transition: background 0.25s ease, color 0.2s ease;
-    }
+    body.offline-readonly .edit-only { opacity: 0.45 !important; cursor: not-allowed !important; }
+    .offline-banner { background: #fffbeb; border: 1.5px solid #f59e0b; color: #92400e; border-radius: 14px; padding: 10px 14px; font-size: 0.8rem; font-weight: 700; text-align: center; display: none; }
+    [data-mode="dark"] .offline-banner { background: #451a03; color: #fde68a; }
+    body.offline-readonly .offline-banner { display: block; }
 
-    button {
-      touch-action: manipulation;
-    }
+    .auth-screen { min-height: calc(100vh - 30px); display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .auth-card { width: 100%; max-width: 420px; background: var(--card-bg); border: 1.5px solid var(--border-strong); border-radius: 22px; padding: 26px 20px; text-align: center; box-shadow: var(--shadow-card); }
+    .auth-icon { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.45rem; border: 1px solid var(--border); }
+    .auth-card h1 { font-size: 1.55rem; color: var(--heading-color); margin-bottom: 6px; }
+    .auth-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px; }
+    .auth-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--text-main); font-size: 1rem; text-align: center; letter-spacing: 0.05em; margin-bottom: 10px; outline: none; }
+    .auth-error { color: #f43f5e; font-size: 0.82rem; font-weight: 600; min-height: 18px; margin-bottom: 8px; }
 
-    /* Access Screen */
-    .auth-screen {
-      min-height: calc(100vh - 30px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
+    .container { width: 100%; max-width: 440px; margin: 0 auto; display: none; gap: 12px; }
+    .container.unlocked { display: flex; flex-direction: column; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; padding: 15px; box-shadow: var(--shadow-card); width: 100%; }
 
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .auth-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 12px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      border: 1px solid var(--border);
-    }
-
-    .auth-card h1 {
-      font-size: 1.55rem;
-      color: var(--heading-color);
-      margin-bottom: 6px;
-    }
-
-    .auth-card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .auth-input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 1rem;
-      text-align: center;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .auth-input:focus {
-      border-color: var(--accent);
-    }
-
-    .auth-error {
-      color: #f43f5e;
-      font-size: 0.82rem;
-      font-weight: 600;
-      min-height: 18px;
-      margin-bottom: 8px;
-    }
-
-    /* Strict Mobile Screen Container (One Below the Other) */
-    .container {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      display: none;
-      gap: 12px;
-    }
-
-    .container.unlocked {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-      box-shadow: var(--shadow-card);
-      width: 100%;
-    }
-
-    /* Top App Header */
-    .top-header {
-      background: var(--header-gradient);
-      text-align: center;
-      position: relative;
-    }
-
-    .app-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .sync-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text-muted);
-    }
+    .top-header { background: var(--header-gradient); text-align: center; position: relative; }
+    .app-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .sync-badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-muted); }
     .sync-badge.live { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     [data-mode="dark"] .sync-badge.live { background: #064e3b; border-color: #10b981; color: #a7f3d0; }
     .sync-badge.error { background: #fff1f2; border-color: #fda4af; color: #be123c; }
@@ -435,852 +126,167 @@
     .sync-badge.local { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
     [data-mode="dark"] .sync-badge.local { background: #451a03; border-color: #f59e0b; color: #fde68a; }
 
-    /* Settings Icon & Menu */
-    .settings-wrap {
-      position: relative;
-      z-index: 200;
-    }
-
-    .settings-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-strong);
-      background: var(--input-bg);
-      color: var(--heading-color);
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .settings-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 260px;
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-      display: none;
-      text-align: left;
-    }
+    .settings-wrap { position: relative; z-index: 200; }
+    .settings-icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--border-strong); background: var(--input-bg); color: var(--heading-color); font-size: 1.15rem; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .settings-menu { position: absolute; top: calc(100% + 8px); right: 0; width: 265px; background: var(--card-bg); border: 1.5px solid var(--border-strong); border-radius: 16px; padding: 12px; box-shadow: 0 14px 34px rgba(0,0,0,.28); display: none; text-align: left; }
     .settings-menu.open { display: block; }
+    .settings-group-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 2px 2px 6px; }
+    .mode-switch-row, .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .theme-opt-btn { padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-soft); color: var(--text-main); font-size: 0.78rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .theme-opt-btn.span-2 { grid-column: 1 / -1; }
+    .theme-opt-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .settings-divider { border: none; border-top: 1px solid var(--border); margin: 10px 0; }
+    .settings-item-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: none; border-radius: 9px; background: transparent; color: var(--text-main); font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: left; }
+    .settings-item-btn:hover { background: var(--accent-soft); color: var(--heading-color); }
+    .settings-item-left { display: flex; align-items: center; gap: 8px; }
+    .alarm-count-pill { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--heading-color); }
 
-    .settings-group-label {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      padding: 2px 2px 6px;
-    }
+    .alarm-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.58); backdrop-filter: blur(3px); z-index: 500; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .alarm-modal-overlay.open { display: flex; }
+    .alarm-modal { width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; background: var(--card-bg); border: 1.5px solid var(--border-strong); border-radius: 22px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px; }
+    .alarm-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .alarm-slot-card { background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .alarm-slot-left { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .alarm-slot-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .alarm-time-picker { font-size: 1.3rem; font-weight: 800; color: var(--heading-color); background: var(--input-bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 6px 10px; width: 100%; max-width: 165px; }
+    .switch { position: relative; display: inline-block; width: 50px; height: 28px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--border); transition: .25s; border-radius: 999px; }
+    .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background-color: #fff; transition: .25s; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+    .switch input:checked + .slider { background-color: var(--accent); }
+    .switch input:checked + .slider:before { transform: translateX(22px); }
+    .alarm-feedback { font-size: 0.78rem; font-weight: 600; color: var(--blue-accent); min-height: 18px; }
 
-    .mode-switch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .top-header h1 { font-size: 1.55rem; font-weight: 800; color: var(--heading-color); }
+    .quote-box { margin-top: 8px; padding: 10px 12px; background: var(--quote-bg); border: 1px solid var(--border); border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .quote-text { font-style: italic; color: var(--text-muted); font-size: 0.82rem; font-weight: 500; }
+    .quote-btn { background: var(--accent-soft); color: var(--heading-color); border: 1px solid var(--border); padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; cursor: pointer; }
 
-    .color-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
+    .section-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .section-title { font-size: 1rem; font-weight: 800; color: var(--section-heading); }
+    .section-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 1px; }
+    .plus-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; background: var(--accent); color: #fff; border: none; padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .btn-outline { background: var(--input-bg); color: var(--heading-color); border: 1px solid var(--border-strong); padding: 7px 10px; border-radius: 10px; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
 
-    .theme-opt-btn {
-      padding: 7px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .theme-opt-btn.span-2 {
-      grid-column: 1 / -1;
-    }
-    .theme-opt-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .people-tabs { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .person-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px 7px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--card-soft); color: var(--text-main); font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .person-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .person-tab.pending-remove { border-color: #e11d48; box-shadow: 0 0 0 2px rgba(225,29,72,.25); }
+    .tab-pct { font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--heading-color); font-weight: 700; }
+    .person-tab.active .tab-pct { background: rgba(255,255,255,.24); color: #fff; }
+    .remove-person-x { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; border: none; background: rgba(225,29,72,.16); color: #f43f5e; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .person-tab.active .remove-person-x { background: rgba(255,255,255,.26); color: #fff; }
 
-    .settings-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 10px 0;
-    }
+    .confirm-strip { display: flex; flex-direction: column; gap: 8px; background: var(--danger-bg); border: 1.5px solid var(--danger-border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 0.82rem; color: var(--danger-text); }
+    .confirm-strip-actions { display: flex; gap: 8px; }
+    .confirm-yes-btn { flex: 1; background: #e11d48; color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .confirm-no-btn { flex: 1; background: var(--input-bg); color: var(--danger-text); border: 1px solid var(--danger-border); padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
 
-    .settings-item-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-    }
-    .settings-item-btn:hover {
-      background: var(--accent-soft);
-      color: var(--heading-color);
-    }
-
-    .top-header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--heading-color);
-    }
-
-    .quote-box {
-      margin-top: 8px;
-      padding: 10px 12px;
-      background: var(--quote-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .quote-text {
-      font-style: italic;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .quote-btn {
-      background: var(--accent-soft);
-      color: var(--heading-color);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Section Headers */
-    .section-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--section-heading);
-    }
-
-    .section-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 1px;
-    }
-
-    .plus-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .plus-btn:active { transform: scale(0.97); }
-
-    .btn-outline {
-      background: var(--input-bg);
-      color: var(--heading-color);
-      border: 1px solid var(--border-strong);
-      padding: 7px 10px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    /* Students Pills */
-    .people-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      align-items: center;
-    }
-
-    .person-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 9px 7px 12px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text-main);
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-
-    .person-tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .person-tab.pending-remove {
-      border-color: #e11d48;
-      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);
-    }
-
-    .tab-pct {
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--heading-color);
-      font-weight: 700;
-    }
-    .person-tab.active .tab-pct {
-      background: rgba(255, 255, 255, 0.24);
-      color: #fff;
-    }
-
-    .remove-person-x {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(225, 29, 72, 0.16);
-      color: #f43f5e;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .person-tab.active .remove-person-x {
-      background: rgba(255, 255, 255, 0.26);
-      color: #fff;
-    }
-
-    /* Two-Step Inline Confirmation Bar */
-    .confirm-strip {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--danger-bg);
-      border: 1.5px solid var(--danger-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--danger-text);
-    }
-
-    .confirm-strip-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .confirm-yes-btn {
-      flex: 1;
-      background: #e11d48;
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .confirm-no-btn {
-      flex: 1;
-      background: var(--input-bg);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    /* Inline Form Panel */
-    .inline-panel {
-      background: var(--panel-bg);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      display: none;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .inline-panel { background: var(--panel-bg); border: 1.5px dashed var(--border-strong); border-radius: 14px; padding: 12px; margin-bottom: 12px; display: none; flex-direction: column; gap: 9px; }
     .inline-panel.open { display: flex; }
+    .inline-panel-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 110px; }
+    .field label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+    .field input, .field select { padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem; background: var(--input-bg); color: var(--text-main); width: 100%; }
 
-    .inline-panel-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 110px;
-    }
-    .field label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .field input, .field select {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.88rem;
-      background: var(--input-bg);
-      color: var(--text-main);
-      width: 100%;
-    }
-
-    /* Mobile Real Monthly Calendar */
-    .streak-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .stat-pill {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      padding: 6px 8px;
-      border-radius: 10px;
-      font-weight: 600;
-      text-align: center;
-    }
+    .streak-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; font-size: 0.76rem; color: var(--text-muted); }
+    .stat-pill { background: var(--card-soft); border: 1px solid var(--border); padding: 6px 8px; border-radius: 10px; font-weight: 600; text-align: center; }
     .stat-pill strong { color: var(--blue-accent); }
-
-    .cal-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-    }
-
-    .cal-month-label {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--section-heading);
-    }
-
-    .cal-nav-btns {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    .nav-arrow-btn {
-      background: var(--input-bg);
-      color: var(--heading-color);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-weight: 700;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .cal-weekdays-row {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-      margin-bottom: 5px;
-      text-align: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .cal-month-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px;
-    }
-
-    .cal-day {
-      min-height: 42px;
-      border-radius: 9px;
-      padding: 4px 2px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .cal-day.empty-slot {
-      background: transparent;
-      border: 1px dashed var(--border);
-      opacity: 0.45;
-      cursor: default;
-      pointer-events: none;
-    }
-
-    .cal-day.future-day {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .cal-day.today-cell {
-      outline: 2.2px solid var(--accent);
-      outline-offset: 1px;
-    }
-
-    .day-num {
-      font-size: 0.8rem;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .day-vid {
-      font-size: 0.62rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
+    .cal-nav { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; margin-bottom: 10px; }
+    .cal-month-label { font-size: 0.92rem; font-weight: 800; color: var(--section-heading); }
+    .cal-nav-btns { display: flex; gap: 5px; align-items: center; }
+    .nav-arrow-btn { background: var(--input-bg); color: var(--heading-color); border: 1px solid var(--border-strong); border-radius: 8px; padding: 5px 9px; font-weight: 700; font-size: 0.76rem; cursor: pointer; }
+    .cal-weekdays-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 5px; text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+    .cal-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-day { min-height: 42px; border-radius: 9px; padding: 4px 2px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+    .cal-day.empty-slot { background: transparent; border: 1px dashed var(--border); opacity: 0.45; cursor: default; pointer-events: none; }
+    .cal-day.future-day { opacity: 0.42; cursor: not-allowed; }
+    .cal-day.today-cell { outline: 2.2px solid var(--accent); outline-offset: 1px; }
+    .day-num { font-size: 0.8rem; font-weight: 800; line-height: 1.1; }
+    .day-vid { font-size: 0.62rem; font-weight: 700; line-height: 1.1; }
     .lvl-0 { background: var(--cal-0); border: 1px solid var(--cal-0-border); color: var(--cal-0-text); }
     .lvl-1 { background: var(--cal-1); border: 1px solid var(--cal-1-border); color: var(--cal-1-text); }
     .lvl-2 { background: var(--cal-2); border: 1px solid var(--cal-2-border); color: var(--cal-2-text); }
     .lvl-3 { background: var(--cal-3); border: 1px solid var(--cal-3-border); color: var(--cal-3-text); }
     .lvl-4 { background: var(--cal-4); border: 1px solid var(--cal-4-border); color: var(--cal-4-text); }
+    .cal-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 0.74rem; color: var(--text-muted); }
+    .legend { display: flex; align-items: center; gap: 4px; }
+    .legend-box { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 
-    .cal-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
+    .circle-card-body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+    .ring-wrap { position: relative; width: 148px; height: 148px; }
+    .ring-svg { transform: rotate(-90deg); width: 148px; height: 148px; }
+    .ring-bg { fill: none; stroke: var(--track-bg); stroke-width: 13; }
+    .ring-progress { fill: none; stroke: url(#themeRingGrad); stroke-width: 13; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-pct { font-size: 1.9rem; font-weight: 800; color: var(--heading-color); line-height: 1.1; }
+    .ring-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+    .circle-meta { font-size: 0.86rem; color: var(--text-muted); }
+    .circle-meta strong { color: var(--text-main); }
 
-    .legend {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .subjects-grid, .compare-list { display: flex; flex-direction: column; gap: 10px; }
+    .subject-card, .compare-row-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 14px; padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .subject-card.pending-remove, .compare-row-card.pending-remove { border-color: var(--danger-border); background: var(--danger-bg); }
+    .compare-row-card.leader { border-color: var(--border-strong); }
+    .subject-top, .compare-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .subject-name { font-weight: 700; font-size: 0.94rem; color: var(--section-heading); }
+    .subject-stats { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+    .bar-bg { width: 100%; height: 9px; background: var(--track-bg); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--ring-start), var(--ring-end)); border-radius: 999px; transition: width 0.35s ease; }
+    .subject-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+    .mini-btn { padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--input-bg); color: var(--heading-color); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .mini-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .mini-btn.danger { border-color: var(--danger-border); color: #f43f5e; margin-left: auto; }
+    .custom-add-wrap { display: flex; align-items: center; gap: 4px; }
+    .custom-num { width: 44px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--input-bg); color: var(--text-main); font-size: 0.78rem; text-align: center; }
 
-    .legend-box {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    /* Total Completion Circle (Stacked Vertically for Mobile) */
-    .circle-card-body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-    }
-
-    .ring-svg {
-      transform: rotate(-90deg);
-      width: 148px;
-      height: 148px;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--track-bg);
-      stroke-width: 13;
-    }
-
-    .ring-progress {
-      fill: none;
-      stroke: url(#themeRingGrad);
-      stroke-width: 13;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.5s ease;
-    }
-
-    .ring-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ring-pct {
-      font-size: 1.9rem;
-      font-weight: 800;
-      color: var(--heading-color);
-      line-height: 1.1;
-    }
-
-    .ring-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .circle-meta {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-    .circle-meta strong {
-      color: var(--text-main);
-    }
-
-    /* Subjects Single Column */
-    .subjects-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .subject-card {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .subject-card.pending-remove {
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-    }
-
-    .subject-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .subject-name {
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: var(--section-heading);
-    }
-
-    .subject-stats {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .bar-bg {
-      width: 100%;
-      height: 9px;
-      background: var(--track-bg);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--ring-start), var(--ring-end));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .subject-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .mini-btn {
-      padding: 7px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: var(--input-bg);
-      color: var(--heading-color);
-      font-weight: 700;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .mini-btn.primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .mini-btn.danger {
-      border-color: var(--danger-border);
-      color: #f43f5e;
-      margin-left: auto;
-    }
-
-    .custom-add-wrap {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .custom-num {
-      width: 44px;
-      padding: 6px 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--input-bg);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      text-align: center;
-    }
-
-    /* Whole-Year LeetCode-Style Separated-Month Heatmap */
-    .year-headline {
-      font-size: 0.96rem;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-    .year-headline strong {
-      font-size: 1.18rem;
-      color: var(--heading-color);
-    }
-
-    .year-metrics {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
+    .year-headline { font-size: 0.96rem; color: var(--text-main); margin-bottom: 6px; }
+    .year-headline strong { font-size: 1.18rem; color: var(--heading-color); }
+    .year-metrics { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
     .year-metrics strong { color: var(--blue-accent); }
+    .year-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+    .year-months-row { display: inline-flex; gap: 10px; align-items: flex-start; min-width: max-content; padding: 2px; }
+    .ym-block { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .ym-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); grid-auto-columns: 11px; gap: 2.5px; }
+    .ym-cell { width: 11px; height: 11px; border-radius: 2.5px; cursor: pointer; }
+    .ym-cell.empty-pad { background: transparent !important; border: none !important; pointer-events: none; }
+    .ym-cell.today-cell { outline: 1.5px solid var(--accent); }
+    .ym-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
 
-    .year-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 6px;
-    }
+    .compare-name-wrap { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .rank-badge { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--heading-color); }
+    .compare-pct-big { font-size: 1.12rem; font-weight: 800; color: var(--heading-color); }
+    .compare-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; color: var(--text-muted); }
 
-    .year-months-row {
-      display: inline-flex;
-      gap: 10px;
-      align-items: flex-start;
-      min-width: max-content;
-      padding: 2px;
-    }
-
-    .ym-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .ym-grid {
-      display: grid;
-      grid-auto-flow: column;
-      grid-template-rows: repeat(7, 11px);
-      grid-auto-columns: 11px;
-      gap: 2.5px;
-    }
-
-    .ym-cell {
-      width: 11px;
-      height: 11px;
-      border-radius: 2.5px;
-      cursor: pointer;
-    }
-
-    .ym-cell.empty-pad {
-      background: transparent !important;
-      border: none !important;
-      pointer-events: none;
-    }
-
-    .ym-cell.today-cell {
-      outline: 1.5px solid var(--accent);
-    }
-
-    .ym-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    /* FINAL SECTION: Comparison Based on Percentage */
-    .compare-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .compare-row-card {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .compare-row-card.leader {
-      border-color: var(--border-strong);
-    }
-
-    .compare-row-card.pending-remove {
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-    }
-
-    .compare-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .compare-name-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .rank-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--heading-color);
-    }
-
-    .compare-pct-big {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--heading-color);
-    }
-
-    .compare-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    /* Tooltip */
-    .tooltip {
-      position: fixed;
-      pointer-events: none;
-      background: #0f172a;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 7px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      z-index: 999;
-      display: none;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      white-space: nowrap;
-    }
-
-    .empty-msg {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      padding: 15px;
-      text-align: center;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-    }
+    .tooltip { position: fixed; pointer-events: none; background: #0f172a; color: #fff; padding: 5px 10px; border-radius: 7px; font-size: 0.75rem; font-weight: 600; z-index: 999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,.3); white-space: nowrap; }
+    .empty-msg { color: var(--text-muted); font-size: 0.84rem; padding: 15px; text-align: center; border: 1px dashed var(--border); border-radius: 12px; }
   </style>
 </head>
 <body>
-  <!-- Access Code Login Screen -->
   <div id="authScreen" class="auth-screen">
     <div class="auth-card">
       <div class="auth-icon">🔑</div>
       <h1>Progress Tracker</h1>
       <p>Enter the access code provided by the admin. Once verified, you will have lifetime access unless the code is changed.</p>
-      <input
-        type="password"
-        id="authCodeInput"
-        class="auth-input"
-        placeholder="Enter access code..."
-        onkeydown="if(event.key === 'Enter') verifyAccessCode()"
-      />
+      <input type="password" id="authCodeInput" class="auth-input" placeholder="Enter access code..." onkeydown="if(event.key==='Enter') verifyAccessCode()" />
       <div id="authError" class="auth-error"></div>
-      <button class="plus-btn" style="width: 100%; padding: 12px;" onclick="verifyAccessCode()">
-        Unlock Progress Tracker
-      </button>
+      <button class="plus-btn" style="width:100%;padding:12px;" onclick="verifyAccessCode()">Unlock Progress Tracker</button>
     </div>
   </div>
 
-  <!-- Mobile App View Container (Stacked One Below the Other) -->
   <div id="appContainer" class="container">
-    <!-- 1. Top Header + Quote + Settings -->
     <header class="card top-header">
       <div class="app-topbar">
         <span id="syncBadge" class="sync-badge local">🟡 Connecting...</span>
-
         <div id="settingsWrap" class="settings-wrap">
-          <button class="settings-icon-btn" title="Settings" aria-label="Settings" onclick="toggleSettingsMenu(event)">
-            ⚙️
-          </button>
+          <button class="settings-icon-btn" title="Settings" aria-label="Settings" onclick="toggleSettingsMenu(event)">⚙️</button>
           <div id="settingsMenu" class="settings-menu" onclick="event.stopPropagation()">
+            <div class="settings-group-label">Daily Reminders</div>
+            <button class="settings-item-btn" onclick="openAlarmModal()">
+              <span class="settings-item-left"><span>⏰</span><span>Study Alarms</span></span>
+              <span id="alarmCountPill" class="alarm-count-pill">Off</span>
+            </button>
+            <hr class="settings-divider" />
             <div class="settings-group-label">Mode (For All Themes)</div>
             <div class="mode-switch-row">
               <button id="modeBtn-light" class="theme-opt-btn" onclick="setMode('light')">☀️ Light</button>
@@ -1295,16 +301,15 @@
               <button id="colorBtn-amber" class="theme-opt-btn span-2" onclick="setColorTheme('amber')">☀️ Warm Amber</button>
             </div>
             <hr class="settings-divider" />
-            <button class="settings-item-btn" onclick="changeAccessCode()">
-              <span>🔑</span><span>Change Access Code</span>
+            <button class="settings-item-btn edit-only" onclick="changeAccessCode()">
+              <span class="settings-item-left"><span>🔑</span><span>Change Access Code</span></span>
             </button>
             <button class="settings-item-btn" onclick="lockWebsite()">
-              <span>🔒</span><span>Lock App</span>
+              <span class="settings-item-left"><span>🔒</span><span>Lock App</span></span>
             </button>
           </div>
         </div>
       </div>
-
       <h1>Progress Tracker</h1>
       <div class="quote-box">
         <span class="quote-text" id="quoteText"></span>
@@ -1312,51 +317,43 @@
       </div>
     </header>
 
-    <!-- 2. Students -->
+    <div id="offlineBanner" class="offline-banner">
+      📡 Offline Mode — Viewing last synced data. Connect to internet to update progress.
+    </div>
+
     <section class="card">
       <div class="section-head-row">
         <div>
           <div class="section-title">Students</div>
-          <div class="section-sub">Tap a student or tap ✕ to remove</div>
+          <div class="section-sub">Tap a student to view or tap ✕ to remove</div>
         </div>
-        <div style="display: flex; gap: 6px;">
-          <button class="plus-btn" onclick="togglePanel('addPersonPanel')">+ Add</button>
-          <button class="btn-outline" onclick="resetDemo()">Reset</button>
+        <div style="display:flex;gap:6px;">
+          <button class="plus-btn edit-only" onclick="if(!requireOnline()) togglePanel('addPersonPanel')">+ Add</button>
+          <button class="btn-outline edit-only" onclick="resetDemo()">Reset</button>
         </div>
       </div>
-
       <div id="addPersonPanel" class="inline-panel">
         <div class="inline-panel-row">
-          <div class="field">
-            <label>Student Name</label>
-            <input type="text" id="newPersonName" placeholder="e.g., Rahul" />
-          </div>
-          <div class="field">
-            <label>Target Exam (Optional)</label>
-            <input type="text" id="newPersonExam" placeholder="e.g., GATE / SSC" />
-          </div>
+          <div class="field"><label>Student Name</label><input type="text" id="newPersonName" placeholder="e.g., Rahul" /></div>
+          <div class="field"><label>Target Exam (Optional)</label><input type="text" id="newPersonExam" placeholder="e.g., GATE / SSC" /></div>
         </div>
         <div class="inline-panel-row">
-          <button class="plus-btn" onclick="addPerson()">Save Student</button>
+          <button class="plus-btn edit-only" onclick="addPerson()">Save Student</button>
           <button class="btn-outline" onclick="togglePanel('addPersonPanel')">Cancel</button>
         </div>
       </div>
-
       <div id="peopleTabs" class="people-tabs"></div>
       <div id="personConfirmSlot"></div>
     </section>
 
-    <!-- 3. Monthly Calendar (projectG Study Streak) -->
     <section class="card">
-      <div class="section-head-row" style="margin-bottom: 8px;">
+      <div class="section-head-row" style="margin-bottom:8px;">
         <div>
           <h2 class="section-title" id="calOwnerTitle">projectG Study Streak</h2>
-          <div class="section-sub">Tap any past or today date to edit videos</div>
+          <div class="section-sub" id="calSubText">Tap any past or today date to edit videos</div>
         </div>
       </div>
-
       <div class="streak-stats" id="streakStats"></div>
-
       <div class="cal-nav">
         <span id="calMonthLabel" class="cal-month-label">December 2026</span>
         <div class="cal-nav-btns">
@@ -1365,159 +362,120 @@
           <button class="nav-arrow-btn" onclick="changeCalendarMonth(1)">▶</button>
         </div>
       </div>
-
-      <div class="cal-weekdays-row">
-        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-      </div>
-
+      <div class="cal-weekdays-row"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
       <div id="calGrid" class="cal-month-grid"></div>
-
       <div class="cal-footer">
         <span id="todaySummary"></span>
-        <div class="legend">
-          <span>0</span>
-          <span class="legend-box lvl-0"></span>
-          <span class="legend-box lvl-1"></span>
-          <span class="legend-box lvl-2"></span>
-          <span class="legend-box lvl-3"></span>
-          <span class="legend-box lvl-4"></span>
-          <span>5+</span>
-        </div>
+        <div class="legend"><span>0</span><span class="legend-box lvl-0"></span><span class="legend-box lvl-1"></span><span class="legend-box lvl-2"></span><span class="legend-box lvl-3"></span><span class="legend-box lvl-4"></span><span>5+</span></div>
       </div>
     </section>
 
-    <!-- 4. Total Percentage Circle (Stacked Vertically) -->
     <section class="card">
-      <div class="section-head-row" style="margin-bottom: 8px;">
-        <h2 class="section-title">Total Completion</h2>
-      </div>
+      <div class="section-head-row" style="margin-bottom:8px;"><h2 class="section-title">Total Completion</h2></div>
       <div class="circle-card-body">
         <div class="ring-wrap">
           <svg class="ring-svg" viewBox="0 0 150 150">
-            <defs>
-              <linearGradient id="themeRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color: var(--ring-start);" />
-                <stop offset="100%" style="stop-color: var(--ring-end);" />
-              </linearGradient>
-            </defs>
+            <defs><linearGradient id="themeRingGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:var(--ring-start)"/><stop offset="100%" style="stop-color:var(--ring-end)"/></linearGradient></defs>
             <circle class="ring-bg" cx="75" cy="75" r="62"></circle>
-            <circle id="ringProgress" class="ring-progress" cx="75" cy="75" r="62"
-              stroke-dasharray="389.56" stroke-dashoffset="389.56"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="75" cy="75" r="62" stroke-dasharray="389.56" stroke-dashoffset="389.56"></circle>
           </svg>
-          <div class="ring-center">
-            <span id="totalPctText" class="ring-pct">0%</span>
-            <span class="ring-sub">Completed</span>
-          </div>
+          <div class="ring-center"><span id="totalPctText" class="ring-pct">0%</span><span class="ring-sub">Completed</span></div>
         </div>
         <div id="circleMeta" class="circle-meta"></div>
       </div>
     </section>
 
-    <!-- 5. Subjects Completion -->
     <section class="card">
       <div class="section-head-row">
         <div>
           <h2 class="section-title" id="subjectsTitle">Subjects Completion</h2>
           <div class="section-sub">Update daily videos to update circle & streak</div>
         </div>
-        <button class="plus-btn" onclick="togglePanel('addSubjectPanel')">+ Subject</button>
+        <button class="plus-btn edit-only" onclick="if(!requireOnline()) togglePanel('addSubjectPanel')">+ Subject</button>
       </div>
-
       <div id="addSubjectPanel" class="inline-panel">
-        <div class="field">
-          <label>Subject Name</label>
-          <input type="text" id="newSubName" placeholder="e.g., Quantitative Aptitude" />
+        <div class="field"><label>Subject Name</label><input type="text" id="newSubName" placeholder="e.g., Quantitative Aptitude" /></div>
+        <div class="inline-panel-row">
+          <div class="field"><label>Total Videos</label><input type="number" id="newSubTotal" min="1" placeholder="e.g., 50" /></div>
+          <div class="field"><label>Completed</label><input type="number" id="newSubDone" min="0" value="0" /></div>
         </div>
         <div class="inline-panel-row">
-          <div class="field">
-            <label>Total Videos</label>
-            <input type="number" id="newSubTotal" min="1" placeholder="e.g., 50" />
-          </div>
-          <div class="field">
-            <label>Completed</label>
-            <input type="number" id="newSubDone" min="0" value="0" />
-          </div>
-        </div>
-        <div class="inline-panel-row">
-          <button class="plus-btn" onclick="addSubject()">+ Add Subject</button>
+          <button class="plus-btn edit-only" onclick="addSubject()">+ Add Subject</button>
           <button class="btn-outline" onclick="togglePanel('addSubjectPanel')">Cancel</button>
         </div>
       </div>
-
       <div id="subjectsGrid" class="subjects-grid"></div>
     </section>
 
-    <!-- 6. Whole-Year Separated-Month Study Progress -->
     <section class="card">
-      <div class="year-headline" id="yearHeadline">
-        <strong>0</strong> videos completed in the past one year
-      </div>
+      <div class="year-headline" id="yearHeadline"><strong>0</strong> videos completed in the past one year</div>
       <div class="year-metrics" id="yearMetrics"></div>
-
-      <div class="year-scroll">
-        <div id="yearMonthsRow" class="year-months-row"></div>
-      </div>
-
+      <div class="year-scroll"><div id="yearMonthsRow" class="year-months-row"></div></div>
       <div class="cal-footer">
         <span id="yearOwnerNote">Swipe horizontally across months</span>
-        <div class="legend">
-          <span>Less</span>
-          <span class="legend-box lvl-0"></span>
-          <span class="legend-box lvl-1"></span>
-          <span class="legend-box lvl-2"></span>
-          <span class="legend-box lvl-3"></span>
-          <span class="legend-box lvl-4"></span>
-          <span>5+</span>
-        </div>
+        <div class="legend"><span>Less</span><span class="legend-box lvl-0"></span><span class="legend-box lvl-1"></span><span class="legend-box lvl-2"></span><span class="legend-box lvl-3"></span><span class="legend-box lvl-4"></span><span>5+</span></div>
       </div>
     </section>
 
-    <!-- 7. FINAL SECTION: Comparison Based on Percentage (Works Like Subjects Section) -->
     <section class="card">
       <div class="section-head-row">
         <div>
           <h2 class="section-title">📊 Comparison Based on Percentage</h2>
           <div class="section-sub">Add students below to compare progress %</div>
         </div>
-        <button class="plus-btn" onclick="openComparePanel()">+ Add Person</button>
+        <button class="plus-btn edit-only" onclick="openComparePanel()">+ Add Person</button>
       </div>
-
       <div id="addComparePanel" class="inline-panel">
-        <div class="field">
-          <label>Select Person to Compare</label>
-          <select id="compareSelect" onchange="toggleCompareNewFields()"></select>
-        </div>
-        <div id="compareNewFields" class="inline-panel-row" style="display: none;">
-          <div class="field">
-            <label>New Student Name</label>
-            <input type="text" id="compareNewName" placeholder="e.g., Sneha" />
-          </div>
-          <div class="field">
-            <label>Target Exam (Optional)</label>
-            <input type="text" id="compareNewExam" placeholder="e.g., UPSC" />
-          </div>
+        <div class="field"><label>Select Person to Compare</label><select id="compareSelect" onchange="toggleCompareNewFields()"></select></div>
+        <div id="compareNewFields" class="inline-panel-row" style="display:none;">
+          <div class="field"><label>New Student Name</label><input type="text" id="compareNewName" placeholder="e.g., Sneha" /></div>
+          <div class="field"><label>Target Exam (Optional)</label><input type="text" id="compareNewExam" placeholder="e.g., UPSC" /></div>
         </div>
         <div class="inline-panel-row">
-          <button class="plus-btn" onclick="addPersonToCompare()">+ Add to Comparison</button>
+          <button class="plus-btn edit-only" onclick="addPersonToCompare()">+ Add to Comparison</button>
           <button class="btn-outline" onclick="togglePanel('addComparePanel')">Cancel</button>
         </div>
       </div>
-
       <div id="compareBoard" class="compare-list"></div>
     </section>
+  </div>
+
+  <!-- 3-Alarm Modal -->
+  <div id="alarmModal" class="alarm-modal-overlay" onclick="closeAlarmModal()">
+    <div class="alarm-modal" onclick="event.stopPropagation()">
+      <div class="alarm-modal-head">
+        <div>
+          <h2 class="section-title">⏰ Study Alarms (3 / Day)</h2>
+          <div class="section-sub">Notifies in device bar every day — even offline!</div>
+        </div>
+        <button class="btn-outline" onclick="closeAlarmModal()">✕</button>
+      </div>
+      <div class="alarm-slot-card">
+        <div class="alarm-slot-left"><span class="alarm-slot-label">Alarm 1 (Morning)</span><input type="time" id="alarmTime0" class="alarm-time-picker" value="08:00" /></div>
+        <label class="switch"><input type="checkbox" id="alarmOn0" checked /><span class="slider"></span></label>
+      </div>
+      <div class="alarm-slot-card">
+        <div class="alarm-slot-left"><span class="alarm-slot-label">Alarm 2 (Afternoon)</span><input type="time" id="alarmTime1" class="alarm-time-picker" value="14:00" /></div>
+        <label class="switch"><input type="checkbox" id="alarmOn1" checked /><span class="slider"></span></label>
+      </div>
+      <div class="alarm-slot-card">
+        <div class="alarm-slot-left"><span class="alarm-slot-label">Alarm 3 (Night)</span><input type="time" id="alarmTime2" class="alarm-time-picker" value="21:00" /></div>
+        <label class="switch"><input type="checkbox" id="alarmOn2" checked /><span class="slider"></span></label>
+      </div>
+      <div class="field"><label>Notification Message</label><input type="text" id="alarmMsgInput" value="Work when you do not feel like it" /></div>
+      <div id="alarmFeedback" class="alarm-feedback"></div>
+      <div class="inline-panel-row">
+        <button class="plus-btn" style="flex:1;padding:11px;" onclick="saveAllAlarms()">🔔 Save Daily Alarms</button>
+        <button class="btn-outline" style="padding:10px 12px;" onclick="sendTestNotification()">▶ Test</button>
+      </div>
+      <button id="exactAlarmBtn" class="btn-outline" style="display:none;width:100%;" onclick="openExactAlarmSetting()">⚙️ Allow Exact Alarm Permission on Phone</button>
+    </div>
   </div>
 
   <div id="tooltip" class="tooltip"></div>
 
   <script>
-    // =========================================================
-    // 1. DEFAULT ACCESS CODE
-    // =========================================================
     const DEFAULT_ACCESS_CODE = "projectG123";
-
-    // =========================================================
-    // 2. YOUR CONNECTED FIREBASE CONFIG
-    // =========================================================
     const firebaseConfig = {
       apiKey: "AIzaSyC-MbFjvReRmgsKO1rtZAT7o7VQs1PG0QA",
       authDomain: "pogresstracker.firebaseapp.com",
@@ -1530,1160 +488,538 @@
     };
 
     const STORAGE_KEY = "exam_progress_tracker_pink_v5";
+    const CLOUD_CACHE_KEY = "projectg_cloud_cache_v1";
     const AUTH_KEY = "projectg_verified_code_v1";
     const CUSTOM_CODE_KEY = "projectg_custom_code_v1";
     const VIEW_PREF_KEY = "projectg_view_pref_v1";
     const COLOR_KEY = "projectg_color_v3";
     const MODE_KEY = "projectg_mode_v3";
+    const ALARMS_KEY = "projectg_3alarms_v1";
+    const DEFAULT_ALARM_MSG = "Work when you do not feel like it";
 
     const VALID_COLORS = ["pink", "blue", "green", "purple", "amber"];
     const VALID_MODES = ["light", "dark"];
-
     const QUOTES = [
-      '"Work when you do not feel like it..."',
+      '"Work when you do not feel like it."',
       '"Success in competitive exams is not about one giant leap — it is the daily consistency of showing up every single day."',
       '"Small daily progress over months creates results no last-minute cramming can ever match."',
       '"Stay consistent on the days you feel tired; those are the days that separate toppers from the rest."',
       '"One more video, one more concept, one more day of discipline — keep your streak alive!"'
     ];
 
-    let pendingRemovePersonId = null;
-    let pendingRemoveSubjectId = null;
-    let pendingRemoveCompareId = null;
-    let firebaseStatus = "connecting";
-
+    let pendingRemovePersonId = null, pendingRemoveSubjectId = null, pendingRemoveCompareId = null;
     const nowRef = new Date();
-    let calViewYear = nowRef.getFullYear();
-    let calViewMonth = nowRef.getMonth();
+    let calViewYear = nowRef.getFullYear(), calViewMonth = nowRef.getMonth();
 
-    const isFirebaseConfigured = Boolean(
-      typeof firebase !== "undefined" &&
-      firebaseConfig.apiKey &&
-      !firebaseConfig.apiKey.startsWith("PASTE_") &&
-      firebaseConfig.databaseURL &&
-      !firebaseConfig.databaseURL.startsWith("PASTE_")
-    );
+    const isFirebaseConfigured = Boolean(typeof firebase !== "undefined" && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith("PASTE_") && firebaseConfig.databaseURL && !firebaseConfig.databaseURL.startsWith("PASTE_"));
+    let firebaseStatus = isFirebaseConfigured ? (navigator.onLine ? "connecting" : "offline") : "local";
+    let isOfflineReadOnly = isFirebaseConfigured && !navigator.onLine;
+    let dbRoot = null, cloudAccessCode = DEFAULT_ACCESS_CODE;
 
-    let dbRoot = null;
-    let cloudAccessCode = DEFAULT_ACCESS_CODE;
-
-    /* 5 Color Themes + Light/Dark Mode for ALL */
-    function setColorTheme(color) {
-      const valid = VALID_COLORS.includes(color) ? color : "pink";
-      document.documentElement.setAttribute("data-color", valid);
-      localStorage.setItem(COLOR_KEY, valid);
-      VALID_COLORS.forEach(c => {
-        const btn = document.getElementById("colorBtn-" + c);
-        if (btn) btn.classList.toggle("active", c === valid);
-      });
+    function isReadOnlyMode() { return isFirebaseConfigured && (isOfflineReadOnly || !navigator.onLine); }
+    function requireOnline() {
+      if (isReadOnlyMode()) { alert("You are offline! View-only mode is active. Connect to the internet to make updates."); return true; }
+      return false;
     }
 
-    function setMode(mode) {
-      const valid = VALID_MODES.includes(mode) ? mode : "light";
-      document.documentElement.setAttribute("data-mode", valid);
-      localStorage.setItem(MODE_KEY, valid);
-      VALID_MODES.forEach(m => {
-        const btn = document.getElementById("modeBtn-" + m);
-        if (btn) btn.classList.toggle("active", m === valid);
-      });
+    function getNativeLocalNotifications() {
+      return (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications)
+        ? window.Capacitor.Plugins.LocalNotifications : null;
     }
 
-    function initAppearance() {
-      setColorTheme(localStorage.getItem(COLOR_KEY) || "pink");
-      setMode(localStorage.getItem(MODE_KEY) || "light");
-    }
-
-    function toggleSettingsMenu(event) {
-      if (event) event.stopPropagation();
-      document.getElementById("settingsMenu").classList.toggle("open");
-    }
-
-    function closeSettingsMenu() {
-      const menu = document.getElementById("settingsMenu");
-      if (menu) menu.classList.remove("open");
-    }
-
-    document.addEventListener("click", e => {
-      const wrap = document.getElementById("settingsWrap");
-      if (wrap && !wrap.contains(e.target)) closeSettingsMenu();
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") closeSettingsMenu();
-    });
-
-    /* Date & Sample Helpers */
-    function toDateKey(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const d = String(date.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function daysAgoKey(n) {
-      const d = new Date();
-      d.setHours(0, 0, 0, 0);
-      d.setDate(d.getDate() - n);
-      return toDateKey(d);
-    }
-
-    function dateKeyToDayIndex(key) {
-      const [y, m, d] = key.split("-").map(Number);
-      return Math.round(Date.UTC(y, m - 1, d) / 86400000);
-    }
-
-    function buildSampleDailyLogs(seedOffset = 0) {
-      const pattern = [5, 2, 1, 3, 6, 0, 4, 2, 1, 5, 3, 2, 0, 1, 4, 6, 2, 3, 1, 0, 2, 5];
-      const logs = {};
-      for (let i = 0; i < 65; i++) {
-        const val = pattern[(i + seedOffset) % pattern.length];
-        if (val > 0) logs[daysAgoKey(i)] = val;
-      }
-      return logs;
-    }
-
-    function getDefaultPeople() {
-      return [
-        {
-          id: "p1",
-          createdAt: 1,
-          name: "Person 1 (Alex)",
-          exam: "GATE / Aptitude",
-          subjects: [
-            { id: "s1", name: "Quantitative Aptitude", total: 40, completed: 24 },
-            { id: "s2", name: "Logical Reasoning", total: 30, completed: 18 },
-            { id: "s3", name: "General Awareness", total: 25, completed: 10 }
-          ],
-          dailyLogs: buildSampleDailyLogs(0)
-        },
-        {
-          id: "p2",
-          createdAt: 2,
-          name: "Person 2 (Priya)",
-          exam: "SSC / Banking",
-          subjects: [
-            { id: "s4", name: "Mathematics", total: 50, completed: 20 },
-            { id: "s5", name: "English Comprehension", total: 30, completed: 21 },
-            { id: "s6", name: "Current Affairs", total: 20, completed: 8 }
-          ],
-          dailyLogs: buildSampleDailyLogs(3)
-        }
-      ];
-    }
-
-    function loadViewPrefs() {
+    function loadAlarmsConfig() {
       try {
-        return JSON.parse(localStorage.getItem(VIEW_PREF_KEY)) || { quoteIndex: 0, activePersonId: "p1" };
-      } catch {
-        return { quoteIndex: 0, activePersonId: "p1" };
-      }
-    }
-
-    function saveViewPrefs() {
-      localStorage.setItem(VIEW_PREF_KEY, JSON.stringify({
-        quoteIndex: state.quoteIndex,
-        activePersonId: state.activePersonId
-      }));
-    }
-
-    function normalizePeople(rawPeople) {
-      if (!rawPeople) return [];
-      const arr = Array.isArray(rawPeople) ? rawPeople : Object.values(rawPeople);
-      return arr
-        .filter(Boolean)
-        .map(p => ({
-          id: p.id,
-          createdAt: p.createdAt || 0,
-          name: p.name || "Student",
-          exam: p.exam || "Competitive Exam",
-          subjects: p.subjects ? (Array.isArray(p.subjects) ? p.subjects : Object.values(p.subjects)).filter(Boolean) : [],
-          dailyLogs: p.dailyLogs || {}
-        }))
-        .sort((a, b) => (a.createdAt - b.createdAt) || String(a.id).localeCompare(String(b.id)));
-    }
-
-    function peopleArrayToMap(arr) {
-      const map = {};
-      arr.forEach(p => { map[p.id] = p; });
-      return map;
-    }
-
-    function loadLocalState() {
-      const prefs = loadViewPrefs();
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (raw && Array.isArray(raw.people)) {
+        const raw = JSON.parse(localStorage.getItem(ALARMS_KEY));
+        if (raw && Array.isArray(raw.alarms) && raw.alarms.length === 3) {
           return {
-            quoteIndex: prefs.quoteIndex || 0,
-            activePersonId: prefs.activePersonId || (raw.people[0] ? raw.people[0].id : null),
-            people: normalizePeople(raw.people),
-            compareIds: Array.isArray(raw.compareIds) ? raw.compareIds : raw.people.map(p => p.id)
+            alarms: raw.alarms.map((a, i) => ({ time: a.time || ["08:00", "14:00", "21:00"][i], enabled: Boolean(a.enabled) })),
+            message: raw.message || DEFAULT_ALARM_MSG,
+            lastBrowserFired: Array.isArray(raw.lastBrowserFired) ? raw.lastBrowserFired : ["", "", ""]
           };
         }
       } catch {}
-      const def = getDefaultPeople();
-      return {
-        quoteIndex: prefs.quoteIndex || 0,
-        activePersonId: prefs.activePersonId || "p1",
-        people: def,
-        compareIds: def.map(p => p.id)
-      };
+      return { alarms: [{ time: "08:00", enabled: false }, { time: "14:00", enabled: false }, { time: "21:00", enabled: false }], message: DEFAULT_ALARM_MSG, lastBrowserFired: ["", "", ""] };
     }
-
-    let state = loadLocalState();
-
-    function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        people: state.people,
-        compareIds: state.compareIds
-      }));
-      saveViewPrefs();
+    let alarmConfig = loadAlarmsConfig();
+    function saveAlarmsConfig() { localStorage.setItem(ALARMS_KEY, JSON.stringify(alarmConfig)); }
+    function formatTime12h(hhmm) {
+      const [hStr, mStr] = (hhmm || "08:00").split(":");
+      let h = parseInt(hStr, 10); const ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+      return `${h}:${mStr || "00"} ${ampm}`;
     }
-
-    function syncPersonToCloud(person) {
-      saveViewPrefs();
-      if (isFirebaseConfigured && dbRoot) {
-        dbRoot.child("people/" + person.id).set(person).catch(err => {
-          alert("Could not save to Firebase! Please check that your Realtime Database Rules are set to true.");
-          console.error(err);
-        });
-      } else {
-        saveLocalState();
+    function renderAlarmBadge() {
+      const pill = document.getElementById("alarmCountPill");
+      if (!pill) return;
+      const n = alarmConfig.alarms.filter(a => a.enabled).length;
+      pill.textContent = n > 0 ? `${n}/3 ON` : "Off";
+    }
+    function openAlarmModal() {
+      closeSettingsMenu();
+      alarmConfig.alarms.forEach((a, i) => {
+        const tEl = document.getElementById("alarmTime" + i), cEl = document.getElementById("alarmOn" + i);
+        if (tEl) tEl.value = a.time; if (cEl) cEl.checked = a.enabled;
+      });
+      document.getElementById("alarmMsgInput").value = alarmConfig.message || DEFAULT_ALARM_MSG;
+      const activeTimes = alarmConfig.alarms.filter(a => a.enabled).map(a => formatTime12h(a.time));
+      document.getElementById("alarmFeedback").textContent = activeTimes.length ? `Active daily alarms: ${activeTimes.join(", ")}` : "Turn ON any of the 3 alarms and tap Save Daily Alarms.";
+      checkExactAlarmButton();
+      document.getElementById("alarmModal").classList.add("open");
+    }
+    function closeAlarmModal() { document.getElementById("alarmModal").classList.remove("open"); }
+    async function checkExactAlarmButton() {
+      const btn = document.getElementById("exactAlarmBtn"); if (!btn) return;
+      const LN = getNativeLocalNotifications();
+      if (LN && typeof LN.checkExactNotificationSetting === "function") {
+        try { const res = await LN.checkExactNotificationSetting(); btn.style.display = res && res.exact_alarm !== "granted" ? "block" : "none"; return; } catch {}
+      }
+      btn.style.display = "none";
+    }
+    async function openExactAlarmSetting() {
+      const LN = getNativeLocalNotifications();
+      if (LN && typeof LN.changeExactNotificationSetting === "function") {
+        try { await LN.changeExactNotificationSetting(); setTimeout(checkExactAlarmButton, 800); } catch {}
       }
     }
-
-    function syncCompareIdsToCloud() {
-      if (isFirebaseConfigured && dbRoot) {
-        dbRoot.child("compareInitialized").set(true);
-        dbRoot.child("compareIds").set(state.compareIds).catch(console.error);
+    async function ensureNotificationChannel(LN) {
+      try { await LN.createChannel({ id: "study_reminders", name: "Daily Study Alarms", description: "3 daily study reminders", importance: 4, visibility: 1, vibration: true }); } catch {}
+    }
+    async function saveAllAlarms() {
+      const fb = document.getElementById("alarmFeedback");
+      const msgVal = (document.getElementById("alarmMsgInput").value || "").trim() || DEFAULT_ALARM_MSG;
+      const updatedAlarms = [0, 1, 2].map(i => ({ time: document.getElementById("alarmTime" + i).value || ["08:00", "14:00", "21:00"][i], enabled: document.getElementById("alarmOn" + i).checked }));
+      const LN = getNativeLocalNotifications();
+      if (LN) {
+        try {
+          let perm = await LN.checkPermissions();
+          if (perm.display !== "granted") perm = await LN.requestPermissions();
+          if (perm.display !== "granted") { fb.textContent = "❌ Please allow Notifications in Phone Settings."; return; }
+          await ensureNotificationChannel(LN);
+          try { await LN.cancel({ notifications: [{ id: 1001 }, { id: 1002 }, { id: 1003 }] }); } catch {}
+          const toSchedule = [];
+          updatedAlarms.forEach((alm, idx) => {
+            if (!alm.enabled) return;
+            const [hStr, mStr] = alm.time.split(":");
+            const hour = parseInt(hStr, 10), minute = parseInt(mStr, 10);
+            if (!Number.isNaN(hour) && !Number.isNaN(minute)) {
+              toSchedule.push({ id: 1001 + idx, channelId: "study_reminders", title: `Progress Tracker — Study Alarm ${idx + 1}`, body: msgVal, schedule: { on: { hour, minute }, allowWhileIdle: true } });
+            }
+          });
+          if (toSchedule.length > 0) await LN.schedule({ notifications: toSchedule });
+          alarmConfig.alarms = updatedAlarms; alarmConfig.message = msgVal; saveAlarmsConfig(); renderAlarmBadge(); checkExactAlarmButton();
+          const activeTimes = updatedAlarms.filter(a => a.enabled).map(a => formatTime12h(a.time));
+          fb.textContent = activeTimes.length ? `✅ Saved! Phone alarms active daily (even offline): ${activeTimes.join(", ")}` : "⚪ All 3 alarms turned off.";
+        } catch (err) { fb.textContent = "❌ Failed: " + (err && err.message ? err.message : "Permission needed"); }
       } else {
-        saveLocalState();
+        if ("Notification" in window && updatedAlarms.some(a => a.enabled)) await Notification.requestPermission();
+        alarmConfig.alarms = updatedAlarms; alarmConfig.message = msgVal; saveAlarmsConfig(); renderAlarmBadge();
+        const activeTimes = updatedAlarms.filter(a => a.enabled).map(a => formatTime12h(a.time));
+        fb.textContent = activeTimes.length ? `✅ Saved (${activeTimes.join(", ")}). Background offline alerts work in Android .apk!` : "⚪ All 3 alarms turned off.";
       }
     }
+    async function sendTestNotification() {
+      const fb = document.getElementById("alarmFeedback");
+      const msgVal = (document.getElementById("alarmMsgInput").value || "").trim() || DEFAULT_ALARM_MSG;
+      const LN = getNativeLocalNotifications();
+      if (LN) {
+        try {
+          let perm = await LN.checkPermissions();
+          if (perm.display !== "granted") perm = await LN.requestPermissions();
+          if (perm.display !== "granted") { fb.textContent = "❌ Allow Notifications permission first."; return; }
+          await ensureNotificationChannel(LN);
+          await LN.schedule({ notifications: [{ id: 1004, channelId: "study_reminders", title: "Progress Tracker — Study Alarm", body: msgVal, schedule: { at: new Date(Date.now() + 2000) } }] });
+          fb.textContent = "⏳ Test notification arriving in 2 seconds!";
+        } catch (err) { fb.textContent = "❌ Test failed: " + (err && err.message ? err.message : "Error"); }
+      } else if ("Notification" in window) {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") { new Notification("Progress Tracker — Study Alarm", { body: msgVal }); fb.textContent = "✅ Browser notification sent!"; }
+        else fb.textContent = "❌ Browser blocked notifications. Test inside Android .apk!";
+      } else fb.textContent = "Test works inside Android .apk!";
+    }
+    setInterval(() => {
+      if (getNativeLocalNotifications() || !("Notification" in window) || Notification.permission !== "granted") return;
+      const now = new Date(), todayKey = toDateKey(now), hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      alarmConfig.alarms.forEach((alm, idx) => {
+        if (alm.enabled && alm.time === hhmm && alarmConfig.lastBrowserFired[idx] !== todayKey) {
+          alarmConfig.lastBrowserFired[idx] = todayKey; saveAlarmsConfig();
+          new Notification(`Progress Tracker — Study Alarm ${idx + 1}`, { body: alarmConfig.message || DEFAULT_ALARM_MSG });
+        }
+      });
+    }, 30000);
 
-    /* Access Control */
-    function getRequiredAccessCode() {
-      if (isFirebaseConfigured) return cloudAccessCode || DEFAULT_ACCESS_CODE;
+    function setColorTheme(color) {
+      const valid = VALID_COLORS.includes(color) ? color : "pink";
+      document.documentElement.setAttribute("data-color", valid); localStorage.setItem(COLOR_KEY, valid);
+      VALID_COLORS.forEach(c => { const b = document.getElementById("colorBtn-" + c); if (b) b.classList.toggle("active", c === valid); });
+    }
+    function setMode(mode) {
+      const valid = VALID_MODES.includes(mode) ? mode : "light";
+      document.documentElement.setAttribute("data-mode", valid); localStorage.setItem(MODE_KEY, valid);
+      VALID_MODES.forEach(m => { const b = document.getElementById("modeBtn-" + m); if (b) b.classList.toggle("active", m === valid); });
+    }
+    function initAppearance() { setColorTheme(localStorage.getItem(COLOR_KEY) || "pink"); setMode(localStorage.getItem(MODE_KEY) || "light"); }
+    function toggleSettingsMenu(e) { if (e) e.stopPropagation(); document.getElementById("settingsMenu").classList.toggle("open"); }
+    function closeSettingsMenu() { const m = document.getElementById("settingsMenu"); if (m) m.classList.remove("open"); }
+    document.addEventListener("click", e => { const w = document.getElementById("settingsWrap"); if (w && !w.contains(e.target)) closeSettingsMenu(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeSettingsMenu(); closeAlarmModal(); } });
+
+    function toDateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+    function daysAgoKey(n) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return toDateKey(d); }
+    function dateKeyToDayIndex(k) { const [y, m, d] = k.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+    function buildSampleDailyLogs(seed = 0) {
+      const pat = [5, 2, 1, 3, 6, 0, 4, 2, 1, 5, 3, 2, 0, 1, 4, 6, 2, 3, 1, 0, 2, 5], logs = {};
+      for (let i = 0; i < 65; i++) { const v = pat[(i + seed) % pat.length]; if (v > 0) logs[daysAgoKey(i)] = v; }
+      return logs;
+    }
+    function getDefaultPeople() {
+      return [
+        { id: "p1", createdAt: 1, name: "Person 1 (Alex)", exam: "GATE / Aptitude", subjects: [{ id: "s1", name: "Quantitative Aptitude", total: 40, completed: 24 }, { id: "s2", name: "Logical Reasoning", total: 30, completed: 18 }, { id: "s3", name: "General Awareness", total: 25, completed: 10 }], dailyLogs: buildSampleDailyLogs(0) },
+        { id: "p2", createdAt: 2, name: "Person 2 (Priya)", exam: "SSC / Banking", subjects: [{ id: "s4", name: "Mathematics", total: 50, completed: 20 }, { id: "s5", name: "English Comprehension", total: 30, completed: 21 }, { id: "s6", name: "Current Affairs", total: 20, completed: 8 }], dailyLogs: buildSampleDailyLogs(3) }
+      ];
+    }
+    function loadViewPrefs() { try { return JSON.parse(localStorage.getItem(VIEW_PREF_KEY)) || { quoteIndex: 0, activePersonId: null }; } catch { return { quoteIndex: 0, activePersonId: null }; } }
+    function saveViewPrefs() { localStorage.setItem(VIEW_PREF_KEY, JSON.stringify({ quoteIndex: state.quoteIndex, activePersonId: state.activePersonId })); }
+    function normalizePeople(raw) {
+      if (!raw) return [];
+      const arr = Array.isArray(raw) ? raw : Object.values(raw);
+      return arr.filter(Boolean).map(p => ({
+        id: p.id, createdAt: p.createdAt || 0, name: p.name || "Student", exam: p.exam || "Competitive Exam",
+        subjects: p.subjects ? (Array.isArray(p.subjects) ? p.subjects : Object.values(p.subjects)).filter(Boolean) : [],
+        dailyLogs: p.dailyLogs || {}
+      })).sort((a, b) => (a.createdAt - b.createdAt) || String(a.id).localeCompare(String(b.id)));
+    }
+    function peopleArrayToMap(arr) { const map = {}; arr.forEach(p => { map[p.id] = p; }); return map; }
+    function loadCloudCache() { try { const r = JSON.parse(localStorage.getItem(CLOUD_CACHE_KEY)); return (r && Array.isArray(r.people)) ? r : null; } catch { return null; } }
+    function saveCloudCache() { localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({ people: state.people, compareIds: state.compareIds, accessCode: cloudAccessCode, cachedAt: Date.now() })); }
+
+    function loadInitialState() {
+      const prefs = loadViewPrefs();
+      if (isFirebaseConfigured) {
+        const cached = loadCloudCache();
+        if (cached) {
+          cloudAccessCode = cached.accessCode || DEFAULT_ACCESS_CODE;
+          const people = normalizePeople(cached.people);
+          return { quoteIndex: prefs.quoteIndex || 0, activePersonId: prefs.activePersonId || (people[0] ? people[0].id : null), people, compareIds: Array.isArray(cached.compareIds) ? cached.compareIds : people.map(p => p.id) };
+        }
+        return { quoteIndex: prefs.quoteIndex || 0, activePersonId: prefs.activePersonId || null, people: [], compareIds: [] };
+      }
       try {
-        const saved = JSON.parse(localStorage.getItem(CUSTOM_CODE_KEY));
-        if (saved && saved.baseDefault === DEFAULT_ACCESS_CODE && saved.customCode) {
-          return saved.customCode;
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.people)) {
+          const people = normalizePeople(raw.people);
+          return { quoteIndex: prefs.quoteIndex || 0, activePersonId: prefs.activePersonId || (people[0] ? people[0].id : null), people, compareIds: Array.isArray(raw.compareIds) ? raw.compareIds : people.map(p => p.id) };
         }
       } catch {}
+      const def = getDefaultPeople();
+      return { quoteIndex: prefs.quoteIndex || 0, activePersonId: prefs.activePersonId || "p1", people: def, compareIds: def.map(p => p.id) };
+    }
+    let state = loadInitialState();
+
+    function saveLocalState() { localStorage.setItem(STORAGE_KEY, JSON.stringify({ people: state.people, compareIds: state.compareIds })); saveViewPrefs(); }
+    function syncPersonToCloud(person) {
+      if (requireOnline()) return; saveViewPrefs();
+      if (isFirebaseConfigured && dbRoot) { saveCloudCache(); dbRoot.child("people/" + person.id).set(person).catch(console.error); } else saveLocalState();
+    }
+    function syncCompareIdsToCloud() {
+      if (requireOnline()) return;
+      if (isFirebaseConfigured && dbRoot) { saveCloudCache(); dbRoot.child("compareInitialized").set(true); dbRoot.child("compareIds").set(state.compareIds).catch(console.error); } else saveLocalState();
+    }
+
+    function getRequiredAccessCode() {
+      if (isFirebaseConfigured) return cloudAccessCode || DEFAULT_ACCESS_CODE;
+      try { const s = JSON.parse(localStorage.getItem(CUSTOM_CODE_KEY)); if (s && s.baseDefault === DEFAULT_ACCESS_CODE && s.customCode) return s.customCode; } catch {}
       return DEFAULT_ACCESS_CODE;
     }
-
-    function isAuthorized() {
-      const savedAuth = localStorage.getItem(AUTH_KEY);
-      return savedAuth !== null && savedAuth === getRequiredAccessCode();
-    }
-
+    function isAuthorized() { const s = localStorage.getItem(AUTH_KEY); return s !== null && s === getRequiredAccessCode(); }
     function checkAccessOnLoad() {
-      const authScreen = document.getElementById("authScreen");
-      const app = document.getElementById("appContainer");
-
-      if (isAuthorized()) {
-        authScreen.style.display = "none";
-        app.classList.add("unlocked");
-        render();
-      } else {
-        authScreen.style.display = "flex";
-        app.classList.remove("unlocked");
-      }
+      const a = document.getElementById("authScreen"), app = document.getElementById("appContainer");
+      if (isAuthorized()) { a.style.display = "none"; app.classList.add("unlocked"); render(); }
+      else { a.style.display = "flex"; app.classList.remove("unlocked"); }
     }
-
     function verifyAccessCode() {
-      const input = document.getElementById("authCodeInput");
-      const err = document.getElementById("authError");
-      const entered = input.value.trim();
-
-      if (!entered) {
-        err.textContent = "Please enter the access code.";
-        return;
-      }
-
-      if (entered === getRequiredAccessCode()) {
-        localStorage.setItem(AUTH_KEY, entered);
-        input.value = "";
-        err.textContent = "";
-        checkAccessOnLoad();
-      } else {
-        err.textContent = "Incorrect access code. Please try again.";
-      }
+      const inp = document.getElementById("authCodeInput"), err = document.getElementById("authError"), val = inp.value.trim();
+      if (!val) { err.textContent = "Please enter the access code."; return; }
+      if (val === getRequiredAccessCode()) { localStorage.setItem(AUTH_KEY, val); inp.value = ""; err.textContent = ""; checkAccessOnLoad(); }
+      else err.textContent = "Incorrect access code. Please try again.";
     }
-
     function changeAccessCode() {
-      closeSettingsMenu();
-      const current = getRequiredAccessCode();
-      const verify = prompt("Enter current access code to confirm you are the admin:");
-      if (verify === null) return;
-      if (verify.trim() !== current) {
-        alert("Incorrect current access code.");
-        return;
-      }
-
-      const nextCode = prompt("Enter the NEW access code (all teammates will be asked to enter this new code once):");
-      if (nextCode === null) return;
-      const trimmed = nextCode.trim();
-      if (trimmed.length < 3) {
-        alert("Access code must be at least 3 characters.");
-        return;
-      }
-
-      if (isFirebaseConfigured && dbRoot) {
-        cloudAccessCode = trimmed;
-        dbRoot.child("accessCode").set(trimmed);
-      } else {
-        localStorage.setItem(CUSTOM_CODE_KEY, JSON.stringify({
-          baseDefault: DEFAULT_ACCESS_CODE,
-          customCode: trimmed
-        }));
-      }
-
-      localStorage.removeItem(AUTH_KEY);
-      alert("Access code updated! Everyone will now need to enter the new code once.");
-      checkAccessOnLoad();
+      closeSettingsMenu(); if (requireOnline()) return;
+      const cur = getRequiredAccessCode(), v = prompt("Enter current access code:");
+      if (v === null) return; if (v.trim() !== cur) { alert("Incorrect current access code."); return; }
+      const next = prompt("Enter NEW access code (min 3 characters):");
+      if (next === null) return; const t = next.trim();
+      if (t.length < 3) { alert("Access code must be at least 3 characters."); return; }
+      if (isFirebaseConfigured && dbRoot) { cloudAccessCode = t; saveCloudCache(); dbRoot.child("accessCode").set(t); }
+      else localStorage.setItem(CUSTOM_CODE_KEY, JSON.stringify({ baseDefault: DEFAULT_ACCESS_CODE, customCode: t }));
+      localStorage.removeItem(AUTH_KEY); alert("Access code updated!"); checkAccessOnLoad();
     }
+    function lockWebsite() { closeSettingsMenu(); localStorage.removeItem(AUTH_KEY); checkAccessOnLoad(); }
 
-    function lockWebsite() {
-      closeSettingsMenu();
-      localStorage.removeItem(AUTH_KEY);
-      checkAccessOnLoad();
+    function escapeHTML(str) { return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch])); }
+    function getActivePerson() { return state.people.length ? (state.people.find(p => p.id === state.activePersonId) || state.people[0]) : null; }
+    function calcPersonCompletion(p) {
+      const total = p.subjects.reduce((s, x) => s + Number(x.total || 0), 0), done = p.subjects.reduce((s, x) => s + Number(x.completed || 0), 0);
+      return { total, done, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
     }
-
-    /* App Helpers */
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[ch]));
-    }
-
-    function getActivePerson() {
-      if (!state.people.length) return null;
-      return state.people.find(p => p.id === state.activePersonId) || state.people[0];
-    }
-
-    function calcPersonCompletion(person) {
-      const total = person.subjects.reduce((sum, s) => sum + Number(s.total || 0), 0);
-      const done = person.subjects.reduce((sum, s) => sum + Number(s.completed || 0), 0);
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      return { total, done, pct };
-    }
-
     function calcStreaks(dailyLogs) {
-      let currentStreak = 0;
-      const todayKey = toDateKey(new Date());
-      let checkOffset = (dailyLogs[todayKey] || 0) > 0 ? 0 : 1;
-
-      while (true) {
-        const key = daysAgoKey(checkOffset);
-        if ((dailyLogs[key] || 0) > 0) {
-          currentStreak++;
-          checkOffset++;
-        } else {
-          break;
-        }
-      }
-
-      const positiveKeys = Object.keys(dailyLogs)
-        .filter(k => (dailyLogs[k] || 0) > 0)
-        .sort();
-
-      let maxStreak = 0;
-      let run = 0;
-      let prevIdx = null;
-      positiveKeys.forEach(k => {
-        const idx = dateKeyToDayIndex(k);
-        if (prevIdx !== null && idx === prevIdx + 1) {
-          run++;
-        } else {
-          run = 1;
-        }
-        if (run > maxStreak) maxStreak = run;
-        prevIdx = idx;
-      });
-
-      let activeDays = 0;
-      let totalLoggedVideos = 0;
-      Object.values(dailyLogs).forEach(v => {
-        if (v > 0) {
-          activeDays++;
-          totalLoggedVideos += v;
-        }
-      });
-
+      let currentStreak = 0, off = (dailyLogs[toDateKey(new Date())] || 0) > 0 ? 0 : 1;
+      while ((dailyLogs[daysAgoKey(off)] || 0) > 0) { currentStreak++; off++; }
+      const keys = Object.keys(dailyLogs).filter(k => (dailyLogs[k] || 0) > 0).sort();
+      let maxStreak = 0, run = 0, prev = null;
+      keys.forEach(k => { const idx = dateKeyToDayIndex(k); run = (prev !== null && idx === prev + 1) ? run + 1 : 1; if (run > maxStreak) maxStreak = run; prev = idx; });
+      let activeDays = 0, totalLoggedVideos = 0;
+      Object.values(dailyLogs).forEach(v => { if (v > 0) { activeDays++; totalLoggedVideos += v; } });
       return { currentStreak, maxStreak, activeDays, totalLoggedVideos };
     }
+    function getBlueLevel(c) { return !c || c <= 0 ? "lvl-0" : c === 1 ? "lvl-1" : c === 2 ? "lvl-2" : c <= 4 ? "lvl-3" : "lvl-4"; }
 
-    function getBlueLevel(count) {
-      if (!count || count <= 0) return "lvl-0";
-      if (count === 1) return "lvl-1";
-      if (count === 2) return "lvl-2";
-      if (count <= 4) return "lvl-3";
-      return "lvl-4";
-    }
-
-    /* Calendar Navigation */
-    function changeCalendarMonth(offset) {
-      const d = new Date(calViewYear, calViewMonth + offset, 1);
-      calViewYear = d.getFullYear();
-      calViewMonth = d.getMonth();
-      renderCalendar();
-    }
-
-    function goToTodayMonth() {
-      const t = new Date();
-      calViewYear = t.getFullYear();
-      calViewMonth = t.getMonth();
-      renderCalendar();
-    }
-
-    /* Actions */
-    function nextQuote() {
-      state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length;
-      saveViewPrefs();
-      renderQuote();
-    }
-
-    function togglePanel(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-
-    function selectPerson(id) {
-      state.activePersonId = id;
-      pendingRemovePersonId = null;
-      pendingRemoveSubjectId = null;
-      saveViewPrefs();
-      render();
-    }
+    function changeCalendarMonth(o) { const d = new Date(calViewYear, calViewMonth + o, 1); calViewYear = d.getFullYear(); calViewMonth = d.getMonth(); renderCalendar(); }
+    function goToTodayMonth() { const t = new Date(); calViewYear = t.getFullYear(); calViewMonth = t.getMonth(); renderCalendar(); }
+    function nextQuote() { state.quoteIndex = (state.quoteIndex + 1) % QUOTES.length; saveViewPrefs(); renderQuote(); }
+    function togglePanel(id) { document.getElementById(id).classList.toggle("open"); }
+    function selectPerson(id) { state.activePersonId = id; pendingRemovePersonId = null; pendingRemoveSubjectId = null; saveViewPrefs(); render(); }
 
     function addPerson() {
-      const nameEl = document.getElementById("newPersonName");
-      const examEl = document.getElementById("newPersonExam");
-      const name = nameEl.value.trim();
+      if (requireOnline()) return;
+      const nEl = document.getElementById("newPersonName"), eEl = document.getElementById("newPersonExam"), name = nEl.value.trim();
       if (!name) return alert("Please enter the student's name.");
-
-      const newPerson = {
-        id: "p" + Date.now(),
-        createdAt: Date.now(),
-        name,
-        exam: examEl.value.trim() || "Competitive Exam",
-        subjects: [],
-        dailyLogs: {}
-      };
-      state.people.push(newPerson);
-      state.activePersonId = newPerson.id;
-      pendingRemovePersonId = null;
-      pendingRemoveSubjectId = null;
-      nameEl.value = "";
-      examEl.value = "";
-      document.getElementById("addPersonPanel").classList.remove("open");
-
-      syncPersonToCloud(newPerson);
+      const p = { id: "p" + Date.now(), createdAt: Date.now(), name, exam: eEl.value.trim() || "Competitive Exam", subjects: [], dailyLogs: {} };
+      state.people.push(p); state.activePersonId = p.id; pendingRemovePersonId = null; pendingRemoveSubjectId = null;
+      nEl.value = ""; eEl.value = ""; document.getElementById("addPersonPanel").classList.remove("open");
+      syncPersonToCloud(p); render();
+    }
+    function requestRemovePerson(id, e) { if (e) e.stopPropagation(); if (requireOnline()) return; pendingRemovePersonId = pendingRemovePersonId === id ? null : id; pendingRemoveSubjectId = null; pendingRemoveCompareId = null; renderPeople(); }
+    function cancelRemovePerson() { pendingRemovePersonId = null; renderPeople(); }
+    function confirmRemovePerson(id) {
+      if (requireOnline()) return;
+      state.people = state.people.filter(p => p.id !== id); state.compareIds = state.compareIds.filter(x => x !== id);
+      if (state.activePersonId === id) state.activePersonId = state.people[0] ? state.people[0].id : null;
+      pendingRemovePersonId = null; pendingRemoveSubjectId = null; pendingRemoveCompareId = null; saveViewPrefs();
+      if (isFirebaseConfigured && dbRoot) { saveCloudCache(); dbRoot.child("people/" + id).remove(); dbRoot.child("compareIds").set(state.compareIds); } else saveLocalState();
       render();
     }
 
-    function requestRemovePerson(personId, event) {
-      if (event) event.stopPropagation();
-      pendingRemovePersonId = (pendingRemovePersonId === personId) ? null : personId;
-      pendingRemoveSubjectId = null;
-      pendingRemoveCompareId = null;
-      renderPeople();
-    }
-
-    function cancelRemovePerson() {
-      pendingRemovePersonId = null;
-      renderPeople();
-    }
-
-    function confirmRemovePerson(personId) {
-      state.people = state.people.filter(p => p.id !== personId);
-      state.compareIds = state.compareIds.filter(id => id !== personId);
-      if (state.activePersonId === personId) {
-        state.activePersonId = state.people[0] ? state.people[0].id : null;
-      }
-      pendingRemovePersonId = null;
-      pendingRemoveSubjectId = null;
-      pendingRemoveCompareId = null;
-      saveViewPrefs();
-
-      if (isFirebaseConfigured && dbRoot) {
-        dbRoot.child("people/" + personId).remove();
-        dbRoot.child("compareIds").set(state.compareIds);
-      } else {
-        saveLocalState();
-      }
-      render();
-    }
-
-    /* Subjects */
     function addSubject() {
-      const person = getActivePerson();
-      if (!person) return alert("Please add a student first.");
-
-      const nameEl = document.getElementById("newSubName");
-      const totalEl = document.getElementById("newSubTotal");
-      const doneEl = document.getElementById("newSubDone");
-
-      const name = nameEl.value.trim();
-      const total = parseInt(totalEl.value, 10);
-      let done = parseInt(doneEl.value, 10) || 0;
-
-      if (!name) return alert("Please enter a subject name.");
-      if (!total || total < 1) return alert("Please enter total number of videos (at least 1).");
+      if (requireOnline()) return;
+      const p = getActivePerson(); if (!p) return alert("Please add a student first.");
+      const nEl = document.getElementById("newSubName"), tEl = document.getElementById("newSubTotal"), dEl = document.getElementById("newSubDone");
+      const name = nEl.value.trim(), total = parseInt(tEl.value, 10); let done = parseInt(dEl.value, 10) || 0;
+      if (!name) return alert("Please enter a subject name."); if (!total || total < 1) return alert("Enter total videos (min 1).");
       done = Math.max(0, Math.min(total, done));
-
-      person.subjects.push({
-        id: "s" + Date.now(),
-        name,
-        total,
-        completed: done
-      });
-
-      nameEl.value = "";
-      totalEl.value = "";
-      doneEl.value = "0";
-      document.getElementById("addSubjectPanel").classList.remove("open");
-
-      syncPersonToCloud(person);
-      render();
+      p.subjects.push({ id: "s" + Date.now(), name, total, completed: done });
+      nEl.value = ""; tEl.value = ""; dEl.value = "0"; document.getElementById("addSubjectPanel").classList.remove("open");
+      syncPersonToCloud(p); render();
+    }
+    function updateSubjectProgress(id, delta) {
+      if (requireOnline()) return;
+      const p = getActivePerson(); if (!p) return;
+      const s = p.subjects.find(x => x.id === id); if (!s || delta === 0) return;
+      const prev = s.completed, next = Math.max(0, Math.min(s.total, prev + delta)), diff = next - prev;
+      if (diff === 0) return;
+      s.completed = next; const tk = toDateKey(new Date()); p.dailyLogs[tk] = Math.max(0, (p.dailyLogs[tk] || 0) + diff);
+      syncPersonToCloud(p); render();
+    }
+    function applyCustomAdd(id) { if (requireOnline()) return; const v = parseInt(document.getElementById("custom-" + id).value, 10); if (v) updateSubjectProgress(id, v); }
+    function requestRemoveSubject(id) { if (requireOnline()) return; pendingRemoveSubjectId = pendingRemoveSubjectId === id ? null : id; pendingRemovePersonId = null; pendingRemoveCompareId = null; renderSubjects(); }
+    function cancelRemoveSubject() { pendingRemoveSubjectId = null; renderSubjects(); }
+    function confirmRemoveSubject(id) { if (requireOnline()) return; const p = getActivePerson(); if (!p) return; p.subjects = p.subjects.filter(s => s.id !== id); pendingRemoveSubjectId = null; syncPersonToCloud(p); render(); }
+    function editDayLog(key) {
+      if (requireOnline()) return;
+      const p = getActivePerson(); if (!p) return;
+      const cur = p.dailyLogs[key] || 0, ans = prompt(`Videos completed by ${p.name} on ${key}:`, cur);
+      if (ans === null) return; const num = Math.max(0, parseInt(ans, 10) || 0);
+      if (num === 0) delete p.dailyLogs[key]; else p.dailyLogs[key] = num;
+      syncPersonToCloud(p); render();
     }
 
-    function updateSubjectProgress(subjectId, delta) {
-      const person = getActivePerson();
-      if (!person) return;
-      const sub = person.subjects.find(s => s.id === subjectId);
-      if (!sub || delta === 0) return;
-
-      const prev = sub.completed;
-      const next = Math.max(0, Math.min(sub.total, prev + delta));
-      const actualDelta = next - prev;
-      if (actualDelta === 0) return;
-
-      sub.completed = next;
-      const todayKey = toDateKey(new Date());
-      person.dailyLogs[todayKey] = Math.max(0, (person.dailyLogs[todayKey] || 0) + actualDelta);
-
-      syncPersonToCloud(person);
-      render();
-    }
-
-    function applyCustomAdd(subjectId) {
-      const input = document.getElementById("custom-" + subjectId);
-      const val = parseInt(input.value, 10);
-      if (!val) return;
-      updateSubjectProgress(subjectId, val);
-    }
-
-    function requestRemoveSubject(subjectId) {
-      pendingRemoveSubjectId = (pendingRemoveSubjectId === subjectId) ? null : subjectId;
-      pendingRemovePersonId = null;
-      pendingRemoveCompareId = null;
-      renderSubjects();
-    }
-
-    function cancelRemoveSubject() {
-      pendingRemoveSubjectId = null;
-      renderSubjects();
-    }
-
-    function confirmRemoveSubject(subjectId) {
-      const person = getActivePerson();
-      if (!person) return;
-      person.subjects = person.subjects.filter(s => s.id !== subjectId);
-      pendingRemoveSubjectId = null;
-
-      syncPersonToCloud(person);
-      render();
-    }
-
-    function editDayLog(dateKey) {
-      const person = getActivePerson();
-      if (!person) return;
-      const current = person.dailyLogs[dateKey] || 0;
-      const answer = prompt(`Videos completed by ${person.name} on ${dateKey}:`, current);
-      if (answer === null) return;
-      const num = Math.max(0, parseInt(answer, 10) || 0);
-      if (num === 0) {
-        delete person.dailyLogs[dateKey];
-      } else {
-        person.dailyLogs[dateKey] = num;
-      }
-
-      syncPersonToCloud(person);
-      render();
-    }
-
-    /* Comparison Controls */
     function populateCompareSelect() {
-      const sel = document.getElementById("compareSelect");
-      if (!sel) return;
-      const available = state.people.filter(p => !state.compareIds.includes(p.id));
-      let optionsHTML = available.map(p => {
-        const { pct } = calcPersonCompletion(p);
-        return `<option value="${p.id}">${escapeHTML(p.name)} (${pct}%)</option>`;
-      }).join("");
-      optionsHTML += `<option value="__new__">+ Create & Add New Student...</option>`;
-      sel.innerHTML = optionsHTML;
-      toggleCompareNewFields();
+      const sel = document.getElementById("compareSelect"); if (!sel) return;
+      let html = state.people.filter(p => !state.compareIds.includes(p.id)).map(p => `<option value="${p.id}">${escapeHTML(p.name)} (${calcPersonCompletion(p).pct}%)</option>`).join("");
+      html += `<option value="__new__">+ Create & Add New Student...</option>`;
+      sel.innerHTML = html; toggleCompareNewFields();
     }
-
-    function openComparePanel() {
-      populateCompareSelect();
-      togglePanel("addComparePanel");
-    }
-
-    function toggleCompareNewFields() {
-      const sel = document.getElementById("compareSelect");
-      const box = document.getElementById("compareNewFields");
-      if (!sel || !box) return;
-      box.style.display = sel.value === "__new__" ? "flex" : "none";
-    }
-
+    function openComparePanel() { if (requireOnline()) return; populateCompareSelect(); togglePanel("addComparePanel"); }
+    function toggleCompareNewFields() { const s = document.getElementById("compareSelect"), b = document.getElementById("compareNewFields"); if (s && b) b.style.display = s.value === "__new__" ? "flex" : "none"; }
     function addPersonToCompare() {
-      const sel = document.getElementById("compareSelect");
-      if (!sel) return;
-
+      if (requireOnline()) return;
+      const sel = document.getElementById("compareSelect"); if (!sel) return;
       if (sel.value === "__new__") {
-        const nameEl = document.getElementById("compareNewName");
-        const examEl = document.getElementById("compareNewExam");
-        const name = nameEl.value.trim();
+        const nEl = document.getElementById("compareNewName"), eEl = document.getElementById("compareNewExam"), name = nEl.value.trim();
         if (!name) return alert("Please enter the new student's name.");
-
-        const newPerson = {
-          id: "p" + Date.now(),
-          createdAt: Date.now(),
-          name,
-          exam: examEl.value.trim() || "Competitive Exam",
-          subjects: [],
-          dailyLogs: {}
-        };
-        state.people.push(newPerson);
-        if (!state.compareIds.includes(newPerson.id)) {
-          state.compareIds.push(newPerson.id);
-        }
-        nameEl.value = "";
-        examEl.value = "";
-        syncPersonToCloud(newPerson);
-        syncCompareIdsToCloud();
-      } else {
-        const chosenId = sel.value;
-        if (chosenId && !state.compareIds.includes(chosenId)) {
-          state.compareIds.push(chosenId);
-          syncCompareIdsToCloud();
-        }
-      }
-
-      document.getElementById("addComparePanel").classList.remove("open");
-      render();
+        const p = { id: "p" + Date.now(), createdAt: Date.now(), name, exam: eEl.value.trim() || "Competitive Exam", subjects: [], dailyLogs: {} };
+        state.people.push(p); if (!state.compareIds.includes(p.id)) state.compareIds.push(p.id);
+        nEl.value = ""; eEl.value = ""; syncPersonToCloud(p); syncCompareIdsToCloud();
+      } else if (sel.value && !state.compareIds.includes(sel.value)) { state.compareIds.push(sel.value); syncCompareIdsToCloud(); }
+      document.getElementById("addComparePanel").classList.remove("open"); render();
     }
-
-    function requestRemoveCompare(personId) {
-      pendingRemoveCompareId = (pendingRemoveCompareId === personId) ? null : personId;
-      pendingRemovePersonId = null;
-      pendingRemoveSubjectId = null;
-      renderComparison();
-    }
-
-    function cancelRemoveCompare() {
-      pendingRemoveCompareId = null;
-      renderComparison();
-    }
-
-    function confirmRemoveCompare(personId) {
-      state.compareIds = state.compareIds.filter(id => id !== personId);
-      pendingRemoveCompareId = null;
-      syncCompareIdsToCloud();
-      render();
-    }
+    function requestRemoveCompare(id) { if (requireOnline()) return; pendingRemoveCompareId = pendingRemoveCompareId === id ? null : id; pendingRemovePersonId = null; pendingRemoveSubjectId = null; renderComparison(); }
+    function cancelRemoveCompare() { pendingRemoveCompareId = null; renderComparison(); }
+    function confirmRemoveCompare(id) { if (requireOnline()) return; state.compareIds = state.compareIds.filter(x => x !== id); pendingRemoveCompareId = null; syncCompareIdsToCloud(); render(); }
 
     function resetDemo() {
-      if (!confirm("Reset all students and progress back to sample demo data?")) return;
-      const demoPeople = getDefaultPeople();
-      state.people = demoPeople;
-      state.activePersonId = demoPeople[0].id;
-      state.compareIds = demoPeople.map(p => p.id);
-      pendingRemovePersonId = null;
-      pendingRemoveSubjectId = null;
-      pendingRemoveCompareId = null;
-      saveViewPrefs();
-
-      if (isFirebaseConfigured && dbRoot) {
-        dbRoot.set({
-          accessCode: cloudAccessCode || DEFAULT_ACCESS_CODE,
-          people: peopleArrayToMap(demoPeople),
-          compareIds: state.compareIds,
-          compareInitialized: true
-        });
-      } else {
-        saveLocalState();
-      }
+      if (requireOnline() || !confirm("Reset all students and progress back to sample demo data?")) return;
+      const def = getDefaultPeople(); state.people = def; state.activePersonId = def[0].id; state.compareIds = def.map(p => p.id);
+      pendingRemovePersonId = pendingRemoveSubjectId = pendingRemoveCompareId = null; saveViewPrefs();
+      if (isFirebaseConfigured && dbRoot) { saveCloudCache(); dbRoot.set({ accessCode: cloudAccessCode || DEFAULT_ACCESS_CODE, people: peopleArrayToMap(def), compareIds: state.compareIds, compareInitialized: true }); }
+      else saveLocalState();
       render();
     }
 
-    /* Render Functions */
     function renderSyncBadge() {
-      const badge = document.getElementById("syncBadge");
-      if (!isFirebaseConfigured) {
-        badge.className = "sync-badge local";
-        badge.textContent = "🟡 Local";
-      } else if (firebaseStatus === "live") {
-        badge.className = "sync-badge live";
-        badge.textContent = "🟢 Live Sync";
-      } else if (firebaseStatus === "error") {
-        badge.className = "sync-badge error";
-        badge.textContent = "🔴 Rules Locked";
-      } else {
-        badge.className = "sync-badge local";
-        badge.textContent = "🟡 Connecting...";
-      }
+      const b = document.getElementById("syncBadge"), ro = isReadOnlyMode();
+      document.body.classList.toggle("offline-readonly", ro);
+      if (!isFirebaseConfigured) { b.className = "sync-badge local"; b.textContent = "🟡 Local"; }
+      else if (ro || firebaseStatus === "offline") { b.className = "sync-badge local"; b.textContent = "📡 Offline (View Only)"; }
+      else if (firebaseStatus === "live") { b.className = "sync-badge live"; b.textContent = "🟢 Live Sync"; }
+      else if (firebaseStatus === "error") { b.className = "sync-badge error"; b.textContent = "🔴 Rules Locked"; }
+      else { b.className = "sync-badge local"; b.textContent = "🟡 Connecting..."; }
     }
-
-    function renderQuote() {
-      document.getElementById("quoteText").textContent = QUOTES[state.quoteIndex % QUOTES.length];
-    }
-
+    function renderQuote() { document.getElementById("quoteText").textContent = QUOTES[state.quoteIndex % QUOTES.length]; }
     function renderPeople() {
-      const tabsEl = document.getElementById("peopleTabs");
-      const confirmSlot = document.getElementById("personConfirmSlot");
-
-      if (!state.people.length) {
-        tabsEl.innerHTML = `<div class="empty-msg" style="width:100%;">No students added yet. Tap <strong>+ Add</strong> above.</div>`;
-        confirmSlot.innerHTML = "";
-        return;
-      }
-
-      const active = getActivePerson();
-      if (active) state.activePersonId = active.id;
-
-      tabsEl.innerHTML = state.people.map(p => {
-        const { pct } = calcPersonCompletion(p);
-        const isActive = p.id === state.activePersonId;
-        const isPending = p.id === pendingRemovePersonId;
-        return `
-          <div class="person-tab ${isActive ? "active" : ""} ${isPending ? "pending-remove" : ""}" onclick="selectPerson('${p.id}')">
-            <span>${escapeHTML(p.name)}</span>
-            <span class="tab-pct">${pct}%</span>
-            <button class="remove-person-x" title="Remove ${escapeHTML(p.name)}" onclick="requestRemovePerson('${p.id}', event)">✕</button>
-          </div>
-        `;
-      }).join("");
-
-      const pendingPerson = state.people.find(p => p.id === pendingRemovePersonId);
-      if (pendingPerson) {
-        confirmSlot.innerHTML = `
-          <div class="confirm-strip">
-            <span>Confirm if you want to remove <strong>${escapeHTML(pendingPerson.name)}</strong>?</span>
-            <div class="confirm-strip-actions">
-              <button class="confirm-yes-btn" onclick="confirmRemovePerson('${pendingPerson.id}')">Confirm</button>
-              <button class="confirm-no-btn" onclick="cancelRemovePerson()">Cancel</button>
-            </div>
-          </div>
-        `;
-      } else {
-        confirmSlot.innerHTML = "";
-      }
+      const tabs = document.getElementById("peopleTabs"), slot = document.getElementById("personConfirmSlot");
+      if (!state.people.length) { tabs.innerHTML = `<div class="empty-msg" style="width:100%;">${isReadOnlyMode() ? "No cached data yet. Connect to internet once to load your team." : "No students added yet. Tap <strong>+ Add</strong> above."}</div>`; slot.innerHTML = ""; return; }
+      const act = getActivePerson(); if (act) state.activePersonId = act.id;
+      tabs.innerHTML = state.people.map(p => `
+        <div class="person-tab ${p.id === state.activePersonId ? "active" : ""} ${p.id === pendingRemovePersonId ? "pending-remove" : ""}" onclick="selectPerson('${p.id}')">
+          <span>${escapeHTML(p.name)}</span><span class="tab-pct">${calcPersonCompletion(p).pct}%</span>
+          <button class="remove-person-x edit-only" onclick="requestRemovePerson('${p.id}', event)">✕</button>
+        </div>`).join("");
+      const pp = state.people.find(p => p.id === pendingRemovePersonId);
+      slot.innerHTML = pp ? `<div class="confirm-strip"><span>Confirm remove <strong>${escapeHTML(pp.name)}</strong>?</span><div class="confirm-strip-actions"><button class="confirm-yes-btn edit-only" onclick="confirmRemovePerson('${pp.id}')">Confirm</button><button class="confirm-no-btn" onclick="cancelRemovePerson()">Cancel</button></div></div>` : "";
     }
-
     function renderCalendar() {
-      const person = getActivePerson();
-      const titleEl = document.getElementById("calOwnerTitle");
-      const statsEl = document.getElementById("streakStats");
-      const monthLabelEl = document.getElementById("calMonthLabel");
-      const gridEl = document.getElementById("calGrid");
-      const todayEl = document.getElementById("todaySummary");
-
-      const viewDate = new Date(calViewYear, calViewMonth, 1);
-      monthLabelEl.textContent = viewDate.toLocaleDateString(undefined, { month: "long", year: "numeric" });
-
-      if (!person) {
-        titleEl.textContent = "projectG Study Streak";
-        statsEl.innerHTML = "";
-        gridEl.innerHTML = "";
-        todayEl.textContent = "Add a student to view study streak.";
-        return;
+      const p = getActivePerson(), tEl = document.getElementById("calOwnerTitle"), sEl = document.getElementById("calSubText"), stEl = document.getElementById("streakStats"), mEl = document.getElementById("calMonthLabel"), gEl = document.getElementById("calGrid"), tdEl = document.getElementById("todaySummary");
+      mEl.textContent = new Date(calViewYear, calViewMonth, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+      if (sEl) sEl.textContent = isReadOnlyMode() ? "View-only while offline" : "Tap any past or today date to edit videos";
+      if (!p) { tEl.textContent = "projectG Study Streak"; stEl.innerHTML = ""; gEl.innerHTML = ""; tdEl.textContent = isReadOnlyMode() ? "Offline — waiting for first sync." : "Add a student."; return; }
+      tEl.textContent = `${p.name} — projectG Study Streak`;
+      const today = new Date(); today.setHours(0, 0, 0, 0); const tk = toDateKey(today), fw = new Date(calViewYear, calViewMonth, 1).getDay(), dim = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      let mv = 0, html = "";
+      for (let i = 0; i < fw; i++) html += `<div class="cal-day empty-slot"></div>`;
+      for (let d = 1; d <= dim; d++) {
+        const cd = new Date(calViewYear, calViewMonth, d), k = toDateKey(cd), c = p.dailyLogs[k] || 0, fut = cd > today;
+        if (!fut) mv += c;
+        const nice = cd.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+        html += `<div class="cal-day ${fut ? "lvl-0" : getBlueLevel(c)} ${k === tk ? "today-cell" : ""} ${fut ? "future-day" : ""}" data-tip="${fut ? nice + " (Upcoming)" : c + " vid on " + nice}" ${fut ? "" : `onclick="editDayLog('${k}')"`}><span class="day-num">${d}</span><span class="day-vid">${!fut && c > 0 ? c + "v" : ""}</span></div>`;
       }
-
-      titleEl.textContent = `${person.name} — projectG Study Streak`;
-
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const todayKey = toDateKey(today);
-
-      const firstWeekday = new Date(calViewYear, calViewMonth, 1).getDay();
-      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
-
-      let monthVideos = 0;
-      let gridHTML = "";
-
-      for (let i = 0; i < firstWeekday; i++) {
-        gridHTML += `<div class="cal-day empty-slot"></div>`;
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const cellDate = new Date(calViewYear, calViewMonth, day);
-        const key = toDateKey(cellDate);
-        const count = person.dailyLogs[key] || 0;
-        const isFuture = cellDate > today;
-        const isToday = key === todayKey;
-
-        if (!isFuture) monthVideos += count;
-
-        const lvl = isFuture ? "lvl-0" : getBlueLevel(count);
-        const niceDate = cellDate.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-        const tip = isFuture
-          ? `${niceDate} (Upcoming)`
-          : `${count} video${count === 1 ? "" : "s"} on ${niceDate}`;
-
-        const clickAttr = isFuture ? "" : `onclick="editDayLog('${key}')"`;
-
-        gridHTML += `
-          <div class="cal-day ${lvl} ${isToday ? "today-cell" : ""} ${isFuture ? "future-day" : ""}"
-               data-tip="${tip}"
-               ${clickAttr}>
-            <span class="day-num">${day}</span>
-            <span class="day-vid">${!isFuture && count > 0 ? `${count}v` : ""}</span>
-          </div>
-        `;
-      }
-
-      gridEl.innerHTML = gridHTML;
-
-      const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(person.dailyLogs);
-      statsEl.innerHTML = `
-        <div class="stat-pill">🔥 Streak: <strong>${currentStreak}d</strong></div>
-        <div class="stat-pill">📅 Month: <strong>${monthVideos} vid</strong></div>
-        <div class="stat-pill">✅ Active: <strong>${activeDays}d</strong></div>
-        <div class="stat-pill">🎬 Total: <strong>${totalLoggedVideos} vid</strong></div>
-      `;
-
-      const todayCount = person.dailyLogs[todayKey] || 0;
-      todayEl.innerHTML = `Today: <strong>${todayCount} vid</strong>`;
+      gEl.innerHTML = html;
+      const { currentStreak, activeDays, totalLoggedVideos } = calcStreaks(p.dailyLogs);
+      stEl.innerHTML = `<div class="stat-pill">🔥 Streak: <strong>${currentStreak}d</strong></div><div class="stat-pill">📅 Month: <strong>${mv} vid</strong></div><div class="stat-pill">✅ Active: <strong>${activeDays}d</strong></div><div class="stat-pill">🎬 Total: <strong>${totalLoggedVideos} vid</strong></div>`;
+      tdEl.innerHTML = `Today: <strong>${p.dailyLogs[tk] || 0} vid</strong>`;
     }
-
     function renderCompletionCircle() {
-      const person = getActivePerson();
-      const circumference = 2 * Math.PI * 62;
-
-      if (!person) {
-        document.getElementById("ringProgress").style.strokeDashoffset = circumference;
-        document.getElementById("totalPctText").textContent = "0%";
-        document.getElementById("circleMeta").innerHTML = "Add a student to track completion.";
-        return;
-      }
-
-      const { total, done, pct } = calcPersonCompletion(person);
-      const offset = circumference * (1 - pct / 100);
-
-      document.getElementById("ringProgress").style.strokeDashoffset = offset;
+      const p = getActivePerson(), C = 2 * Math.PI * 62;
+      if (!p) { document.getElementById("ringProgress").style.strokeDashoffset = C; document.getElementById("totalPctText").textContent = "0%"; document.getElementById("circleMeta").innerHTML = isReadOnlyMode() ? "Offline — connect once to load data." : "Add a student."; return; }
+      const { total, done, pct } = calcPersonCompletion(p);
+      document.getElementById("ringProgress").style.strokeDashoffset = C * (1 - pct / 100);
       document.getElementById("totalPctText").textContent = `${pct}%`;
-      document.getElementById("circleMeta").innerHTML = `
-        <div><strong>${escapeHTML(person.name)}</strong></div>
-        <div><strong>${done}</strong> of <strong>${total}</strong> videos completed</div>
-        <div style="font-size:0.78rem; margin-top:2px;">Across <strong>${person.subjects.length}</strong> subject${person.subjects.length === 1 ? "" : "s"}</div>
-      `;
+      document.getElementById("circleMeta").innerHTML = `<div><strong>${escapeHTML(p.name)}</strong></div><div><strong>${done}</strong> of <strong>${total}</strong> videos completed</div><div style="font-size:0.78rem;margin-top:2px;">Across <strong>${p.subjects.length}</strong> subject${p.subjects.length === 1 ? "" : "s"}</div>`;
     }
-
     function renderSubjects() {
-      const person = getActivePerson();
-      const titleEl = document.getElementById("subjectsTitle");
-      const grid = document.getElementById("subjectsGrid");
-
-      if (!person) {
-        titleEl.textContent = "Subjects Completion";
-        grid.innerHTML = `<div class="empty-msg">Please add a student above first.</div>`;
-        return;
-      }
-
-      titleEl.textContent = `${person.name} — Subjects`;
-
-      if (!person.subjects.length) {
-        grid.innerHTML = `<div class="empty-msg">No subjects yet. Tap <strong>+ Subject</strong> to add one!</div>`;
-        return;
-      }
-
-      grid.innerHTML = person.subjects.map(sub => {
-        const pct = sub.total > 0 ? Math.round((sub.completed / sub.total) * 100) : 0;
-        const isPending = pendingRemoveSubjectId === sub.id;
-
-        const bottomSection = isPending
-          ? `
-            <div class="confirm-strip" style="margin-top: 2px;">
-              <span>Confirm remove <strong>${escapeHTML(sub.name)}</strong>?</span>
-              <div class="confirm-strip-actions">
-                <button class="confirm-yes-btn" onclick="confirmRemoveSubject('${sub.id}')">Confirm</button>
-                <button class="confirm-no-btn" onclick="cancelRemoveSubject()">Cancel</button>
-              </div>
-            </div>
-          `
-          : `
-            <div class="subject-actions">
-              <button class="mini-btn" onclick="updateSubjectProgress('${sub.id}', -1)">-1</button>
-              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 1)">+1 Vid</button>
-              <button class="mini-btn primary" onclick="updateSubjectProgress('${sub.id}', 2)">+2</button>
-              <div class="custom-add-wrap">
-                <input type="number" id="custom-${sub.id}" class="custom-num" min="1" value="5" />
-                <button class="mini-btn" onclick="applyCustomAdd('${sub.id}')">+Add</button>
-              </div>
-              <button class="mini-btn danger" onclick="requestRemoveSubject('${sub.id}')" title="Remove subject">✕</button>
-            </div>
-          `;
-
-        return `
-          <div class="subject-card ${isPending ? "pending-remove" : ""}">
-            <div class="subject-top">
-              <div class="subject-name">${escapeHTML(sub.name)}</div>
-              <div class="subject-stats">${sub.completed}/${sub.total} (${pct}%)</div>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${pct}%"></div>
-            </div>
-            ${bottomSection}
-          </div>
-        `;
+      const p = getActivePerson(), tEl = document.getElementById("subjectsTitle"), g = document.getElementById("subjectsGrid");
+      if (!p) { tEl.textContent = "Subjects Completion"; g.innerHTML = `<div class="empty-msg">${isReadOnlyMode() ? "Offline — no cached students yet." : "Add a student above first."}</div>`; return; }
+      tEl.textContent = `${p.name} — Subjects`;
+      if (!p.subjects.length) { g.innerHTML = `<div class="empty-msg">No subjects yet. Tap <strong>+ Subject</strong> to add one!</div>`; return; }
+      g.innerHTML = p.subjects.map(s => {
+        const pct = s.total > 0 ? Math.round((s.completed / s.total) * 100) : 0, pend = pendingRemoveSubjectId === s.id;
+        return `<div class="subject-card ${pend ? "pending-remove" : ""}">
+          <div class="subject-top"><div class="subject-name">${escapeHTML(s.name)}</div><div class="subject-stats">${s.completed}/${s.total} (${pct}%)</div></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          ${pend ? `<div class="confirm-strip" style="margin-top:2px;"><span>Confirm remove <strong>${escapeHTML(s.name)}</strong>?</span><div class="confirm-strip-actions"><button class="confirm-yes-btn edit-only" onclick="confirmRemoveSubject('${s.id}')">Confirm</button><button class="confirm-no-btn" onclick="cancelRemoveSubject()">Cancel</button></div></div>`
+            : `<div class="subject-actions"><button class="mini-btn edit-only" onclick="updateSubjectProgress('${s.id}',-1)">-1</button><button class="mini-btn primary edit-only" onclick="updateSubjectProgress('${s.id}',1)">+1 Vid</button><button class="mini-btn primary edit-only" onclick="updateSubjectProgress('${s.id}',2)">+2</button><div class="custom-add-wrap"><input type="number" id="custom-${s.id}" class="custom-num edit-only" min="1" value="5" /><button class="mini-btn edit-only" onclick="applyCustomAdd('${s.id}')">+Add</button></div><button class="mini-btn danger edit-only" onclick="requestRemoveSubject('${s.id}')">✕</button></div>`}
+        </div>`;
       }).join("");
     }
-
     function renderYearlyHeatmap() {
-      const person = getActivePerson();
-      const headlineEl = document.getElementById("yearHeadline");
-      const metricsEl = document.getElementById("yearMetrics");
-      const rowEl = document.getElementById("yearMonthsRow");
-      const noteEl = document.getElementById("yearOwnerNote");
-
-      if (!person) {
-        headlineEl.innerHTML = `<strong>0</strong> videos completed in the past one year`;
-        metricsEl.innerHTML = "";
-        rowEl.innerHTML = `<div class="empty-msg">Add a student to view whole-year progress.</div>`;
-        noteEl.textContent = "Swipe horizontally across months";
-        attachTooltips();
-        return;
+      const p = getActivePerson(), hEl = document.getElementById("yearHeadline"), mEl = document.getElementById("yearMetrics"), rEl = document.getElementById("yearMonthsRow"), nEl = document.getElementById("yearOwnerNote");
+      if (!p) { hEl.innerHTML = `<strong>0</strong> videos in past one year`; mEl.innerHTML = ""; rEl.innerHTML = `<div class="empty-msg">No student selected.</div>`; nEl.textContent = "Swipe horizontally"; attachTooltips(); return; }
+      const today = new Date(); today.setHours(0, 0, 0, 0); const tk = toDateKey(today), oya = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate()); oya.setHours(0, 0, 0, 0);
+      let yv = 0, yad = 0, bHtml = "", cy = oya.getFullYear(), cm = oya.getMonth();
+      const mn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      while (cy < today.getFullYear() || (cy === today.getFullYear() && cm <= today.getMonth())) {
+        const mf = new Date(cy, cm, 1), ml = new Date(cy, cm + 1, 0), ss = mf < oya ? new Date(oya) : mf, se = ml > today ? new Date(today) : ml;
+        let cHtml = ""; for (let i = 0; i < ss.getDay(); i++) cHtml += `<div class="ym-cell empty-pad"></div>`;
+        const it = new Date(ss);
+        while (it <= se) {
+          const k = toDateKey(it), c = p.dailyLogs[k] || 0; yv += c; if (c > 0) yad++;
+          const nice = it.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+          cHtml += `<div class="ym-cell ${getBlueLevel(c)} ${k === tk ? "today-cell" : ""}" data-tip="${c} vid on ${nice}" onclick="editDayLog('${k}')"></div>`;
+          it.setDate(it.getDate() + 1);
+        }
+        bHtml += `<div class="ym-block"><div class="ym-grid">${cHtml}</div><span class="ym-label">${mn[cm]}</span></div>`;
+        cm++; if (cm > 11) { cm = 0; cy++; }
       }
-
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const todayKey = toDateKey(today);
-
-      const oneYearAgo = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
-      oneYearAgo.setHours(0, 0, 0, 0);
-
-      let yearVideos = 0;
-      let yearActiveDays = 0;
-      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-      let blocksHTML = "";
-      let cursorYear = oneYearAgo.getFullYear();
-      let cursorMonth = oneYearAgo.getMonth();
-
-      while (
-        cursorYear < today.getFullYear() ||
-        (cursorYear === today.getFullYear() && cursorMonth <= today.getMonth())
-      ) {
-        const monthFirst = new Date(cursorYear, cursorMonth, 1);
-        const monthLast = new Date(cursorYear, cursorMonth + 1, 0);
-
-        const segStart = monthFirst < oneYearAgo ? new Date(oneYearAgo) : monthFirst;
-        const segEnd = monthLast > today ? new Date(today) : monthLast;
-
-        let cellsHTML = "";
-        const leadingPads = segStart.getDay();
-        for (let p = 0; p < leadingPads; p++) {
-          cellsHTML += `<div class="ym-cell empty-pad"></div>`;
-        }
-
-        const iter = new Date(segStart);
-        while (iter <= segEnd) {
-          const key = toDateKey(iter);
-          const count = person.dailyLogs[key] || 0;
-          yearVideos += count;
-          if (count > 0) yearActiveDays++;
-
-          const lvl = getBlueLevel(count);
-          const isToday = key === todayKey ? "today-cell" : "";
-          const niceDate = iter.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
-
-          cellsHTML += `
-            <div class="ym-cell ${lvl} ${isToday}"
-                 data-tip="${count} video${count === 1 ? "" : "s"} on ${niceDate}"
-                 onclick="editDayLog('${key}')"></div>
-          `;
-          iter.setDate(iter.getDate() + 1);
-        }
-
-        blocksHTML += `
-          <div class="ym-block">
-            <div class="ym-grid">${cellsHTML}</div>
-            <span class="ym-label">${monthNames[cursorMonth]}</span>
-          </div>
-        `;
-
-        cursorMonth++;
-        if (cursorMonth > 11) {
-          cursorMonth = 0;
-          cursorYear++;
-        }
-      }
-
-      const { currentStreak, maxStreak } = calcStreaks(person.dailyLogs);
-      headlineEl.innerHTML = `<strong>${yearVideos}</strong> video${yearVideos === 1 ? "" : "s"} completed in the past one year`;
-      metricsEl.innerHTML = `
-        <span>Active days: <strong>${yearActiveDays}</strong></span>
-        <span>Current streak: <strong>${currentStreak}</strong></span>
-        <span>Max streak: <strong>${maxStreak}</strong></span>
-      `;
-      rowEl.innerHTML = blocksHTML;
-      noteEl.textContent = `${person.name} — Swipe horizontally across months`;
-
-      attachTooltips();
+      const { currentStreak, maxStreak } = calcStreaks(p.dailyLogs);
+      hEl.innerHTML = `<strong>${yv}</strong> video${yv === 1 ? "" : "s"} completed in the past one year`;
+      mEl.innerHTML = `<span>Active days: <strong>${yad}</strong></span><span>Current streak: <strong>${currentStreak}</strong></span><span>Max streak: <strong>${maxStreak}</strong></span>`;
+      rEl.innerHTML = bHtml; nEl.textContent = `${p.name} — Swipe horizontally across months`; attachTooltips();
     }
-
     function renderComparison() {
-      const board = document.getElementById("compareBoard");
-      populateCompareSelect();
-
-      const validIds = state.compareIds.filter(id => state.people.some(p => p.id === id));
-      if (!validIds.length) {
-        board.innerHTML = `<div class="empty-msg">No students selected for comparison. Tap <strong>+ Add Person</strong> above!</div>`;
-        return;
-      }
-
-      const todayKey = toDateKey(new Date());
-      const ranked = validIds
-        .map(id => {
-          const person = state.people.find(p => p.id === id);
-          const { done, total, pct } = calcPersonCompletion(person);
-          const { currentStreak } = calcStreaks(person.dailyLogs);
-          const todayCount = person.dailyLogs[todayKey] || 0;
-          return { person, done, total, pct, currentStreak, todayCount };
-        })
-        .sort((a, b) => b.pct - a.pct || b.done - a.done);
-
-      const topPct = ranked[0].pct;
-
-      board.innerHTML = ranked.map((item, idx) => {
-        const { person, done, total, pct, currentStreak, todayCount } = item;
-        const isPending = pendingRemoveCompareId === person.id;
-        const rankLabel = idx === 0 && pct > 0 ? "🏆 #1" : `#${idx + 1}`;
-        const gapText = idx === 0
-          ? (pct > 0 ? "Leading!" : "Start studying!")
-          : `${topPct - pct}% behind #1`;
-
-        const footerOrConfirm = isPending
-          ? `
-            <div class="confirm-strip" style="margin-top: 2px;">
-              <span>Remove <strong>${escapeHTML(person.name)}</strong> from comparison?</span>
-              <div class="confirm-strip-actions">
-                <button class="confirm-yes-btn" onclick="confirmRemoveCompare('${person.id}')">Confirm</button>
-                <button class="confirm-no-btn" onclick="cancelRemoveCompare()">Cancel</button>
-              </div>
-            </div>
-          `
-          : `
-            <div class="compare-meta">
-              <span>${done}/${total} vid • 🔥 ${currentStreak}d • Today: ${todayCount}v</span>
-              <strong>${gapText}</strong>
-            </div>
-          `;
-
-        return `
-          <div class="compare-row-card ${idx === 0 ? "leader" : ""} ${isPending ? "pending-remove" : ""}">
-            <div class="compare-top">
-              <div class="compare-name-wrap">
-                <span class="rank-badge">${rankLabel}</span>
-                <strong style="color:var(--section-heading); font-size:0.94rem;">${escapeHTML(person.name)}</strong>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span class="compare-pct-big">${pct}%</span>
-                <button class="mini-btn danger" style="padding:3px 8px;" onclick="requestRemoveCompare('${person.id}')" title="Remove from compare">✕</button>
-              </div>
-            </div>
-            <div class="bar-bg">
-              <div class="bar-fill" style="width: ${pct}%"></div>
-            </div>
-            ${footerOrConfirm}
-          </div>
-        `;
+      const board = document.getElementById("compareBoard"); populateCompareSelect();
+      const ids = state.compareIds.filter(id => state.people.some(p => p.id === id));
+      if (!ids.length) { board.innerHTML = `<div class="empty-msg">No students selected. Tap <strong>+ Add Person</strong> above!</div>`; return; }
+      const tk = toDateKey(new Date()), ranked = ids.map(id => {
+        const p = state.people.find(x => x.id === id), c = calcPersonCompletion(p), s = calcStreaks(p.dailyLogs);
+        return { p, ...c, currentStreak: s.currentStreak, todayCount: p.dailyLogs[tk] || 0 };
+      }).sort((a, b) => b.pct - a.pct || b.done - a.done), top = ranked[0].pct;
+      board.innerHTML = ranked.map((it, idx) => {
+        const pend = pendingRemoveCompareId === it.p.id, gap = idx === 0 ? (it.pct > 0 ? "Leading!" : "Start studying!") : `${top - it.pct}% behind #1`;
+        return `<div class="compare-row-card ${idx === 0 ? "leader" : ""} ${pend ? "pending-remove" : ""}">
+          <div class="compare-top"><div class="compare-name-wrap"><span class="rank-badge">${idx === 0 && it.pct > 0 ? "🏆 #1" : "#" + (idx + 1)}</span><strong style="color:var(--section-heading);font-size:0.94rem;">${escapeHTML(it.p.name)}</strong></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span class="compare-pct-big">${it.pct}%</span><button class="mini-btn danger edit-only" style="padding:3px 8px;" onclick="requestRemoveCompare('${it.p.id}')">✕</button></div></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${it.pct}%"></div></div>
+          ${pend ? `<div class="confirm-strip" style="margin-top:2px;"><span>Remove <strong>${escapeHTML(it.p.name)}</strong> from comparison?</span><div class="confirm-strip-actions"><button class="confirm-yes-btn edit-only" onclick="confirmRemoveCompare('${it.p.id}')">Confirm</button><button class="confirm-no-btn" onclick="cancelRemoveCompare()">Cancel</button></div></div>`
+            : `<div class="compare-meta"><span>${it.done}/${it.total} vid • 🔥 ${it.currentStreak}d • Today: ${it.todayCount}v</span><strong>${gap}</strong></div>`}
+        </div>`;
       }).join("");
     }
-
     function attachTooltips() {
-      const tooltip = document.getElementById("tooltip");
-      document.querySelectorAll("[data-tip]").forEach(cell => {
-        cell.addEventListener("mouseenter", () => {
-          tooltip.textContent = cell.dataset.tip;
-          tooltip.style.display = "block";
-        });
-        cell.addEventListener("mousemove", e => {
-          tooltip.style.left = Math.min(window.innerWidth - 160, e.clientX + 10) + "px";
-          tooltip.style.top = (e.clientY - 28) + "px";
-        });
-        cell.addEventListener("mouseleave", () => {
-          tooltip.style.display = "none";
-        });
+      const tt = document.getElementById("tooltip");
+      document.querySelectorAll("[data-tip]").forEach(el => {
+        el.addEventListener("mouseenter", () => { tt.textContent = el.dataset.tip; tt.style.display = "block"; });
+        el.addEventListener("mousemove", e => { tt.style.left = Math.min(window.innerWidth - 160, e.clientX + 10) + "px"; tt.style.top = (e.clientY - 28) + "px"; });
+        el.addEventListener("mouseleave", () => { tt.style.display = "none"; });
       });
     }
+    function render() { renderSyncBadge(); renderAlarmBadge(); renderQuote(); renderPeople(); renderCalendar(); renderCompletionCircle(); renderSubjects(); renderYearlyHeatmap(); renderComparison(); }
 
-    function render() {
-      renderSyncBadge();
-      renderQuote();
-      renderPeople();
-      renderCalendar();
-      renderCompletionCircle();
-      renderSubjects();
-      renderYearlyHeatmap();
-      renderComparison();
-    }
+    window.addEventListener("offline", () => { if (isFirebaseConfigured) { firebaseStatus = "offline"; isOfflineReadOnly = true; if (isAuthorized()) render(); } });
+    window.addEventListener("online", () => { if (isFirebaseConfigured) { firebaseStatus = "connecting"; if (isAuthorized()) renderSyncBadge(); } });
 
-    /* Boot App */
     initAppearance();
-
     if (isFirebaseConfigured) {
       firebase.initializeApp(firebaseConfig);
       dbRoot = firebase.database().ref("projectG_tracker");
-
+      firebase.database().ref(".info/connected").on("value", snap => {
+        if (snap.val() && navigator.onLine) { firebaseStatus = "live"; isOfflineReadOnly = false; }
+        else if (!navigator.onLine || firebaseStatus === "live") { firebaseStatus = "offline"; isOfflineReadOnly = true; }
+        if (isAuthorized()) render();
+      });
+      setTimeout(() => { if (firebaseStatus === "connecting") { firebaseStatus = "offline"; isOfflineReadOnly = true; if (isAuthorized()) render(); } }, 4000);
       dbRoot.on("value", snapshot => {
-        firebaseStatus = "live";
+        firebaseStatus = "live"; isOfflineReadOnly = false;
         if (!snapshot.exists()) {
-          const defPeople = getDefaultPeople();
-          dbRoot.set({
-            accessCode: DEFAULT_ACCESS_CODE,
-            people: peopleArrayToMap(defPeople),
-            compareIds: defPeople.map(p => p.id),
-            compareInitialized: true
-          });
+          const def = getDefaultPeople();
+          dbRoot.set({ accessCode: DEFAULT_ACCESS_CODE, people: peopleArrayToMap(def), compareIds: def.map(p => p.id), compareInitialized: true });
           return;
         }
-
         const data = snapshot.val() || {};
         cloudAccessCode = data.accessCode || DEFAULT_ACCESS_CODE;
         state.people = normalizePeople(data.people);
-
-        if (!data.compareInitialized && data.compareIds === undefined) {
-          state.compareIds = state.people.map(p => p.id);
-        } else if (data.compareIds === undefined) {
-          state.compareIds = [];
-        } else {
-          state.compareIds = (Array.isArray(data.compareIds) ? data.compareIds : Object.values(data.compareIds)).filter(Boolean);
-        }
-
-        if (!state.people.some(p => p.id === state.activePersonId)) {
-          state.activePersonId = state.people[0] ? state.people[0].id : null;
-        }
-
-        checkAccessOnLoad();
-      }, error => {
+        if (!data.compareInitialized && data.compareIds === undefined) state.compareIds = state.people.map(p => p.id);
+        else if (data.compareIds === undefined) state.compareIds = [];
+        else state.compareIds = (Array.isArray(data.compareIds) ? data.compareIds : Object.values(data.compareIds)).filter(Boolean);
+        if (!state.people.some(p => p.id === state.activePersonId)) state.activePersonId = state.people[0] ? state.people[0].id : null;
+        saveCloudCache(); checkAccessOnLoad();
+      }, err => {
         firebaseStatus = "error";
-        console.error("Firebase sync error:", error);
-        const errEl = document.getElementById("authError");
-        if (errEl && error && error.code === "PERMISSION_DENIED") {
-          errEl.textContent = "Database is locked! Go to Firebase → Realtime Database → Rules and set .read & .write to true.";
-        }
+        const eEl = document.getElementById("authError");
+        if (eEl && err && err.code === "PERMISSION_DENIED") eEl.textContent = "Database locked! Set Firebase Rules .read & .write to true.";
         renderSyncBadge();
       });
     } else {
-      firebaseStatus = "local";
-      checkAccessOnLoad();
+      firebaseStatus = "local"; isOfflineReadOnly = false; checkAccessOnLoad();
     }
+    checkAccessOnLoad();
   </script>
 </body>
 </html>
